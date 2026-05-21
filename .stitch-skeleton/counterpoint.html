@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{COMPANY_NAME}} — Counterpoint (Variant {{VARIANT}})</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "brand-primary": "#3D4F40",
+            "brand-accent":  "#B5896F",
+            "brand-bg":      "#FBF8F3",
+            "brand-bg-alt":  "#F3EFE7",
+            "brand-text":    "#2A2823",
+            "brand-muted":   "#7A7468",
+          },
+          fontFamily: {
+            sans:    ["Inter", "Noto Serif JP", "serif"],
+            serif:   ["Cormorant Garamond", "Noto Serif JP", "serif"],
+            jpserif: ["Noto Serif JP", "serif"],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-brand-bg text-brand-text font-jpserif antialiased">
+  <!-- Header — quiet, minimal -->
+  <header class="border-b border-brand-text/10">
+    <div class="max-w-6xl mx-auto px-8 py-6 flex items-center justify-between">
+      <a href="/" class="font-serif text-2xl tracking-wide">{{COMPANY_NAME}}</a>
+      <nav class="hidden md:flex items-center gap-10 text-sm tracking-wide">
+        <a href="/" class="hover:text-brand-accent">ホーム</a>
+        <a href="/about/" class="hover:text-brand-accent">会社案内</a>
+        <a href="/services/" class="hover:text-brand-accent">サービス</a>
+        <a href="/news/" class="hover:text-brand-accent">お知らせ</a>
+        <a href="/contact/" class="hover:text-brand-accent">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero — text-forward, editorial, generous whitespace -->
+  <section class="py-32 md:py-40">
+    <div class="max-w-5xl mx-auto px-8 grid md:grid-cols-12 gap-12 items-center">
+      <div class="md:col-span-7">
+        <p class="text-sm tracking-[0.4em] text-brand-accent mb-8">— {{INDUSTRY_EN}}</p>
+        <h1 class="font-serif text-5xl md:text-7xl leading-[1.15] tracking-tight mb-10 font-light">
+          静かに、<br />
+          そして確かに。
+        </h1>
+        <p class="text-brand-muted leading-loose text-lg max-w-md">
+          {{COMPANY_NAME}} は、急がず、騒がず、お客様一人ひとりに丁寧に向き合う仕事を続けてきました。
+        </p>
+        <a href="/services/" class="inline-flex items-center gap-2 mt-12 text-brand-text border-b border-brand-text pb-1 hover:text-brand-accent hover:border-brand-accent">
+          私たちの仕事を見る
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+      </div>
+      <div class="md:col-span-5">
+        <div class="aspect-[3/4] bg-brand-bg-alt overflow-hidden">
+          <img src="https://placehold.co/600x800/F3EFE7/7A7468?text=Quiet+Photo" alt="ヒーロー画像" class="w-full h-full object-cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services — calm cards with whitespace -->
+  <section class="py-24 border-t border-brand-text/10">
+    <div class="max-w-5xl mx-auto px-8">
+      <div class="text-center mb-20">
+        <p class="text-sm tracking-[0.4em] text-brand-accent mb-4">— SERVICES</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-light">私たちのサービス</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-12">
+        <article class="text-center">
+          <span class="material-symbols-outlined text-3xl text-brand-accent mb-6">spa</span>
+          <h3 class="font-serif text-2xl mb-4">丁寧な仕事</h3>
+          <p class="text-brand-muted text-sm leading-loose">
+            一つひとつの工程を、慌てず、丁寧に。当たり前のことを当たり前に積み重ねます。
+          </p>
+        </article>
+        <article class="text-center">
+          <span class="material-symbols-outlined text-3xl text-brand-accent mb-6">favorite</span>
+          <h3 class="font-serif text-2xl mb-4">真摯な対話</h3>
+          <p class="text-brand-muted text-sm leading-loose">
+            ご要望を伺うことから始まります。お客様の声に静かに耳を傾けます。
+          </p>
+        </article>
+        <article class="text-center">
+          <span class="material-symbols-outlined text-3xl text-brand-accent mb-6">history</span>
+          <h3 class="font-serif text-2xl mb-4">長く続く関係</h3>
+          <p class="text-brand-muted text-sm leading-loose">
+            短期的な成果ではなく、長くお付き合いいただける信頼関係を大切にします。
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works — horizontal carousel-style, restrained -->
+  <section class="py-24 border-t border-brand-text/10 bg-brand-bg-alt">
+    <div class="max-w-6xl mx-auto px-8">
+      <div class="mb-16">
+        <p class="text-sm tracking-[0.4em] text-brand-accent mb-4">— SELECTED WORKS</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-light">私たちが手がけた仕事</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-10">
+        <article class="group">
+          <div class="aspect-[4/3] overflow-hidden mb-5">
+            <img src="https://placehold.co/800x600/F3EFE7/7A7468?text=Work+01" alt="実績1" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+          </div>
+          <p class="text-xs tracking-[0.3em] text-brand-accent mb-2">CASE 01</p>
+          <h3 class="font-serif text-2xl">取り組み事例 01</h3>
+          <p class="text-brand-muted text-sm leading-loose mt-3">
+            プロジェクトの背景と取り組みの概要をここに記載します。
+          </p>
+        </article>
+        <article class="group">
+          <div class="aspect-[4/3] overflow-hidden mb-5">
+            <img src="https://placehold.co/800x600/F3EFE7/7A7468?text=Work+02" alt="実績2" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+          </div>
+          <p class="text-xs tracking-[0.3em] text-brand-accent mb-2">CASE 02</p>
+          <h3 class="font-serif text-2xl">取り組み事例 02</h3>
+          <p class="text-brand-muted text-sm leading-loose mt-3">
+            プロジェクトの背景と取り組みの概要をここに記載します。
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- About — magazine feature style -->
+  <section class="py-32 border-t border-brand-text/10">
+    <div class="max-w-5xl mx-auto px-8 grid md:grid-cols-12 gap-12">
+      <div class="md:col-span-4">
+        <p class="text-sm tracking-[0.4em] text-brand-accent mb-4">— ABOUT</p>
+        <h2 class="font-serif text-3xl md:text-4xl font-light leading-tight">
+          私たちのこと
+        </h2>
+      </div>
+      <div class="md:col-span-8 text-brand-muted leading-loose">
+        <p class="mb-6">
+          {{COMPANY_NAME}} は、{{INDUSTRY_JA}} 分野で、長い年月をかけてお客様との信頼を積み重ねてきました。
+          私たちは派手な看板を掲げません。けれど、一度ご依頼いただいたお客様には、必ずまた声をかけていただける。
+          そんな仕事を、これからも続けていきたいと思っています。
+        </p>
+        <p class="mb-10">
+          時代が変わっても、変えてはならないものがあります。誠実であること、丁寧であること、そして、
+          お客様の話を最後まで聴くこと。私たちは、そういう当たり前を、当たり前に大切にしてきました。
+        </p>
+        <a href="/about/" class="inline-flex items-center gap-2 text-brand-text border-b border-brand-text pb-1 hover:text-brand-accent hover:border-brand-accent">
+          会社案内を見る
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact — understated -->
+  <section class="py-24 border-t border-brand-text/10 bg-brand-bg-alt">
+    <div class="max-w-3xl mx-auto px-8 text-center">
+      <p class="text-sm tracking-[0.4em] text-brand-accent mb-6">— CONTACT</p>
+      <h2 class="font-serif text-4xl md:text-5xl font-light mb-8">お気軽にお声がけください</h2>
+      <p class="text-brand-muted leading-loose mb-12">
+        どんな小さなご相談でも、まずはお話を伺うことから始めます。お問い合わせフォームよりご連絡ください。
+      </p>
+      <a href="/contact/" class="inline-flex items-center gap-3 bg-brand-primary text-white px-10 py-4 hover:bg-brand-accent transition">
+        <span class="material-symbols-outlined text-base">mail_outline</span>
+        お問い合わせフォームへ
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 border-t border-brand-text/10">
+    <div class="max-w-6xl mx-auto px-8 flex flex-col md:flex-row justify-between gap-6 text-sm text-brand-muted">
+      <div>
+        <p class="font-serif text-lg text-brand-text mb-2">{{COMPANY_NAME}}</p>
+        <p>{{INDUSTRY_JA}}</p>
+      </div>
+      <nav class="flex flex-wrap gap-6">
+        <a href="/" class="hover:text-brand-accent">ホーム</a>
+        <a href="/about/" class="hover:text-brand-accent">会社案内</a>
+        <a href="/services/" class="hover:text-brand-accent">サービス</a>
+        <a href="/news/" class="hover:text-brand-accent">お知らせ</a>
+        <a href="/contact/" class="hover:text-brand-accent">お問い合わせ</a>
+      </nav>
+      <div>
+        © 2026 {{COMPANY_NAME}}.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

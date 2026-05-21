@@ -1,0 +1,62 @@
+---
+/**
+ * 共通ヘッダー — 全ページで使う。<header> / <nav> のセマンティクスはここに閉じ込める。
+ */
+import MobileNav from './react/MobileNav.jsx';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { t, buildLocaleUrl, defaultLocale } from '../i18n/t';
+import type { Locale } from '../i18n/t';
+
+interface NavItem {
+  label: string;
+  href: string;
+}
+interface Props {
+  siteName?: string;
+  navItems?: NavItem[];
+  locale?: Locale;
+}
+
+const { siteName = 'La Nature', navItems, locale = defaultLocale } = Astro.props;
+
+const BASE = import.meta.env.BASE_URL;
+
+const defaultNav: NavItem[] = [
+  { label: t('common.nav.home', locale),     href: buildLocaleUrl(locale, '', BASE) },
+  { label: t('common.nav.services', locale), href: buildLocaleUrl(locale, 'la-nature-de-dekiru-koto/', BASE) },
+  { label: t('common.nav.menu', locale),     href: buildLocaleUrl(locale, 'menyu-ryokin/', BASE) },
+  { label: t('common.nav.flow', locale),     href: buildLocaleUrl(locale, 'shijutsu-no-nagare/', BASE) },
+  { label: t('common.nav.staff', locale),    href: buildLocaleUrl(locale, 'sutaffu-shokai/', BASE) },
+  { label: t('common.nav.news', locale),     href: buildLocaleUrl(locale, 'burogu/', BASE) },
+  { label: t('common.nav.contact', locale),  href: buildLocaleUrl(locale, 'akusesu/', BASE) },
+];
+const resolvedNav = navItems ?? defaultNav;
+---
+<header class="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-[var(--color-accent)]/40">
+  <div class="container mx-auto px-6 flex items-center justify-between h-20">
+    <a href={buildLocaleUrl(locale, '', BASE)}
+       class="tracking-[0.2em] text-primary uppercase text-base font-light"
+       style="font-family: var(--font-heading);">
+      LA NATURE
+    </a>
+    <nav class="hidden xl:flex items-center gap-8" aria-label="グローバルナビゲーション">
+      {resolvedNav.map(item => (
+        <a
+          href={item.href}
+          class="text-[11px] tracking-[0.12em] text-muted-foreground hover:text-primary transition-colors duration-300 uppercase whitespace-nowrap"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="https://beauty.hotpepper.jp/kr/slnH000523353/"
+         target="_blank" rel="noopener noreferrer"
+         class="hidden md:inline-flex items-center bg-primary text-white px-6 py-2.5 text-[11px] tracking-widest uppercase hover:bg-primary/90 transition-all duration-300 whitespace-nowrap">
+        {t('common.cta.reserve', locale)}
+      </a>
+      <LanguageSwitcher locale={locale} />
+      <MobileNav client:idle navItems={resolvedNav} />
+    </div>
+  </div>
+</header>

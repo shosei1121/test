@@ -1,0 +1,606 @@
+{
+  "common": {
+    "nav": {
+      "home": "Home",
+      "about": "About La Nature",
+      "services": "Our Services",
+      "menu": "Menu & Pricing",
+      "flow": "Treatment Flow",
+      "staff": "Staff",
+      "news": "Blog",
+      "news_page": "News",
+      "contact": "Access & Contact"
+    },
+    "footer": {
+      "copyright": "© 2026 〜Thermal Wellness & Skin Care Salon〜 La Nature. All rights reserved.",
+      "address_label": "Address",
+      "phone_label": "Phone",
+      "email_label": "Email",
+      "tagline": "A sacred space where medical expertise meets Japanese herbal and Western herb fusion for deep cellular regeneration",
+      "salon_name": "〜Thermal Wellness & Skin Care Salon〜 La Nature",
+      "nav_label": "Navigation",
+      "info_label": "Salon Information"
+    },
+    "cta": {
+      "contact": "Contact Us",
+      "learn_more": "Learn More",
+      "view_all": "View All",
+      "reserve": "Book Now",
+      "hotpepper": "Book on HotPepper Beauty"
+    },
+    "language_switcher": {
+      "aria_label": "Switch language"
+    }
+  },
+  "home": {
+    "hero": {
+      "title": "Deep Harmony from Within: The Quiet of Japanese Herbalism",
+      "subtitle": "A thermal wellness & skin care salon where medical expertise fuses with Japanese herbal and Western herb traditions — La Nature",
+      "cta_primary": "Book Now",
+      "cta_secondary": "About La Nature"
+    },
+    "about": {
+      "heading": "Our Philosophy",
+      "subheading": "True Transformation Beyond Surface Relaxation",
+      "body": "La Nature's vision transcends fleeting relaxation. We focus on cellular-level circulation and the profound reconstruction of mind and body. We integrate the functional power of Western herbs with the harmonizing strength of traditional Japanese herbal plants rooted in Japan's climate and soil. Drawing from 40 years of medical institution expertise, we analyze each individual's biorhythm and awaken the inherent power of self-regulation from deep within.",
+      "quote": "Rejuvenation from the depths—transcending momentary relaxation"
+    },
+    "recommended": {
+      "heading": "Recommended For",
+      "items": {
+        "1": {
+          "title": "Those Seeking to Strengthen Skin Barrier & Regeneration",
+          "body": "We approach the depths beyond surface care, awakening your skin's natural regenerative power."
+        },
+        "2": {
+          "title": "Those Wanting to Regulate Core Temperature & Resolve Chronic Stagnation",
+          "body": "Japanese herbal steam dissolves years of accumulated coldness and fatigue, restoring circulation."
+        },
+        "3": {
+          "title": "Those Seeking Autonomic Nervous System Balance & Deep Restoration",
+          "body": "We bring quietude to body and mind, helping you reclaim true recovery and inner harmony."
+        },
+        "4": {
+          "title": "Those Seeking Fundamental Beauty Through Herbal Constitution Tuning",
+          "body": "Ancient plant wisdom and modern science unite to reveal your natural radiance from within."
+        }
+      }
+    },
+    "core_values": {
+      "heading": "Three Pillars of La Nature",
+      "items": {
+        "1": {
+          "title": "Deep Regeneration",
+          "subtitle": "Regeneration",
+          "body": "Enveloped in a mantle, bathed in Japanese herbal steam, we regulate deep body temperature and autonomic function—awakening the innate wellness that emerges from within."
+        },
+        "2": {
+          "title": "Constitutional Tuning",
+          "subtitle": "Tuning",
+          "body": "Drawing on 40 years of expertise, we precisely read your current state. We select optimal ingredients for the day and 'tune' your balance with precision."
+        },
+        "3": {
+          "title": "Japanese-Western Integration",
+          "subtitle": "Integration",
+          "body": "We blend 'Japanese herbs' like kuromoji and loquat leaf with carefully selected 'Western herbs'—merging two traditions and sciences into our unique methodology."
+        }
+      }
+    },
+    "services": {
+      "heading": "Our Services",
+      "intro": "Three approaches to deep mind-body regeneration. Tailored treatments aligned with your constitution and biorhythm.",
+      "items": {
+        "1": {
+          "name": "Japanese Herbal Steam",
+          "summary": "Japanese herbal steam approaches your body's depths. Experience the purifying and regenerative power of plants long used in traditional practice.",
+          "cta": "Learn More"
+        },
+        "2": {
+          "name": "Thermal Wellness Care",
+          "summary": "Regulate core temperature and resolve chronic coldness and stagnation. Constitutional tuning through autonomic rebalancing promotes fundamental transformation.",
+          "cta": "Learn More"
+        },
+        "3": {
+          "name": "Skin Care",
+          "summary": "Strengthen skin barrier function and regenerative capacity through foundational skincare. Inner circulation creates outer radiance.",
+          "cta": "Learn More"
+        }
+      }
+    },
+    "features": {
+      "1": {
+        "title": "Deep Regeneration",
+        "body": "Enveloped in a mantle, bathed in Japanese herbal steam, we regulate deep body temperature and autonomic function—awakening the innate wellness that emerges from within."
+      },
+      "2": {
+        "title": "Constitutional Tuning",
+        "body": "Drawing on 40 years of expertise, we precisely read your current state. We select optimal ingredients for the day and 'tune' your balance with precision."
+      },
+      "3": {
+        "title": "Japanese-Western Integration",
+        "body": "We blend 'Japanese herbs' like kuromoji and loquat leaf with carefully selected 'Western herbs'—merging two traditions and sciences into our unique methodology."
+      }
+    },
+    "wakan_steam": {
+      "heading": "Japanese Herbal Steam — Experience the Difference Yourself",
+      "body": "We use Japanese herbal plants nurtured by Japan's climate. These are plants traditionally employed for purification and regeneration. Rather than rely on words alone, we ask you to experience this 'difference' through all your senses.",
+      "features": {
+        "1": {
+          "title": "Dialogue in Stillness",
+          "body": "As if placed in a silent forest, we deliver steam to each cell, promoting autonomic nervous system rebalancing."
+        },
+        "2": {
+          "title": "Resonance to the Depths",
+          "body": "Through skin and breath, carefully selected Japanese herbal compounds reach deep within, regenerating true wellness from inside."
+        },
+        "3": {
+          "title": "Savoring the Afterglow",
+          "body": "After treatment, we offer Japanese herbal tea matched to your needs. Circulation is harmonized both externally and internally throughout the session."
+        }
+      }
+    },
+    "hotpepper": {
+      "heading": "Book via HotPepper Beauty",
+      "sub": "Online reservations available 24/7",
+      "cta": "Book on HotPepper Beauty"
+    },
+    "works": {
+      "heading": "Client Transformations"
+    },
+    "cta": {
+      "heading": "We Look Forward to Your Visit",
+      "body": "For reservations and consultations, please use HotPepper Beauty or our contact form. First-time guests receive detailed guidance with care."
+    }
+  },
+  "about": {
+    "page": {
+      "title": "About La Nature | 〜Thermal Wellness & Skin Care Salon〜 La Nature",
+      "description": "Discover the concept and philosophy of La Nature, a thermal wellness & skin care salon that draws on 40 years of medical expertise and fuses Japanese herbs with Western herbal traditions for deep regeneration."
+    },
+    "message": {
+      "heading": "Our Philosophy",
+      "subheading": "True Transformation Beyond Surface Relaxation",
+      "body": "La Nature's vision transcends fleeting relaxation. We focus on cellular-level circulation and the profound reconstruction of mind and body. We integrate the functional power of Western herbs with the harmonizing strength of traditional Japanese herbal plants rooted in Japan's climate and soil. Drawing from 40 years of medical institution expertise, we analyze each individual's biorhythm and awaken the inherent power of self-regulation from deep within.",
+      "quote": "Dignified warmth, scientifically mysterious"
+    },
+    "company": {
+      "heading": "Salon Information",
+      "name": {
+        "label": "Salon Name"
+      },
+      "representative": {
+        "label": "Owner"
+      },
+      "founded": {
+        "label": "Founded"
+      },
+      "address": {
+        "label": "Address"
+      },
+      "phone": {
+        "label": "Phone"
+      },
+      "business": {
+        "label": "Business"
+      }
+    },
+    "philosophy": {
+      "heading": "La Nature's Philosophy",
+      "body": "True transformation beyond surface relaxation. Under three pillars—Deep Regeneration, Constitutional Tuning, and Japanese-Western Integration—we provide treatments attuned to each guest's biorhythm and constitution.",
+      "positioning": "A unique thermal wellness & skin care salon offering deep cellular regeneration through the fusion of medical expertise with traditional Japanese and Western herbal traditions"
+    },
+    "history": {
+      "heading": "Our Journey",
+      "body": "La Nature was born from 40 years of experience in medical institutions. We continuously refine our unique methodology that fuses Japanese herbal plants with Western herbs, centering on thermal wellness and skin care."
+    },
+    "key_traits": {
+      "heading": "Five Reasons to Choose La Nature",
+      "items": {
+        "1": "Original methodology blending Japanese herbs & Western herbs",
+        "2": "Scientific foundation from 40 years of medical expertise",
+        "3": "Deep-reaching approach to core temperature & autonomic function",
+        "4": "Fully personalized constitutional tuning",
+        "5": "Comprehensive wellness care including post-treatment resonance"
+      }
+    }
+  },
+  "services": {
+    "page": {
+      "title": "Our Services | 〜Thermal Wellness & Skin Care Salon〜 La Nature",
+      "description": "Discover our three service approaches—Japanese herbal steam, thermal wellness care, and skin care—designed to promote deep mind-body regeneration."
+    },
+    "intro": {
+      "heading": "Our Services",
+      "body": "Three treatment approaches for deep mind-body harmony. Drawing on 40 years of medical expertise and fusing Japanese herbs with Western herbal traditions, we provide optimal treatments tailored to your constitution and biorhythm."
+    },
+    "items": {
+      "1": {
+        "name": "Japanese Herbal Steam",
+        "summary": "Japanese herbal steam approaches your body's depths. Experience the purifying and regenerative power of plants long used in traditional practice through all five senses.",
+        "detail": "We carefully select Japanese herbal plants like kuromoji and loquat leaf, enveloping you in their steam. This unique treatment regulates deep body temperature and promotes autonomic nervous system rebalancing. After your session, we offer Japanese herbal tea tailored to your needs, harmonizing circulation both externally and internally.",
+        "features": {
+          "1": {
+            "title": "Dialogue in Stillness",
+            "body": "As if placed in a silent forest, we deliver steam to each cell, promoting autonomic nervous system rebalancing."
+          },
+          "2": {
+            "title": "Resonance to the Depths",
+            "body": "Through skin and breath, carefully selected Japanese herbal compounds reach deep within."
+          },
+          "3": {
+            "title": "Savoring the Afterglow",
+            "body": "Japanese herbal tea matched to your needs harmonizes circulation both externally and internally."
+          }
+        }
+      },
+      "2": {
+        "name": "Thermal Wellness Care",
+        "summary": "Regulate core temperature and resolve chronic coldness and stagnation. Constitutional tuning through autonomic rebalancing promotes fundamental transformation.",
+        "detail": "Thermal wellness care directly approaches core body temperature, working at the root of chronic coldness and fatigue. Based on medical insights into your biorhythm, we select optimal treatments to restore your body's natural temperature regulation and autonomic harmony."
+      },
+      "3": {
+        "name": "Skin Care",
+        "summary": "Strengthen skin barrier function and regenerative capacity through foundational skincare. Inner circulation creates outer radiance.",
+        "detail": "Our skin care approach focuses on the barrier function and self-regenerative capacity residing in skin's deeper layers. Japanese herbal and Western herbal plant compounds activate cellular circulation, guiding you toward naturally radiant, healthy skin. We seek lasting transformation in skin quality itself, not fleeting effects."
+      }
+    },
+    "cta": {
+      "heading": "Book or View Menu",
+      "body": "For detailed menu and pricing, please visit our menu page. Reservations are available online through HotPepper Beauty.",
+      "menu_link": "View Menu & Pricing",
+      "reserve_link": "Book on HotPepper Beauty"
+    },
+    "page_sections": {
+      "care_value": {
+        "heading": "What La Nature Values",
+        "body": "With seasonal changes and shifts in daily rhythms, many experience coldness, puffiness, and skin fluctuations. La Nature addresses these concerns not through surface care alone, but by 'harmonizing circulation.' We offer a time to lighten heart and body, revealing your natural beauty."
+      },
+      "herb_care": {
+        "heading": "Thermal Wellness Care with Potable Herbs",
+        "body": "All herbs we use are safe to drink. By combining 'drinking' and 'steaming,' we warm your body from within and support circulation harmony. Recommended for those with coldness concerns, sluggish sensations, and those seeking relaxation."
+      },
+      "habit_care": {
+        "heading": "Circulation Care Habits That Harmonize with Repetition",
+        "body": "Herbal steaming serves as both rejuvenation and a conditioning practice. Repeated sessions cultivate an easier state of warmth and well-being. By incorporating this thermal wellness habit into daily life, we offer a sustainable wellness practice."
+      },
+      "facial": {
+        "heading": "Facial Care for Healthy Skin",
+        "body": "We offer facial menus tailored to your skin concerns. Gently removing aged keratin while delivering beauty actives to the stratum corneum, we guide you toward radiant, smooth skin. Recommended for pore impurities, roughness, dullness, and unbalanced skin tone."
+      },
+      "lift_care": {
+        "heading": "Care for a Refined Appearance",
+        "body": "Using beauty equipment with minimal skin stress, we support facial line refinement and skin firming. Many guests notice a more defined appearance immediately following treatment."
+      },
+      "private_space": {
+        "heading": "Complete Private Treatment Space",
+        "body": "A women-only, appointment-only private salon. We provide a relaxed setting where you can be fully yourself. We propose care without pressure, attuned to each individual's concerns and condition."
+      },
+      "owner_message": {
+        "heading": "A Message from Our Owner",
+        "body": "Each person's concerns differ, and they shift with body condition and lifestyle. At La Nature, we treasure the time to lighten both body and spirit through care that works from within. We invite you to spend time reconnecting with yourself at our salon."
+      },
+      "recommended": {
+        "heading": "Recommended For",
+        "items": {
+          "1": "Those who tend toward coldness and wish to warm their bodies",
+          "2": "Those prone to puffiness seeking a more refined appearance",
+          "3": "Those wishing to balance their skin condition",
+          "4": "Those seeking quality relaxation time",
+          "5": "Those desiring personalized care"
+        }
+      }
+    }
+  },
+  "menu": {
+    "page": {
+      "title": "Menu & Pricing | 〜Thermal Wellness & Skin Care Salon〜 La Nature",
+      "description": "Browse La Nature's complete menu and pricing. From signature courses to individual treatments, we offer services tailored to your needs."
+    },
+    "hero": {
+      "title": "Menu & Pricing",
+      "subtitle": "Select the perfect treatment for your constitution and biorhythm"
+    },
+    "recommended": {
+      "heading": "Recommended Menus",
+      "body": "For first-time guests, we offer recommended courses designed to address common concerns with confidence.",
+      "badge": "Popular"
+    },
+    "single": {
+      "heading": "Individual Treatments",
+      "body": "We also offer individual treatments tailored to specific concerns. After consultation, we recommend an optimal combination."
+    },
+    "hotpepper": {
+      "heading": "Book via HotPepper Beauty",
+      "sub": "View pricing and availability and book online through HotPepper Beauty",
+      "cta": "View Menu & Pricing on HotPepper Beauty"
+    },
+    "note": {
+      "tax": "All prices include tax",
+      "consultation": "Free initial consultation"
+    },
+    "items": {
+      "recommended": {
+        "1": {
+          "name": "【Limited to 2 Guests Daily】Herbal Steam & Pore Cleansing for Radiant Skin",
+          "price": "¥8,000",
+          "original_price": "¥8,800",
+          "badge": "Limited",
+          "body": "Address temperature swings and skin concerns simultaneously! Deep herbal steam warming followed by thorough pore cleansing. Flush accumulated impurities and restore luminous, resilient skin from within!"
+        },
+        "2": {
+          "name": "【Thermal Wellness】For Coldness Concerns: 60-Minute Herbal Steam",
+          "price": "¥4,800",
+          "body": "Herbal steam customized to your needs♪ Includes foot bath for deep warming. Highly effective for coldness and puffiness. Relax fully in our serene space★"
+        },
+        "3": {
+          "name": "【Cold Remedy】Hot Stone & Herbal Steam for Metabolism Boost",
+          "price": "¥6,300",
+          "body": "We warm your back and feet with heated stones and oil, harmonizing circulation before herbal steam. Experience blissful relaxation with surprising perspiration and skin radiance! (Includes consultation)"
+        },
+        "4": {
+          "name": "【Detox & Slimming】Detox & Body Sculpting",
+          "price": "¥6,300",
+          "body": "Herbal blends specifically for detox and slimming! Gua sha targets lymphatic congestion! Experience powerful detox through deep perspiration♪ 45-minute foot bath + herbal steam. Herbal tea included."
+        },
+        "5": {
+          "name": "【Fertility & Uterine Care】Hot Stone & Herbal Steam for Deep Uterine Warming",
+          "price": "¥6,300",
+          "body": "For those in fertility journeys or experiencing feminine concerns. Heated stones warm your lower abdomen and deep tissues before herbal steam. We support your body's natural preparation for conception!"
+        },
+        "6": {
+          "name": "【Rejuran Peeling】Korean Rejuran Peeling★Snow Peel",
+          "price": "¥15,500",
+          "body": "Cleansing → Pore deep cleanse → Microneedling (spicules) → Masque → Finishing. Refines texture, boosts radiance, anti-aging benefits. Pore cleanse included for maximum effectiveness◎"
+        },
+        "7": {
+          "name": "【Sagging & Puffiness Relief】Hydra Pore Cleanse & Airbar",
+          "price": "¥10,000",
+          "body": "Drain facial puffiness and lift for a refined, sculpted appearance! Hydra cleanse boosts radiance! High-frequency facial release → High-pressure stem cell serum infusion → Masque → Head massage → Finishing"
+        },
+        "8": {
+          "name": "【Leg Puffiness Relief】Lymphatic Massage + Herbal Steam (w/ Foot Bath)",
+          "price": "¥7,300",
+          "body": "Heated stone massage releases tension from back through feet → Foot bath + 45-minute herbal steam → Additional lower body lymphatic massage for sculpted legs! Especially recommended for those with leg coldness, puffiness, and cellulite concerns!"
+        }
+      },
+      "single": {
+        "1": {
+          "name": "【Deep Warming】Coldness & Puffiness Relief - Thermal Wellness Herbal Steam",
+          "price": "¥4,800",
+          "body": "Ideal for those with significant coldness seeking robust warmth♪ Customized herbal steam with your needs in mind♪ Includes consultation"
+        },
+        "2": {
+          "name": "Leg Puffiness Relief - Sculpting Course",
+          "price": "¥7,300",
+          "body": "Gua sha lymphatic massage → Foot bath + Herbal steam → Renewed lower body lymphatic massage. Especially recommended for leg puffiness and coldness concerns!"
+        },
+        "3": {
+          "name": "【Fertility Recommended】Gentle Uterine Warming Course",
+          "price": "¥6,300",
+          "body": "Hot stone + Herbal steam (w/ foot bath). For those in fertility journeys or experiencing feminine concerns. We support your body's natural preparation for conception!"
+        },
+        "4": {
+          "name": "Non-Needle Beauty Acupuncture! Airbar for Refined Features♪ Stem Cell Serum for Radiant Skin♪",
+          "price": "¥10,000",
+          "body": "High-pressure jets deliver beauty actives deep into skin! Cleansing → Gentle peeling → EMS → Airbar → Masque for radiant, lifted results♪ No downtime◎"
+        },
+        "5": {
+          "name": "【Toward Poreless Porcelain Skin!】Pore Reset Course",
+          "price": "¥5,500",
+          "body": "Reset pores with beauty serums◎ Cleansing → Gentle peeling → Pore deep cleanse (full face) → Finishing"
+        },
+        "6": {
+          "name": "Korean Rejuran Peeling★Snow Peel (Returning Guest Discount)",
+          "price": "¥13,500",
+          "original_price": "¥15,500",
+          "body": "Maintain your radiant results! Special pricing for existing clients! Cleansing → Pore deep cleanse → Microneedling (spicules) infusion → Masque → Finishing"
+        },
+        "7": {
+          "name": "【Korean Brightening】Korean Rejuran Peeling★Snow Peel★First-Time Guest Discount",
+          "price": "¥9,800",
+          "original_price": "¥15,500",
+          "body": "Gently remove aged keratin while infusing PDRN (Salmon DNA) via natural microneedles (spicules). Reach skin's depths, stimulate cells. Enhanced radiance, firmness, and luminosity◎"
+        }
+      }
+    }
+  },
+  "flow": {
+    "page": {
+      "title": "Treatment Flow | 〜Thermal Wellness & Skin Care Salon〜 La Nature",
+      "description": "Learn how we guide you from arrival through aftercare. First-time guests are fully supported throughout."
+    },
+    "hero": {
+      "title": "Treatment Flow",
+      "subtitle": "From arrival to departure, we guide you with care. First-time guests welcome."
+    },
+    "steps": {
+      "heading": "From Arrival to Departure",
+      "intro": "First-time visits proceed smoothly with detailed guidance at every step.",
+      "items": {
+        "1": {
+          "title": "Booking",
+          "body": "Reserve through HotPepper Beauty or our contact form. Pre-visit consultations welcome."
+        },
+        "2": {
+          "title": "Consultation",
+          "body": "Upon arrival, we carefully listen to your body's current state and concerns. We analyze your biorhythm and propose the optimal treatment for that day."
+        },
+        "3": {
+          "title": "Treatment",
+          "body": "Based on your condition, we select premium ingredients and deliver deep mind-body treatment. Surrender to stillness and allow yourself to fully relax."
+        },
+        "4": {
+          "title": "Aftercare & Herbal Tea",
+          "body": "Following treatment, we provide Japanese herbal tea matched to your course. Internal and external care work in harmony, extending your session's benefits."
+        },
+        "5": {
+          "title": "Departure",
+          "body": "We share constitutional tuning guidance for your next visit. Personalized home care suggestions support your wellness journey."
+        }
+      }
+    },
+    "faq": {
+      "heading": "For First-Time Guests (FAQ)",
+      "items": {
+        "1": {
+          "question": "Is it okay if this is my first visit?",
+          "answer": "Absolutely. We provide careful pre-visit consultation and propose treatments suited to you. Please feel comfortable asking any questions."
+        },
+        "2": {
+          "question": "How long does treatment take?",
+          "answer": "Treatment duration varies by course, typically 60–120 minutes including consultation. See our menu page for specifics."
+        },
+        "3": {
+          "question": "What should I bring?",
+          "answer": "No special items needed. We provide towels and fresh wear. Comfortable, relaxed clothing helps you unwind further."
+        },
+        "4": {
+          "question": "Can I receive treatment while pregnant?",
+          "answer": "Safety is our priority. We adjust treatment to suit pregnancy. Please consult with us first."
+        }
+      }
+    }
+  },
+  "staff": {
+    "page": {
+      "title": "Staff | 〜Thermal Wellness & Skin Care Salon〜 La Nature",
+      "description": "Meet our staff. Specialists with 40 years of medical insight and passion for Japanese herbs and Western herbalism, devoted to supporting your constitutional harmony."
+    },
+    "hero": {
+      "title": "Our Staff",
+      "subtitle": "Specialists trained in medical expertise and herbal mastery guide your journey toward constitutional harmony"
+    },
+    "intro": {
+      "heading": "Our Staff",
+      "body": "La Nature's team brings together medical institution experience and deep knowledge of Japanese and Western herbs. We meet each guest's biorhythm with sincerity, supporting deep cellular regeneration."
+    },
+    "commitment": {
+      "heading": "Our Commitment",
+      "body": "Grounded in 40 years of medical institution expertise, we approach treatment with reverence for herbal plants and dedication to your wellbeing. Awakening your 'inherent power to harmonize yourself' is our mission. We deliver sincere, cell-level regeneration care—transcending fleeting comfort."
+    },
+    "members": {
+      "1": {
+        "name": "La Nature Kei",
+        "role": "Salon Owner (Herbal Coordinator)",
+        "bio1": "Hello, I'm La Nature Kei. Each guest's concerns vary with constitution, circulation, and life rhythms. That's why we prioritize 'care that works from within' rather than surface treatment alone. Through thermal wellness herbal treatments that activate circulation, I hope you'll experience 'the sensation of body and spirit becoming light.' I look forward to welcoming you and revealing your natural beauty.",
+        "bio2": "We're a thermal wellness salon dedicated to each guest's journey. As we age, various concerns naturally arise. These are universal, yet unique to each person—which is why we meet your specific needs. When you leave, we hope you smile and look forward to your next visit. We're here to support you with warmth and care. Please visit us!",
+        "specialty_label": "Specialty Techniques",
+        "specialty": "Hot Stone Therapy",
+        "hobby_label": "Hobbies & Current Interests",
+        "hobby": "I love visiting temples for sacred stamps, hiking, and photography! Current interests: digestive wellness, herbal medicine, and deepening herb knowledge♪"
+      }
+    }
+  },
+  "contact": {
+    "page": {
+      "title": "Access & Contact | 〜Thermal Wellness & Skin Care Salon〜 La Nature",
+      "description": "Find La Nature's location, hours, and contact form. Pre-visit consultations warmly welcomed."
+    },
+    "intro": {
+      "heading": "Access & Contact",
+      "body": "Reach out with questions about booking, treatments, or anything else. We eagerly await your first visit."
+    },
+    "access": {
+      "heading": "Access",
+      "address_label": "Address",
+      "station_label": "Nearest Station",
+      "map_label": "View on Map"
+    },
+    "hours": {
+      "heading": "Hours & Closure",
+      "open_label": "Hours",
+      "closed_label": "Closed"
+    },
+    "form": {
+      "heading": "Contact Form",
+      "name": {
+        "label": "Name",
+        "placeholder": "Hanako Yamada"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "example@email.com"
+      },
+      "subject": {
+        "label": "Subject",
+        "placeholder": "Booking Inquiry"
+      },
+      "message": {
+        "label": "Message",
+        "placeholder": "Please share your questions or concerns"
+      },
+      "submit": {
+        "label": "Send"
+      }
+    },
+    "success": {
+      "heading": "We've Received Your Inquiry",
+      "body": "Thank you for contacting La Nature. We'll review your message and respond within 2–3 business days."
+    }
+  },
+  "news": {
+    "page": {
+      "title": "La Nature Blog | 〜Thermal Wellness & Skin Care Salon〜 La Nature",
+      "description": "Expert insights on thermal wellness, skin care, and Japanese herbs. Practical guidance for daily constitutional care."
+    },
+    "intro": {
+      "heading": "La Nature Blog",
+      "body": "Expert knowledge on thermal wellness, skin care, and Japanese herbs. Discover practical guidance for daily wellness."
+    },
+    "latest": {
+      "heading": "Latest Articles"
+    },
+    "empty": {
+      "message": "Articles coming soon. Thank you for your patience."
+    },
+    "announcements": {
+      "heading": "Announcements",
+      "body": "Stay updated with our latest news."
+    }
+  },
+  "privacy": {
+    "page": {
+      "title": "Privacy Policy | 〜Thermal Wellness & Skin Care Salon〜 La Nature",
+      "description": "La Nature's privacy policy explains how we protect and manage your personal information."
+    },
+    "hero": {
+      "title": "Privacy Policy",
+      "subtitle": "Personal Information Protection"
+    },
+    "intro": "La Nature (〜Thermal Wellness & Skin Care Salon〜 La Nature) treats personal information protection as a critical responsibility and handles all information according to this policy.",
+    "sections": {
+      "collection": {
+        "heading": "Collection of Personal Information",
+        "body": "We may collect personal information—including your name, email, and phone number—when you contact or book with us. All collection occurs with your consent."
+      },
+      "purpose": {
+        "heading": "Use of Information",
+        "body": "We use collected information solely for responding to inquiries, confirming reservations, providing communications, and sharing service information. We will not use your information for any purpose beyond your consent."
+      },
+      "third_party": {
+        "heading": "Sharing with Third Parties",
+        "body": "Except as required by law, we do not share personal information with third parties without consent. Where we engage service providers, we ensure strict management protocols."
+      },
+      "security": {
+        "heading": "Information Security",
+        "body": "We implement appropriate safeguards against leaks, loss, and damage. Unnecessary personal information is disposed of securely."
+      },
+      "cookie": {
+        "heading": "About Cookies",
+        "body": "We use cookies to enhance our service, analyzing usage and improving experience. You may disable cookies in your browser settings, though some features may become unavailable."
+      },
+      "analytics": {
+        "heading": "Access Analytics",
+        "body": "We use Google Analytics to analyze site usage. Google Analytics collects data via cookies for anonymous analysis only—individual users are not identified."
+      },
+      "contact": {
+        "heading": "Contact",
+        "body": "For questions about personal information handling, please contact us via our form."
+      },
+      "revision": {
+        "heading": "Policy Updates",
+        "body": "We may revise this policy as laws and regulations change, without notice. Updated policies take effect upon posting to our site."
+      }
+    }
+  }
+}

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LA NATURE | Botanical Wellness Sanctuary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#d3b297",
+                    "outline": "#9a8f87",
+                    "tertiary-fixed": "#dee2ed",
+                    "on-secondary-fixed": "#291806",
+                    "primary-fixed-dim": "#d7c3b5",
+                    "on-primary-fixed-variant": "#52443a",
+                    "error-container": "#93000a",
+                    "on-tertiary": "#2c3138",
+                    "tertiary": "#c2c6d1",
+                    "outline-variant": "#4e453f",
+                    "secondary": "#e2c0a4",
+                    "primary-fixed": "#f4ded0",
+                    "on-error": "#690005",
+                    "on-secondary": "#412c19",
+                    "surface-container-lowest": "#0f0e0d",
+                    "on-primary": "#3b2e24",
+                    "primary": "#d7c3b5",
+                    "on-tertiary-container": "#797d86",
+                    "on-primary-fixed": "#241911",
+                    "on-primary-container": "#8b7a6e",
+                    "surface-bright": "#3b3937",
+                    "surface": "#151312",
+                    "surface-variant": "#373433",
+                    "secondary-container": "#5c442f",
+                    "on-surface": "#e7e1df",
+                    "background": "#151312",
+                    "surface-dim": "#151312",
+                    "secondary-fixed-dim": "#e2c0a4",
+                    "inverse-on-surface": "#32302f",
+                    "on-tertiary-fixed": "#171c23",
+                    "error": "#ffb4ab",
+                    "secondary-fixed": "#ffdcbf",
+                    "on-secondary-fixed-variant": "#59422d",
+                    "tertiary-container": "#0d1219",
+                    "surface-tint": "#d7c3b5",
+                    "surface-container-high": "#2c2928",
+                    "on-error-container": "#ffdad6",
+                    "primary-container": "#1a1008",
+                    "tertiary-fixed-dim": "#c2c6d1",
+                    "on-tertiary-fixed-variant": "#42474f",
+                    "surface-container": "#211f1e",
+                    "surface-container-highest": "#373433",
+                    "surface-container-low": "#1d1b1a",
+                    "inverse-surface": "#e7e1df",
+                    "on-surface-variant": "#d1c4bc",
+                    "on-background": "#e7e1df",
+                    "inverse-primary": "#6b5b50"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "24px",
+                    "panel-gap": "2px"
+            },
+            "fontFamily": {
+                    "subheading-gold": ["Manrope"],
+                    "display-hero": ["Playfair Display"],
+                    "label-caps": ["Manrope"],
+                    "headline-lg": ["Playfair Display"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "body-regular": ["Manrope"]
+            },
+            "fontSize": {
+                    "subheading-gold": ["14px", {"lineHeight": "20px", "letterSpacing": "0.4em", "fontWeight": "600"}],
+                    "display-hero": ["84px", {"lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "300"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                    "body-regular": ["16px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .kanji-watermark {
+            position: absolute;
+            font-family: 'Playfair Display', serif;
+            font-size: 40vh;
+            line-height: 1;
+            color: rgba(226, 192, 164, 0.05);
+            pointer-events: none;
+            z-index: 0;
+            user-select: none;
+        }
+        .reveal-gradient {
+            background: linear-gradient(to bottom, rgba(21, 19, 18, 0) 0%, rgba(21, 19, 18, 1) 100%);
+        }
+        .shadow-gold-glow:hover {
+            box-shadow: 0 0 15px rgba(226, 192, 164, 0.2);
+        }
+        .text-justified { text-align: justify; text-justify: inter-word; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0f0e0d; }
+        ::-webkit-scrollbar-thumb { background: #5c442f; }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-secondary selection:text-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full flex justify-between items-center px-margin-desktop py-gutter w-full z-50 border-b border-outline-variant/30 bg-transparent backdrop-blur-sm">
+<div class="font-display-hero text-headline-lg tracking-tighter text-secondary">LA NATURE</div>
+<nav class="hidden md:flex items-center gap-margin-mobile">
+<a class="font-subheading-gold text-subheading-gold text-primary border-b border-primary pb-1 transition-all duration-500 ease-in-out" href="#">Rituals</a>
+<a class="font-subheading-gold text-subheading-gold text-secondary/70 hover:text-secondary transition-all duration-500 ease-in-out" href="#">Sanctuary</a>
+<a class="font-subheading-gold text-subheading-gold text-secondary/70 hover:text-secondary transition-all duration-500 ease-in-out" href="#">Apothecary</a>
+<a class="font-subheading-gold text-subheading-gold text-secondary/70 hover:text-secondary transition-all duration-500 ease-in-out" href="#">Journal</a>
+</nav>
+<button class="font-label-caps text-label-caps px-unit*4 py-unit*2 border border-secondary text-secondary hover:bg-secondary/10 transition-all duration-300 px-6 py-3 uppercase tracking-[0.2em]">
+            Book Ceremony
+        </button>
+</header>
+<main>
+<!-- Section 1: Hero -->
+<section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-60 mix-blend-luminosity grayscale" data-alt="A cinematic, high-contrast photograph of thick white steam rising in a dark, atmospheric chamber. The lighting is theatrical and moody, with deep chiaroscuro shadows and soft, golden highlights catching the particles of vapor. The scene feels otherworldly and sacred, with a palette of charcoal, obsidian, and luminous warm gold." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT9nUV5uafIXC83_nZVFil07iV5jiKc6x-os-y9WZDui9DBEQAhSN_cMVNNQrwh1uqF1s4uKYaEIlmq3cg9D2CQzd5_it_HiwxCWE2kMb141ATAxHVR1pNQLBXAkrbwF6m-npfoQj_ZZ6B7_TwKp5XdzpEAafItyfzKmcIB_SGiouFdVEwdbY7CjFoeovs97-tmVXLsVvBVIGQQE5IqsjsRxxJAmKUWjgzpatZM6K0Wbf8ZZ81bf9F9YZd_YiE8ZlyBV7_FO9maVc4zw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</div>
+<div class="relative z-10 px-margin-desktop w-full max-w-7xl">
+<h1 class="font-display-hero text-[84px] md:text-[120px] leading-tight text-secondary tracking-tighter max-w-4xl drop-shadow-2xl">
+                    La Nature <br/>
+<span class="italic font-light">— 深部からの再生</span>
+</h1>
+<div class="mt-margin-mobile flex gap-gutter items-center">
+<button class="border border-secondary px-12 py-4 font-subheading-gold text-subheading-gold text-secondary hover:bg-secondary hover:text-primary-container transition-all duration-500 uppercase tracking-widest">
+                        Enter the Sanctuary
+                    </button>
+<div class="h-[1px] w-32 bg-secondary/30 hidden md:block"></div>
+</div>
+</div>
+<div class="kanji-watermark right-10 bottom-10 opacity-10">再生</div>
+</section>
+<!-- Section 2: Philosophy -->
+<section class="relative py-[204px] px-margin-desktop bg-surface-container-lowest flex flex-col items-center justify-center text-center overflow-hidden">
+<div class="absolute inset-0 z-0 opacity-20 flex justify-around items-center">
+<img class="w-1/3 object-contain blur-sm" data-alt="Abstract macro photography of dried botanical elements like brittle leaves and skeletal flowers against a near-black background. The texture is intricate and layered, highlighted by a very subtle gold rim lighting. The composition is minimalist with vast negative space, evoking a sense of ancient biological wisdom and scientific ritual." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0iWM5R_Bp5sGN5_IRXb8R0xJhYu62LpH0F_OaDAehl900aAxhLrj4439NdTNdAha7E6ebB1BrUM_kIct-1vnIXsgXS3g8ktLxHL5LwtnE0Hu6eBjXgih6-5VbwUCGGKTzAzMRDg_YhIeWbH7ORgn1sj5s5ISaSP2XNpJydL73LDv3bpb5DeNdP08AKwFc3dXuWd_v8_QX8_B3Xffh7TE3xd6wBUEN6quiaQnYHq5QMudMkWPA1x6JPMM3WwAOOC2BZByznFv_1L7mkw"/>
+</div>
+<div class="relative z-10 max-w-5xl">
+<p class="font-display-hero italic text-secondary text-headline-lg md:text-[56px] leading-relaxed mb-unit*4">
+                    "Healing is not an event, but a ceremonial return to the elemental self. We do not treat the body; we awaken its dormant botanical memory."
+                </p>
+<div class="font-subheading-gold text-subheading-gold text-primary mt-12 tracking-[0.5em] uppercase">
+                    The Manifesto
+                </div>
+</div>
+</section>
+<!-- Section 3: Recommended-for -->
+<section class="py-[153px] px-margin-desktop bg-background">
+<div class="flex flex-col md:flex-row justify-between items-end mb-margin-desktop border-b border-outline-variant/30 pb-gutter">
+<h2 class="font-display-hero text-headline-lg text-secondary">Ritual Invitations</h2>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-widest pb-2">For those seeking departure</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="group border border-outline-variant/30 p-gutter hover:border-secondary transition-all duration-700 bg-surface-container-low flex flex-col gap-6">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="cloud">cloud</span>
+<h3 class="font-display-hero text-3xl text-secondary">The Chronic Fatigue</h3>
+<p class="font-body-regular text-on-surface-variant text-justified opacity-80">For the high-functioning spirit whose light has begun to flicker. A deep restorative steam designed to clear neural pathways and reset the nervous system.</p>
+<a class="font-label-caps text-label-caps text-secondary underline underline-offset-8 decoration-1 hover:decoration-2 transition-all" href="#">Explore the Wakan Ritual</a>
+</div>
+<!-- Card 2 -->
+<div class="group border border-outline-variant/30 p-gutter hover:border-secondary transition-all duration-700 bg-surface-container-low flex flex-col gap-6">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="energy_savings_leaf">energy_savings_leaf</span>
+<h3 class="font-display-hero text-3xl text-secondary">Elemental Depletion</h3>
+<p class="font-body-regular text-on-surface-variant text-justified opacity-80">Re-integrating the body's mineral essence through botanical infusion. Focused on physical recovery, bone density, and lymphatic drainage.</p>
+<a class="font-label-caps text-label-caps text-secondary underline underline-offset-8 decoration-1 hover:decoration-2 transition-all" href="#">Explore the Apothecary</a>
+</div>
+<!-- Card 3 -->
+<div class="group border border-outline-variant/30 p-gutter hover:border-secondary transition-all duration-700 bg-surface-container-low flex flex-col gap-6">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="self_improvement">self_improvement</span>
+<h3 class="font-display-hero text-3xl text-secondary">Metabolic Stagnation</h3>
+<p class="font-body-regular text-on-surface-variant text-justified opacity-80">A high-contrast thermal journey to catalyze cellular regeneration. Awakening the skin's barrier and the blood's kinetic flow.</p>
+<a class="font-label-caps text-label-caps text-secondary underline underline-offset-8 decoration-1 hover:decoration-2 transition-all" href="#">Explore the Sanctuary</a>
+</div>
+</div>
+</section>
+<!-- Section 4: Three Core Values -->
+<section class="w-full flex flex-col">
+<div class="relative w-full h-[614px] flex flex-col md:flex-row border-b border-outline-variant/20 overflow-hidden">
+<div class="w-full md:w-1/2 flex items-center px-margin-desktop bg-surface-container-lowest z-10">
+<div class="max-w-md">
+<span class="font-display-hero text-outline-variant text-[120px] leading-none mb-4 block">I</span>
+<h3 class="font-display-hero text-headline-lg text-secondary mb-6">Scientific Ancestry</h3>
+<p class="font-body-regular text-on-surface opacity-70">We blend the rigorous precision of Japanese Wakan medicine with 21st-century bio-tracking to ensure your ritual is both sacred and effective.</p>
+</div>
+</div>
+<div class="hidden md:block w-1/2 relative grayscale contrast-125">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A detailed, close-up shot of traditional ceramic apothecary jars and scientific glass beakers arranged on a dark stone surface. The lighting is high-contrast, casting deep shadows while highlighting the smooth textures of the objects. The aesthetic is a fusion of ancient ritual and modern laboratory, with a palette of deep browns, blacks, and subtle gold reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC0HlkEILAKlqO7K9tmtbWaYHqpSlxILPij_ErCeWyLQMFEOmbRffy5uRLNatW55Mb67FcSpVehW4YVgC8bHxuNldBSJ7ILmH0mdDxumGOgw1C5mMjkyDFXzlG9FQbbOlKKUasKCV8lkVt7mRS6d3ZrQeWy5_S2mqtitWF8jry9TnjB0bw5vTHrPksn-cYxlPXAaRLnr1hlAKZ7r4Wdes86x4hlkZUtkOcdil1fnoPKbEYO00ZwtWn3gT_i8y62YqHafkO5GVVXR6cjA"/>
+</div>
+</div>
+<div class="relative w-full h-[614px] flex flex-col md:flex-row-reverse border-b border-outline-variant/20 overflow-hidden">
+<div class="w-full md:w-1/2 flex items-center px-margin-desktop bg-surface z-10">
+<div class="max-w-md">
+<span class="font-display-hero text-outline-variant text-[120px] leading-none mb-4 block">II</span>
+<h3 class="font-display-hero text-headline-lg text-secondary mb-6">Botanic Reverence</h3>
+<p class="font-body-regular text-on-surface opacity-70">Every leaf, bark, and root is harvested according to the solar calendar, preserving the volatile oils that form the soul of our steam rituals.</p>
+</div>
+</div>
+<div class="hidden md:block w-1/2 relative">
+<img class="absolute inset-0 w-full h-full object-cover grayscale opacity-50" data-alt="A dramatic high-angle shot of dried Biwa leaves and Kuromoji bark scattered on a black textured surface. Intense directional lighting creates long, sharp shadows and highlights the intricate biological patterns of the botanical specimens. The mood is scientific and reverent, utilizing a palette of deep charcoal and muted wood tones with occasional golden flares." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcXo2Dqd2_T24UFwxXVo1buAFbeBeLuPJoDhHeSSQE4al0bZe_6-0TeBqav-iA83w8vmSjmRLNjPtuT4hdAC0Kjc8eAIja0EswBGDi0ArGwracNcHf1pgD2hC0ObQkBaU8lGdA-BhGyWrCpWUQGYuLhaKcoPxy8khgMFHTeSiYXBwT2BZyhCAM12Ehn_HMeWFML51Qaf1eHvmmfNbTwWM-eC6788qic78L7os3EuEJx9hsqVGOEf5nCudcMy-H6EY0HpoAT_3MKEAxOQ"/>
+</div>
+</div>
+<div class="relative w-full h-[614px] flex flex-col md:flex-row border-b border-outline-variant/20 overflow-hidden">
+<div class="w-full md:w-1/2 flex items-center px-margin-desktop bg-surface-container-high z-10">
+<div class="max-w-md">
+<span class="font-display-hero text-outline-variant text-[120px] leading-none mb-4 block">III</span>
+<h3 class="font-display-hero text-headline-lg text-secondary mb-6">Spatial Silence</h3>
+<p class="font-body-regular text-on-surface opacity-70">Our sanctuary is designed to eliminate external stimulus. It is a sensory void where the only presence is the breath and the warmth of the herbs.</p>
+</div>
+</div>
+<div class="hidden md:block w-1/2 relative grayscale contrast-150">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="An interior shot of a minimalist, dark architectural space featuring clean lines and extreme shadow. A single shaft of light illuminates a polished stone floor. The aesthetic is hushed and premium, evoking a sense of deep sanctuary and sensory deprivation. The color scheme is almost entirely black and dark grey with a single, intense warm golden highlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgQA9yvFsw2THzWRBAnimJiJ73N19cKoCrXMuBJd2JsD9yjEP6q50cGvvpwlO2Su6XgYH1BS44-L6WeJ2lOSvKCx5tOxK_CgQyG6StSjnOdwOohogiCwl6B6wG4Qm6GXBjm7GCi-6S3NfTSs8d1ieTOGKjMou8UTBYGfpEjulH3my1S4bMHC1cXlZb7aTAewW3ACzC1MlV7Z12AU7jyVXtCPfGJbwxDDSLlJxBMXiKsDpm40lh3RoSok1vm1j7U9aErwsx823gncvp0w"/>
+</div>
+</div>
+</section>
+<!-- Section 5: Services (Editorial Split) -->
+<section class="py-[153px]">
+<div class="px-margin-desktop mb-margin-desktop">
+<h2 class="font-subheading-gold text-subheading-gold text-primary tracking-[0.6em] uppercase">The Ceremonies</h2>
+</div>
+<div class="flex flex-col gap-[102px]">
+<!-- Service 1 -->
+<div class="flex flex-col md:flex-row h-screen">
+<div class="w-full md:w-1/2 h-full order-2 md:order-1 flex items-center px-margin-desktop">
+<div class="max-w-lg">
+<h4 class="font-display-hero text-5xl text-secondary mb-8">Wakan Steam Ritual</h4>
+<p class="font-body-regular text-lg mb-8 leading-relaxed">A core sanctuary offering. Utilizing a bespoke blend of twelve regional Japanese herbs, this steam ceremony opens the pores and the psyche, allowing for a deep biological purge of environmental toxins.</p>
+<ul class="flex flex-col gap-4 font-label-caps text-label-caps text-outline mb-12">
+<li class="flex items-center gap-4"><span class="w-1.5 h-1.5 bg-secondary"></span> 90 MINUTE CEREMONY</li>
+<li class="flex items-center gap-4"><span class="w-1.5 h-1.5 bg-secondary"></span> BIWA LEAF INFUSION</li>
+<li class="flex items-center gap-4"><span class="w-1.5 h-1.5 bg-secondary"></span> KUROMOJI BARK MIST</li>
+</ul>
+<button class="font-subheading-gold text-subheading-gold text-secondary underline underline-offset-8">DETAILS &amp; BOOKING</button>
+</div>
+</div>
+<div class="w-full md:w-1/2 h-full order-1 md:order-2">
+<img class="w-full h-full object-cover grayscale" data-alt="A high-fashion editorial style photograph of a person enveloped in thick, swirling steam within a dark chamber. The person is partially obscured by the mist, creating a sense of mystery and luxury. The lighting is theatrical, with golden rays piercing through the vapor. The palette is dominated by dark ebony tones and brilliant warm gold highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz-awkUaNYxi9DV67rTA0O8BHlJv9-HVszUbSuJP0TRrhzMrzqFXM_20Y8ljmBV5pYvZzdB_pbCdDj96PpYJXLqImQst-Uq5PRBPXRpKaTZolsMZNA9MrISmQJWa8JLugynuk6RNJuHM_kua-gLsdo6_HKZSON1uhKh-w6miBZZrhPmIBmqqhH72C1U6xlEc3_r-DPT4GjFYFCfdWtsRIk5VGLD4tEIe3LnEKZwTrC0BO7ZeFL8SQQcknLmN9iXwQF1vabqBEjYHM5xg"/>
+</div>
+</div>
+<!-- Service 2 -->
+<div class="flex flex-col md:flex-row-reverse h-screen">
+<div class="w-full md:w-1/2 h-full flex items-center px-margin-desktop">
+<div class="max-w-lg">
+<h4 class="font-display-hero text-5xl text-secondary mb-8">Apothecary Facial</h4>
+<p class="font-body-regular text-lg mb-8 leading-relaxed">A scientific approach to botanical skincare. We formulate a fresh infusion for each guest, targeting specific cellular deficiencies with active plant enzymes and traditional fermented minerals.</p>
+<ul class="flex flex-col gap-4 font-label-caps text-label-caps text-outline mb-12">
+<li class="flex items-center gap-4"><span class="w-1.5 h-1.5 bg-secondary"></span> 75 MINUTE CEREMONY</li>
+<li class="flex items-center gap-4"><span class="w-1.5 h-1.5 bg-secondary"></span> FERMENTED REISHI EXTRACT</li>
+<li class="flex items-center gap-4"><span class="w-1.5 h-1.5 bg-secondary"></span> MANUSCRIPT SKIN ANALYSIS</li>
+</ul>
+<button class="font-subheading-gold text-subheading-gold text-secondary underline underline-offset-8">DETAILS &amp; BOOKING</button>
+</div>
+</div>
+<div class="w-full md:w-1/2 h-full">
+<img class="w-full h-full object-cover grayscale opacity-80" data-alt="A professional, close-up shot of a botanical facial oil being applied to skin. The focus is on the droplet of golden liquid and the smooth texture of the skin. The background is a deep, blurred black, emphasizing the luminous quality of the oil. The lighting is soft yet dramatic, using a luxury aesthetic palette of dark chocolate and molten gold." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLlcf9tHHVHhO3qJ-b1g_1Ufzd9gc94g7jCAHWkmaMj6-EtjYdrYR_9Ba1RG1jEHubSNG0DjzwuyZlsxfPEmfotW1AioVp2d4FQdDVum6b_TxHkqzJ4SazdX-iwrXiUWx9PmMZWfxZ4nbHtYxAsZCXM-yaw5sjjeW1SJdZHLYKVqyKzYkE6H6-4Dm-dvAydfbKfATvNHQm-PtD6GP1Z2VeKME0Hp1MXbllg_pzSE4gbsUe4iC_LAXllkRn9N8gUoLJh-kxGvUCS0MiZg"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 6: Wakan Steam (Japanese Kanji Motif) -->
+<section class="relative min-h-screen py-[204px] px-margin-desktop bg-surface-container-lowest overflow-hidden">
+<div class="kanji-watermark left-0 top-1/2 -translate-y-1/2 opacity-[0.03] select-none">和漢</div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="text-center mb-[153px]">
+<h2 class="font-display-hero text-[64px] md:text-[96px] text-secondary leading-none mb-4">和漢蒸し</h2>
+<p class="font-subheading-gold text-subheading-gold text-primary tracking-[0.4em]">THE ART OF ANCIENT STEAM</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter w-full max-w-7xl">
+<div class="flex flex-col gap-4 border-l border-secondary/30 pl-gutter py-unit*4">
+<span class="font-display-hero text-4xl text-secondary">01</span>
+<h5 class="font-label-caps text-label-caps text-secondary uppercase">Gathering</h5>
+<p class="font-body-regular text-sm text-outline">Wildcrafted herbs from the foot of Mt. Fuji, hand-selected for the season.</p>
+</div>
+<div class="flex flex-col gap-4 border-l border-secondary/30 pl-gutter py-unit*4">
+<span class="font-display-hero text-4xl text-secondary">02</span>
+<h5 class="font-label-caps text-label-caps text-secondary uppercase">Infusion</h5>
+<p class="font-body-regular text-sm text-outline">Distilled at exact temperatures to release non-oxidized biological compounds.</p>
+</div>
+<div class="flex flex-col gap-4 border-l border-secondary/30 pl-gutter py-unit*4">
+<span class="font-display-hero text-4xl text-secondary">03</span>
+<h5 class="font-label-caps text-label-caps text-secondary uppercase">Immersion</h5>
+<p class="font-body-regular text-sm text-outline">45 minutes of sustained temperature in our proprietary clay chambers.</p>
+</div>
+<div class="flex flex-col gap-4 border-l border-secondary/30 pl-gutter py-unit*4">
+<span class="font-display-hero text-4xl text-secondary">04</span>
+<h5 class="font-label-caps text-label-caps text-secondary uppercase">Integration</h5>
+<p class="font-body-regular text-sm text-outline">Cool-mist cooling followed by mineral-rich botanical hydration ritual.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 7: Booking (High Contrast Conversion) -->
+<section class="py-[153px] px-margin-mobile md:px-0 flex justify-center bg-secondary">
+<div class="bg-primary-container text-secondary w-full max-w-5xl p-gutter md:p-[80px] grid grid-cols-1 md:grid-cols-2 gap-margin-desktop items-center">
+<div>
+<h2 class="font-display-hero text-headline-lg mb-8">Reserve your station in the sanctuary.</h2>
+<p class="font-body-regular text-lg mb-8 opacity-80">Our ceremonies are limited to four guests per hour to maintain the sanctity of silence and spatial purity.</p>
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-4 text-secondary/60">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span class="font-label-caps text-label-caps uppercase">Aoyama District, Tokyo</span>
+</div>
+<div class="flex items-center gap-4 text-secondary/60">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+<span class="font-label-caps text-label-caps uppercase">Tuesday — Sunday: 10:00 - 22:00</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-unit*4">
+<button class="w-full bg-secondary text-primary-container py-6 font-subheading-gold text-subheading-gold hover:bg-white transition-colors uppercase tracking-widest text-center">
+                        BOOK ON HOTPEPPER BEAUTY
+                    </button>
+<p class="text-center font-label-caps text-[10px] text-outline uppercase">Waitlist average: 14 days</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-margin-desktop bg-surface-container-lowest border-t border-outline-variant/20 flex flex-col items-center gap-unit px-margin-desktop">
+<div class="font-display-hero text-headline-lg text-primary mb-gutter">LA NATURE</div>
+<nav class="flex flex-wrap justify-center gap-margin-mobile mb-gutter">
+<a class="font-label-caps text-label-caps text-outline hover:text-primary transition-colors uppercase tracking-[0.2em]" href="#">Privacy</a>
+<a class="font-label-caps text-label-caps text-outline hover:text-primary transition-colors uppercase tracking-[0.2em]" href="#">Terms</a>
+<a class="font-label-caps text-label-caps text-outline hover:text-primary transition-colors uppercase tracking-[0.2em]" href="#">Contact</a>
+<a class="font-label-caps text-label-caps text-outline hover:text-primary transition-colors uppercase tracking-[0.2em]" href="#">Instagram</a>
+</nav>
+<p class="font-label-caps text-[10px] text-outline tracking-[0.3em] opacity-80 text-center uppercase">
+            © 2024 LA NATURE BOTANICAL WELLNESS. ALL RIGHTS RESERVED.
+        </p>
+<div class="mt-8 opacity-20 pointer-events-none">
+<img class="w-32 grayscale" data-alt="A small, minimalist botanical logo emblem etched into dark wood. The logo features stylized botanical outlines and a high-contrast shadow. The color palette is deep charcoal and dark sepia, fitting the premium, ritualistic brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5-nL6zWxI-v_YmwGaBewaoPuMu6nEHgvvjZP8xNZTKRHc-B8i4oeGvhj4Cag-bilTvIYfrOcazhCCf4-Accz8c1yrY_M5bbXOPdI_K5DXrorX_yHRxB9kc9dE_VgXXItO1nsACF0uryoM3aJ9mgS2uoy1MwQF61HjifFbEVHGWknzMPOXQW_ae-DmhOPZkmPFPg6CwVGzanIhEq1X-d3UhvYLoePMR6OMUh9vWyswYdlYluMZG2qn_9r_PtajM4OIb3LWffZxZ4fQQg"/>
+</div>
+</footer>
+<script>
+        // Micro-interactions for scrolling effects
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('bg-background/80');
+            } else {
+                header.classList.remove('bg-background/80');
+            }
+        });
+
+        // Simple reveal on scroll interaction
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-[1.5s]', 'ease-out', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+</body></html>

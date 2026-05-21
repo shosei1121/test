@@ -1,0 +1,407 @@
+{
+  "brand": {
+    "company": {
+      "name": "〜温活&美肌サロン〜 La Nature",
+      "representative": null,
+      "founded": null,
+      "address": null,
+      "phone": null,
+      "email": null,
+      "businessDescription": "温活と美肌を軸に、和漢植物と西洋ハーブを融合させた独自メソッドで心身の深部再生を促す高級サロン。医療機関40年の知見をもとにお客様の生体リズムを解析し、細胞レベルの「巡り」を整えます。"
+    },
+    "positioning": "医療の知見×和漢・西洋ハーブ融合という唯一無二のアプローチで、一過性のリラクゼーションを超えた「深部からの自己再生」を提供する温活美肌サロン。",
+    "voice": "凛として温かく、科学的で神秘的",
+    "primaryMessages": [
+      "癒やしの先にある、確かな機能性と変化を",
+      "和漢の蒸気が、細胞の奥深くに届く静寂の施術",
+      "40年の医療知見が導く、あなただけの体質調律"
+    ],
+    "targetPersona": {
+      "ageBand": "混合",
+      "role": "自己投資意識の高い女性。肌悩みや自律神経の乱れを抱え、表面的ではなく本質的な改善を求めている",
+      "painPoints": [
+        "一般的なリラクゼーションでは解消されない慢性的な疲労・冷え・肌荒れ",
+        "体の内側から整えてくれる科学的根拠のある施術がなかなか見つからない",
+        "信頼できる専門性・実績のあるサロンを探している"
+      ]
+    },
+    "keyTraits": [
+      "和漢×西洋ハーブの融合オリジナルメソッド",
+      "医療機関40年の科学的根拠",
+      "深部体温・自律神経へのアプローチ",
+      "完全個別化された体質調律",
+      "余韻まで包括するトータルウェルネスケア"
+    ]
+  },
+  "design": {
+    "palette": {
+      "primary": "#b49c7e",
+      "secondary": "#3d2f1f",
+      "accent": "#d4bc98",
+      "background": "#faf9f7",
+      "text": "#2c2420"
+    },
+    "typography": {
+      "_note": "2026-05〜 typography はトンマナ駆動 (font-tone-map.json) で決定論的。下記4フィールドは参考情報のみ — public/theme.json には反映されない",
+      "headlineFamily": "Cormorant Garamond",
+      "bodyFamily": "Noto Serif JP",
+      "headlineClass": "serif",
+      "bodyClass": "serif"
+    },
+    "moodKeywords": [
+      "高級",
+      "静寂",
+      "和洋融合",
+      "深部再生",
+      "神秘"
+    ],
+    "referenceInsights": {
+      "ref1": null,
+      "ref2": null,
+      "existing": null,
+      "existingTechStack": null,
+      "ref1PageCount": 0,
+      "ref2PageCount": 0
+    },
+    "photos": {
+      "policy": "all_ai_generated",
+      "note": "全画像は Imagen 4.0 で新規生成。スクレイプ画像は _scrape-archive/ にアーカイブ保管のみ"
+    }
+  },
+  "structure": {
+    "pages": [
+      {
+        "slug": "/",
+        "title": "トップ",
+        "goal": "La Natureのブランド世界観と理念を伝え、新規顧客の予約・問い合わせを促進する",
+        "sections": [
+          {
+            "heading": "Hero — 深部から整う、和漢の静寂",
+            "level": "h1",
+            "note": "ファーストビューで世界観とブランドメッセージを訴求し予約CTAへ誘導"
+          },
+          {
+            "heading": "私たちの理念（Message）",
+            "level": "h2",
+            "note": "「癒やしの先にある確かな機能性と変化を」というブランド哲学と医療機関40年の背景を紹介"
+          },
+          {
+            "heading": "このような方におすすめ",
+            "level": "h2",
+            "note": "4つのターゲットプロフィールをアイコン付きカードで紹介し共感・自己認識を促す"
+          },
+          {
+            "heading": "La Natureの3つの柱（Core Values）",
+            "level": "h2",
+            "note": "深部再生・体質調律・和洋統合の3コアバリューを視覚的に展開"
+          },
+          {
+            "heading": "La Natureでできること",
+            "level": "h2",
+            "note": "主要サービス（和漢蒸し・温活ケア・美肌ケア）の概要をカードグリッドで紹介"
+          },
+          {
+            "heading": "和漢蒸し — 体感してこそ、その違いがわかる",
+            "level": "h2",
+            "note": "静寂の対話・深部への響き・余韻を味わうの3特徴で和漢蒸しの独自性と哲学を訴求"
+          },
+          {
+            "heading": "ご予約はHotPepper Beautyから",
+            "level": "h2",
+            "note": "HotPepper Beautyへのリンクバナーを設置しスムーズな予約導線を確保"
+          },
+          {
+            "heading": "お問い合わせ",
+            "level": "h2",
+            "note": "予約・問い合わせへの最終CTAセクション"
+          }
+        ]
+      },
+      {
+        "slug": "/services",
+        "title": "La Natureでできること",
+        "goal": "提供サービスの全体像と独自性を伝え、施術への関心と予約意欲を高める",
+        "sections": [
+          {
+            "heading": "La Natureでできること",
+            "level": "h1",
+            "note": "サービス全体の概要と価値提案をヒーローで表現"
+          },
+          {
+            "heading": "和漢蒸し（Wakan Steam）",
+            "level": "h2",
+            "note": "日本の風土が育んだ和漢植物へのこだわりと3つの体験特徴を詳述"
+          },
+          {
+            "heading": "温活ケア",
+            "level": "h2",
+            "note": "深部体温アプローチによる温活メニューの施術内容と効果の紹介"
+          },
+          {
+            "heading": "美肌ケア",
+            "level": "h2",
+            "note": "肌のバリア機能・再生力向上に向けた美肌施術の紹介"
+          },
+          {
+            "heading": "ご予約・メニューを見る",
+            "level": "h2",
+            "note": "メニュー・料金ページおよびHotPepperへの導線CTA"
+          }
+        ]
+      },
+      {
+        "slug": "/menu",
+        "title": "メニュー・料金",
+        "goal": "明確な料金提示で安心感を与え、予約の決断を後押しする",
+        "sections": [
+          {
+            "heading": "メニュー・料金",
+            "level": "h1",
+            "note": "全メニューと料金を一覧で提示し比較しやすいレイアウトで表示"
+          },
+          {
+            "heading": "おすすめコース",
+            "level": "h2",
+            "note": "人気・看板コースをハイライト表示し選択を促す"
+          },
+          {
+            "heading": "単品メニュー",
+            "level": "h2",
+            "note": "個別メニューの詳細と価格を明示"
+          },
+          {
+            "heading": "ご予約はHotPepper Beautyから",
+            "level": "h2",
+            "note": "料金確認後の即予約導線をHotPepperバナーで設置"
+          }
+        ]
+      },
+      {
+        "slug": "/flow",
+        "title": "施術の流れ",
+        "goal": "初めての方の不安を取り除き、来店ハードルを下げる",
+        "sections": [
+          {
+            "heading": "施術の流れ",
+            "level": "h1",
+            "note": "初来店から施術・アフターケアまでのプロセスをステップで説明"
+          },
+          {
+            "heading": "ご来店からご帰宅まで",
+            "level": "h2",
+            "note": "ステップバイステップで流れをわかりやすく図解"
+          },
+          {
+            "heading": "初めての方へ（よくあるご質問）",
+            "level": "h2",
+            "note": "初回来店の疑問にFAQ形式で答え不安を解消"
+          }
+        ]
+      },
+      {
+        "slug": "/staff",
+        "title": "スタッフ紹介",
+        "goal": "スタッフの専門性と人柄を伝え、信頼感と親近感を醸成する",
+        "sections": [
+          {
+            "heading": "スタッフ紹介",
+            "level": "h1",
+            "note": "スタッフの顔写真・プロフィール・資格・メッセージを掲載"
+          },
+          {
+            "heading": "私たちのこだわり",
+            "level": "h2",
+            "note": "医療機関40年の知見と和漢・ハーブへの情熱を伝えるメッセージ"
+          }
+        ]
+      },
+      {
+        "slug": "/blog",
+        "title": "ブログ",
+        "goal": "専門知識の発信でSEO強化と信頼性向上を図る",
+        "sections": [
+          {
+            "heading": "La Natureブログ",
+            "level": "h1",
+            "note": "温活・美肌・和漢に関するコンテンツ一覧"
+          },
+          {
+            "heading": "新着記事",
+            "level": "h2",
+            "note": "最新ブログ記事のカード一覧表示"
+          }
+        ]
+      },
+      {
+        "slug": "/access",
+        "title": "アクセス・お問い合わせ",
+        "goal": "来店方法を明確に伝え、初来店の障壁を取り除く",
+        "sections": [
+          {
+            "heading": "アクセス・お問い合わせ",
+            "level": "h1",
+            "note": "住所・地図・最寄り駅・営業時間・定休日を掲載"
+          },
+          {
+            "heading": "営業時間・定休日",
+            "level": "h2",
+            "note": "営業時間と定休日の案内"
+          },
+          {
+            "heading": "お問い合わせフォーム",
+            "level": "h2",
+            "note": "来店前の問い合わせフォームを設置し予約への導線を補完"
+          }
+        ]
+      }
+    ],
+    "homeSections": [
+      {
+        "type": "hero",
+        "headline": "深部から整う、和漢の静寂",
+        "sub": "医療の知見と和漢・西洋ハーブが融合する、温活美肌サロン La Nature",
+        "cta": "ご予約はこちら"
+      },
+      {
+        "type": "message",
+        "headline": "私たちの理念（Message）",
+        "sub": "癒やしの先にある、確かな機能性と変化を",
+        "body": "La Natureが大切にしているのは、一過性のリラクゼーションではありません。細胞レベルの「巡り」に着目した、心身の再構築です。西洋ハーブの機能的側面と、古来より日本の風土に根ざした和漢植物の整える力を融合。医療機関に40年携わった経験に基づき、お一人おひとりの生体リズムを解析し、深部から「自ら整う力」を再生させます。"
+      },
+      {
+        "type": "recommendedFor",
+        "headline": "このような方におすすめ",
+        "items": [
+          {
+            "icon": "Shield",
+            "text": "肌のバリア機能・再生力を高めたい方"
+          },
+          {
+            "icon": "Thermometer",
+            "text": "深部体温を整え、慢性的な滞りを解消したい方"
+          },
+          {
+            "icon": "Wind",
+            "text": "自律神経の乱れを整え、深い休息を必要としている方"
+          },
+          {
+            "icon": "Leaf",
+            "text": "和漢の力で体質を調律し、根源的な美しさを求める方"
+          }
+        ]
+      },
+      {
+        "type": "coreValues",
+        "headline": "La Natureの3つの柱（Core Values）",
+        "items": [
+          {
+            "name": "深部再生（Regeneration）",
+            "desc": "マントに包まれ和漢の蒸気を全身で浴びることで、深部体温と自律神経を整え、内側から湧き上がるような健やかさを呼び覚まします。"
+          },
+          {
+            "name": "体質調律（Tuning）",
+            "desc": "40年の知見を活かし、今のお客様の状態を精密に読み解きます。その日の体調に合わせた最適な素材を選び出し、バランスを「調律」します。"
+          },
+          {
+            "name": "和洋統合（Integration）",
+            "desc": "クロモジや枇杷葉といった「和の素材」と、厳選された「西洋ハーブ」。二つの伝統と科学を融合させた、独自のメソッドを提供します。"
+          }
+        ]
+      },
+      {
+        "type": "serviceGrid",
+        "items": [
+          {
+            "name": "和漢蒸し",
+            "desc": "日本の風土が育んだ和漢植物の蒸気で身体の深部へアプローチ。古来より浄化や再生に用いられてきた植物のちからを体感してください。"
+          },
+          {
+            "name": "温活ケア",
+            "desc": "深部体温を整え、慢性的な冷えや滞りを解消。自律神経の調律により、根本的な体質改善を促します。"
+          },
+          {
+            "name": "美肌ケア",
+            "desc": "肌のバリア機能と再生力を高める、根本からのスキンケア。内側からの「巡り」が、外側の輝きをつくります。"
+          }
+        ]
+      },
+      {
+        "type": "wakanSteam",
+        "headline": "和漢蒸し — 体感してこそ、その違いがわかる",
+        "body": "日本風土が育んだ和漢植物を使用しています。それは、古来より浄化や再生に用いられてきた植物。言葉による説明よりも、体感してその「違い」を深く感じていただきたいという、私達のこだわりの証です。",
+        "features": [
+          {
+            "name": "静寂の対話",
+            "desc": "静寂の森に身を置くような、細胞一つひとつに蒸気を届け、自律神経の調律を促します。"
+          },
+          {
+            "name": "深部への響き",
+            "desc": "皮膚から、そして呼吸から。選び抜かれた和漢の成分が、身体の深部へとアプローチし、内側から真の健やかさを再生させます。"
+          },
+          {
+            "name": "余韻を味わう",
+            "desc": "終わった後は、コースに合わせた和漢茶をご用意。外からも内からも一貫した理論で貴女の巡りを整えます。"
+          }
+        ]
+      },
+      {
+        "type": "hotpepperCta",
+        "headline": "ご予約はHotPepper Beautyから",
+        "sub": "オンラインで24時間いつでもご予約いただけます",
+        "url": "https://beauty.hotpepper.jp/kr/slnH000523353/"
+      },
+      {
+        "type": "contactCta",
+        "headline": "まずはお気軽にお問い合わせください"
+      }
+    ]
+  },
+  "variants": {
+    "A": {
+      "direction": "Luminous Japanese Luxury",
+      "directionJa": "光と和の上質な高級感",
+      "moodKeywords": [
+        "凛とした静寂",
+        "温かな光沢",
+        "和の格調",
+        "信頼と品格"
+      ],
+      "differentiator": "白と温かみのある金茶（#b49c7e）を基調に、和の格調と上質な光の演出をフォームの指示に忠実に表現したストレートな高級サロンデザイン。",
+      "paletteOverride": {
+        "primary": "#b49c7e",
+        "accent": "#d4bc98"
+      },
+      "stitchPrompt": "Design a luxury Japanese wellness spa website for 'La Nature', a premium onskatsu warming therapy and skin beauty salon that fuses traditional Japanese wakan herbal medicine with Western botanicals, backed by 40 years of medical expertise. The site targets women aged 20s to 50s seeking genuine physical transformation beyond surface relaxation.\n\nDesktop layout using a centered-modular structure with generous symmetrical white space, where each section breathes independently like pages in a luxury spa brochure translated to digital. The rhythm should feel serene, authoritative, and warmly inviting.\n\nColor treatment: pastel-soft warmth. Primary background is near-white (#faf9f7). The brand warm gold-beige (#b49c7e) anchors all primary elements. Cream and ivory tones flow throughout. Use gold hairline dividers between sections. Avoid harsh blacks — use deep warm brown (#2c2420) for text.\n\nTypography system: transitional-serif throughout. Headlines in Cormorant Garamond or a refined Didot-adjacent face — elegant thin strokes, generous letter-spacing. Japanese subheadings in Noto Serif JP at medium weight. Large airy display titles with wide tracking evoke the Japanese healing aesthetic.\n\nPhotography style: lifestyle imagery. Soft-lit close-ups of hands cradling steam-rising herb bowls. A woman draped in white linen resting in serene repose. Misty botanical details — biwa leaf, kuromoji bark — in warm ambient shallow-depth light.\n\nSections to design:\n1. Full-width hero with soft lifestyle herb-steam photograph. Large centered serif headline 'La Natureの静寂へ'. Warm gold CTA button for HotPepper Beauty booking.\n2. Philosophy (Message) section: centered typographic block with italic pull-quote 'Healing that transforms at the cellular level' alongside subtle wakan botanical watermark motif.\n3. Recommended-for section: four symmetric icon cards on pale cream — Shield, Thermometer, Wind, Leaf — each card presenting a target audience profile.\n4. Three Core Values (Regeneration / Tuning / Integration): three elegant white cards with thin gold-rule separators and Roman numeral accents.\n5. Services overview: three-column card grid with lifestyle herb imagery for wakan steam, warming therapy, and skin care.\n6. Wakan Steam feature: full-bleed misted botanical background, three numbered callouts for 静寂の対話, 深部への響き, 余韻を味わう in clean white-on-soft overlay.\n7. HotPepper Beauty booking banner: a warm gold accent panel with prominent clickable banner linking to the reservation page.\n8. Contact CTA: ivory footer section with Japanese address aesthetic and soft form.\nOverall impression: refined, trustworthy, deeply feminine, and resolutely premium."
+    },
+    "B": {
+      "direction": "Dark Ceremonial Alchemy",
+      "directionJa": "深淵の儀式的ラグジュアリー",
+      "moodKeywords": [
+        "深淵と神秘",
+        "変容の儀式",
+        "ドラマティックな再生"
+      ],
+      "differentiator": "深みのあるダークブラウン×ゴールドの高コントラストで、和漢の神秘と変容のドラマを最大限に振り切った、ファッション誌のような大胆な高級表現。",
+      "paletteOverride": {
+        "primary": "#c9a96e",
+        "accent": "#1a1008"
+      },
+      "stitchPrompt": "Create a bold ceremonial luxury website for 'La Nature', an elite botanical wellness sanctuary where ancient Japanese wakan herbal wisdom meets Western phytotherapy, guided by 40 years of medical expertise. Target: discerning women aged 30s to 50s who regard body care as a transformative ritual, not a routine transaction.\n\nDesktop layout using a full-bleed structure where cinematic imagery spans the entire viewport. Dark panels (#1a1008 near-black, #2c1a08 deep sepia) alternate with luminous gold (#c9a96e) typographic interruptions. Sections feel like chambers in a botanical ceremony, each revealing a new layer of depth.\n\nColor treatment: high-contrast duo. Ceremonial dark backgrounds dominate. The brand gold (#c9a96e) illuminates all headlines, icon outlines, and decorative botanical motifs like candlelight. White is reserved sparingly for maximum focal impact. No pastels. No softness.\n\nTypography system: display-serif at monumental scale. Oversized Playfair Display or Bodoni-style headlines — dramatically thin-stroke serifs with theatrical contrast. Japanese kanji used decoratively as textural motifs at large scale behind body copy. Uppercase subheadings with extreme tracking in gold.\n\nPhotography style: cinematic. Deep shadow photography — steam rising from dark ceramic ritual bowls, silhouetted wakan branches against ambient glow, close-up biwa leaf and kuromoji bark in low-key chiaroscuro lighting, a woman's profile partially veiled in botanical mist. Moody, theatrical, transformative.\n\nSections:\n1. Full-viewport hero: dark cinematic steam photograph, massive off-center display headline in gold 'La Nature — 深部からの再生', ghost-outline CTA button.\n2. Philosophy: large italic gold pull-quote on near-black, abstract dried-botanical illustration as background texture, wide negative space.\n3. Recommended-for: dark card grid with gold-outline icons and cream body text — each card reads like a ritual invitation.\n4. Three Core Values: three full-width alternating dark panels, each taking significant viewport height. Oversized Roman numerals, gold headline, tight explanatory copy. Immersive vertical storytelling.\n5. Services: editorial split-panels alternating — dark text panel left, cinematic image right, reversed for the next service.\n6. Wakan Steam: immersive full-bleed dark feature section, gold-numbered ceremonial callouts for the three experiences, Japanese kanji as decorative backdrop texture.\n7. HotPepper booking: deliberate tonal inversion to cream-gold — a bright conversion panel that provides visual relief and drives action.\n8. Footer: dark ceremonial, minimalist, gold logotype only.\nThe design must feel transformative, premium, and slightly otherworldly — as though entering a botanical sanctuary of genuine healing science."
+    },
+    "C": {
+      "direction": "Botanical Scientific Editorial",
+      "directionJa": "植物学的・知性派エディトリアル",
+      "moodKeywords": [
+        "静謐な知性",
+        "乾いた植物の美",
+        "科学と伝統の余白"
+      ],
+      "differentiator": "過剰装飾を排し、ハーバリウム誌や医学書を想起させる植物学的エディトリアル美で「効く静けさ」を体現する、対比的に抑制されたアプローチ。",
+      "paletteOverride": {
+        "primary": "#8a7660",
+        "accent": "#6b8c6e"
+      },
+      "stitchPrompt": "Design a restrained botanical-editorial website for 'La Nature', a specialist Japanese wellness salon integrating wakan herbal medicine with Western botanical therapy, backed by 40 years of medical research. The design philosophy is 'science made serene' — evidence-based wellness presented with the quiet authority of a herbarium journal crossed with a luxury wellness magazine like Kinfolk or Monocle.\n\nDesktop layout using an editorial-grid structure. Two-to-three column asymmetric layouts where text and imagery interlock in unexpected proportions. Large negative space is the primary visual element. Sections feel curated, never crowded — each piece of information has room to breathe and be considered.\n\nColor treatment: muted-desaturated, drawn from dried botanicals. Weathered linen, aged parchment, muted sage green (#6b8c6e), and a restrained taupe (#8a7660) replace vivid brand gold. No gradients. No shimmer. The palette should evoke a pressed-plant collection or scientific illustration archive.\n\nTypography system: humanist-sans headlines (Jost, Optima, or similar) paired with a delicate Japanese serif for body copy. The humanist-sans conveys scientific precision and calm authority; the serif grounds it in botanical tradition. Generous leading, restrained weights — never bolder than medium. Section labels in small-caps with wide tracking.\n\nPhotography style: editorial documentary. Flat-lay arrangements of dried wakan botanicals on undyed linen — kuromoji bark, biwa leaf, dried Western herbs — art-directed with scientific precision. Treatment room interiors documentary-style in natural window light. Herbal tea as composed still life with negative space.\n\nSections:\n1. Hero: editorial split layout — left half muted botanical flat-lay photograph, right half two-line humanist-sans headline with a brief philosophy paragraph beneath. Purposefully restrained, no full-screen drama.\n2. Philosophy: typographic feature section. Large pull-quote as visual anchor with meticulous line breaks. No background imagery — text as the design element.\n3. Recommended-for: four-column minimal text-forward grid, sage-green thin line separators, small muted icons, generous white space between cards.\n4. Three Core Values: three-column editorial linen-toned panels, each with a small inset botanical photograph and precise sparse body copy — like entries in a medical reference.\n5. Services: magazine-feature alternating rows — text-heavy then image-heavy, each service given editorial depth rather than decorative treatment.\n6. Wakan Steam: a dedicated editorial spread with margin annotations in Japanese small-caps style, three features presented as structured research callouts with taxonomic precision.\n7. HotPepper booking: understated inline CTA — a clean line-outline button in muted taupe within a linen-toned panel, sophisticated and unobtrusive.\n8. Access and contact: sparse footer with minimal form, Japanese address rendered in a typographic map-coordinates style.\nThe design communicates deep expertise and calm confidence — a salon whose methodology speaks louder than its decoration."
+    }
+  }
+}

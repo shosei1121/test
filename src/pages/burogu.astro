@@ -1,0 +1,153 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Announcements from '@/components/library/Announcements/Announcements.astro';
+import { t, buildLocaleUrl, getLocale } from '../i18n/t';
+import type { Locale } from '../i18n/t';
+import theme from '../../public/theme.json';
+
+const BASE = import.meta.env.BASE_URL;
+const locale: Locale = getLocale(Astro.url.pathname, BASE);
+const salonName = '〜温活&美肌サロン〜 La Nature';
+
+const breadcrumbs = [
+  { name: t('common.nav.home', locale), url: buildLocaleUrl(locale, '', BASE) },
+  { name: t('common.nav.news', locale), url: buildLocaleUrl(locale, 'burogu/', BASE) },
+];
+---
+
+<Layout
+  title={t('news.page.title', locale)}
+  description={t('news.page.description', locale)}
+  siteName={salonName}
+  ogImage="/images/hero/burogu-hero.png"
+  breadcrumbs={breadcrumbs}
+  locale={locale}
+>
+  <Header siteName={salonName} locale={locale} />
+
+  <main>
+    <!-- Breadcrumb -->
+    <nav aria-label="パンくずリスト" class="container mx-auto px-6 py-4 text-sm">
+      <ol class="flex flex-wrap gap-2 text-muted-foreground text-xs tracking-wide">
+        {breadcrumbs.map((b, i) => (
+          <li class="flex items-center gap-2">
+            {i > 0 && <span class="text-[var(--color-accent)]">›</span>}
+            {i === breadcrumbs.length - 1
+              ? <span class="text-foreground">{b.name}</span>
+              : <a href={b.url} class="hover:text-foreground transition-colors">{b.name}</a>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative h-80 md:h-[420px] overflow-hidden">
+      <img
+        src={`${BASE}images/hero/burogu-hero.png`}
+        alt="La Natureブログ — 和漢ハーブティーと手帳が並ぶ静かなサロンのひととき"
+        class="w-full h-full object-cover"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-foreground/55 flex items-center justify-center">
+        <div class="text-center px-4">
+          <p class="text-[10px] tracking-[0.3em] text-white/70 uppercase mb-4">Blog</p>
+          <h1 class="text-4xl md:text-5xl font-light text-white tracking-widest"
+              style="font-family: var(--font-heading);">
+            {t('news.intro.heading', locale)}
+          </h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="py-16 bg-background px-4 text-center">
+      <div class="container mx-auto max-w-2xl">
+        <p class="text-sm text-muted-foreground leading-relaxed tracking-wide">
+          {t('news.intro.body', locale)}
+        </p>
+      </div>
+    </section>
+
+    <!-- Blog/Announcement posts -->
+    <section class="py-16 bg-muted px-4">
+      <div class="container mx-auto max-w-3xl">
+        <h2 class="text-2xl font-light text-foreground tracking-widest mb-12 text-center"
+            style="font-family: var(--font-heading);">
+          {t('news.latest.heading', locale)}
+        </h2>
+        {theme.features?.announcements?.enabled && (
+          <Announcements limit={10} className="max-w-2xl mx-auto" />
+        )}
+      </div>
+    </section>
+
+    <!-- Feature image + Brand story -->
+    <section class="py-20 bg-background px-4" data-animate>
+      <div class="container mx-auto max-w-5xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div>
+            <img
+              src={`${BASE}images/sections/home-feature-02.png`}
+              alt="和漢植物の研究素材 — 医療機関40年の科学的知見の象徴"
+              class="w-full aspect-[4/3] object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="space-y-6">
+            <span class="text-[10px] tracking-[0.3em] text-primary uppercase">La Nature</span>
+            <h2 class="text-xl font-light text-foreground tracking-widest"
+                style="font-family: var(--font-heading);">
+              {t('about.history.heading', locale)}
+            </h2>
+            <div class="w-8 h-px bg-primary"></div>
+            <p class="text-sm text-muted-foreground leading-relaxed">
+              {t('about.history.body', locale)}
+            </p>
+            <a
+              href={buildLocaleUrl(locale, 'la-nature-de-dekiru-koto/', BASE)}
+              class="inline-flex items-center gap-2 text-[10px] tracking-widest text-primary uppercase"
+            >
+              {t('common.cta.learn_more', locale)} →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 bg-[var(--color-primary)] px-4 text-center">
+      <div class="container mx-auto max-w-2xl">
+        <h2 class="text-2xl font-light text-white tracking-widest mb-6"
+            style="font-family: var(--font-heading);">
+          {t('home.cta.heading', locale)}
+        </h2>
+        <a
+          href="https://beauty.hotpepper.jp/kr/slnH000523353/"
+          target="_blank" rel="noopener noreferrer"
+          class="inline-block bg-white text-primary px-10 py-4 text-xs tracking-[0.2em] uppercase hover:bg-white/90 transition-all duration-300"
+        >
+          {t('common.cta.hotpepper', locale)}
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer locale={locale} />
+</Layout>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('opacity-0', 'translate-y-8');
+        entry.target.classList.add('opacity-100', 'translate-y-0');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('[data-animate]').forEach(el => {
+    el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700');
+    observer.observe(el);
+  });
+</script>

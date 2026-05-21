@@ -1,0 +1,135 @@
+{
+  "$schema": "sitemeister/theme@2",
+  "contractId": null,
+  "companyName": null,
+  "colors": {
+    "primary": {
+      "value": "#a58864",
+      "label": "メインカラー"
+    },
+    "secondary": {
+      "value": "#3d2f1f",
+      "label": "サブカラー"
+    },
+    "accent": {
+      "value": "#b2884a",
+      "label": "アクセントカラー"
+    },
+    "bgBase": {
+      "value": "#faf9f7",
+      "label": "背景 (基本)"
+    },
+    "bgAlt": {
+      "value": "#F5F7FA",
+      "label": "背景 (補助)"
+    },
+    "textBase": {
+      "value": "#2c2420",
+      "label": "本文"
+    },
+    "textMuted": {
+      "value": "#6B7280",
+      "label": "補足テキスト"
+    }
+  },
+  "tone": "高級感",
+  "fonts": {
+    "heading": {
+      "value": "'Cinzel', 'Sawarabi Mincho', serif",
+      "label": "見出しフォント",
+      "tone": "高級感",
+      "options": [
+        "'Noto Sans JP', sans-serif",
+        "'Sawarabi Mincho', serif",
+        "'Zen Maru Gothic', sans-serif",
+        "'Zen Kaku Gothic New', sans-serif",
+        "Roboto, sans-serif",
+        "Cinzel, serif",
+        "Fredoka, sans-serif",
+        "Lexend, sans-serif",
+        "Oswald, sans-serif"
+      ]
+    },
+    "body": {
+      "value": "'Cinzel', 'Sawarabi Mincho', serif",
+      "label": "本文フォント",
+      "tone": "高級感",
+      "options": [
+        "'Noto Sans JP', sans-serif",
+        "'Sawarabi Mincho', serif",
+        "'Zen Maru Gothic', sans-serif",
+        "'Zen Kaku Gothic New', sans-serif",
+        "Roboto, sans-serif",
+        "Cinzel, serif",
+        "Fredoka, sans-serif",
+        "Lexend, sans-serif",
+        "Oswald, sans-serif"
+      ]
+    }
+  },
+  "radius": {
+    "button": {
+      "value": "0.5rem",
+      "label": "ボタン角丸"
+    },
+    "card": {
+      "value": "0.75rem",
+      "label": "カード角丸"
+    }
+  },
+  "features": {
+    "googleMap": {
+      "enabled": true,
+      "mode": "address",
+      "embedCode": "",
+      "address": "〒241-0822 神奈川県横浜市旭区さちが丘",
+      "lat": "",
+      "lng": ""
+    },
+    "snsLinks": {
+      "enabled": true,
+      "instagram": "https://www.instagram.com/",
+      "x": "",
+      "facebook": "",
+      "line": "https://lin.ee/example",
+      "youtube": "",
+      "tiktok": ""
+    },
+    "analytics": {
+      "enabled": true,
+      "ga4Id": "G-PLACEHOLDER",
+      "gtmId": "",
+      "anonymizeIp": true
+    },
+    "contact": {
+      "enabled": true,
+      "backend": "widget-api",
+      "fields": [
+        "name",
+        "email",
+        "phone",
+        "company",
+        "message"
+      ],
+      "successMessage": null,
+      "previewMode": true
+    },
+    "announcements": {
+      "enabled": true,
+      "source": "widget-api"
+    },
+    "cookieConsent": {
+      "enabled": true,
+      "policyUrl": "/privacy/",
+      "policyText": null,
+      "variant": "minimal"
+    },
+    "multilingual": {
+      "enabled": false
+    },
+    "faq": {
+      "enabled": false,
+      "items": []
+    }
+  }
+}

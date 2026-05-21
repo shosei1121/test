@@ -1,0 +1,234 @@
+{
+  "generated_at": "2026-05-18T02:30:34.929Z",
+  "company": " 〜温活&美肌サロン〜 La Nature",
+  "industry": "美容室・サロン",
+  "brief_available": true,
+  "required_pages": [
+    {
+      "slug": "home",
+      "display_name_ja": "トップ",
+      "astro": "index.astro"
+    },
+    {
+      "slug": "about",
+      "display_name_ja": "会社概要",
+      "astro": "about.astro"
+    },
+    {
+      "slug": "contact",
+      "display_name_ja": "お問い合わせ",
+      "astro": "contact.astro"
+    },
+    {
+      "slug": "news",
+      "display_name_ja": "お知らせ",
+      "astro": "news.astro"
+    }
+  ],
+  "six_pages": [
+    {
+      "slug": "la-nature-de-dekiru-koto",
+      "display_name_ja": "La Natureでできること",
+      "astro": "la-nature-de-dekiru-koto.astro"
+    },
+    {
+      "slug": "menyu-ryokin",
+      "display_name_ja": "メニュー・料金",
+      "astro": "menyu-ryokin.astro"
+    },
+    {
+      "slug": "shijutsu-no-nagare",
+      "display_name_ja": "施術の流れ",
+      "astro": "shijutsu-no-nagare.astro"
+    },
+    {
+      "slug": "sutaffu-shokai",
+      "display_name_ja": "スタッフ紹介",
+      "astro": "sutaffu-shokai.astro"
+    },
+    {
+      "slug": "burogu",
+      "display_name_ja": "ブログ",
+      "astro": "burogu.astro"
+    },
+    {
+      "slug": "akusesu",
+      "display_name_ja": "アクセス",
+      "astro": "akusesu.astro"
+    }
+  ],
+  "note": "画像スロット定義。Claude は subject_ja / suggested_placement でパスを選び、post-code-images.sh は subject_ja を生成プロンプトに使用。ナビゲーション等の UI 表示は display_name_ja を使い日本語で出すこと (URL / ファイルパスは slug を使用)。",
+  "images": [
+    {
+      "id": "hero-home",
+      "path": "/images/hero/home-hero.png",
+      "category": "hero",
+      "slot": "home-hero",
+      "aspect_ratio": "16:9",
+      "display_name_ja": "トップ",
+      "subject_ja": "業種「美容室・サロン」を象徴するメインビジュアル。雰囲気: 高級感 / 医療の知見×和漢・西洋ハーブ融合という唯一無二のアプローチで、一過性のリラクゼーションを超えた「深部からの自己再生」を提… / 温活と美肌を軸に、和漢植物と西洋ハーブを融合させた独自メソッドで心身の深部再生を促す高級サロン。医療機関40年の知見をもとにお客様の生体リズムを解析し、細胞レベ…",
+      "suggested_placement": "トップページ (index.astro) の hero セクション",
+      "prompt_en": "Professional photograph of a luxury Japanese beauty salon interior with gentle steam rising from traditional herbal steam bowls, pristine white and warm taupe surfaces, dried Japanese medicinal and Western botanical herbs arranged precisely, soft diffused golden lighting, shallow depth of field, serene and scientific atmosphere conveying deep cellular regeneration and quiet refined luxury."
+    },
+    {
+      "id": "hero-about",
+      "path": "/images/hero/about-hero.png",
+      "category": "hero",
+      "slot": "about-hero",
+      "aspect_ratio": "16:9",
+      "display_name_ja": "会社概要",
+      "subject_ja": "「 〜温活&美肌サロン〜 La Nature」のオフィス・店舗・作業現場の雰囲気。事業内容: 温活と美肌を軸に、和漢植物と西洋ハーブを融合させた独自メソッドで心身の深部再生を促す高級サロン。医療機関40年の知見をもとにお客様の生体リズムを解析し、細胞レベ…",
+      "suggested_placement": "会社概要 (about.astro) の hero セクション",
+      "prompt_en": "Professional photograph of an elegant Japanese herbal beauty salon treatment room, white walls with warm taupe wooden accents, glass apothecary vessels filled with Japanese and Western botanicals on shelves, natural linen textiles, soft warm window light creating peaceful shadows, luxurious minimalist aesthetic conveying both scientific precision and natural healing harmony."
+    },
+    {
+      "id": "hero-contact",
+      "path": "/images/hero/contact-hero.png",
+      "category": "hero",
+      "slot": "contact-hero",
+      "aspect_ratio": "16:9",
+      "display_name_ja": "お問い合わせ",
+      "subject_ja": "美容室・サロン の受付・相談・お客様とのコミュニケーションシーン",
+      "suggested_placement": "お問い合わせ (contact.astro) の hero セクション",
+      "prompt_en": "Professional photograph of a Japanese beauty salon consultation scene, a therapist and client shown from behind seated at a refined white reception desk, herbal specimens and minimal consultation materials arranged neatly, warm taupe interior with soft ambient lighting, intimate and professional atmosphere, Japanese people, East Asian features, natural Japanese appearance, shallow depth of field."
+    },
+    {
+      "id": "hero-news",
+      "path": "/images/hero/news-hero.png",
+      "category": "hero",
+      "slot": "news-hero",
+      "aspect_ratio": "16:9",
+      "display_name_ja": "お知らせ",
+      "subject_ja": "美容室・サロン の新着情報・告知・最新ニュースを想起させる視覚要素（例: カレンダー、新メニュー、店内アナウンスの雰囲気）",
+      "suggested_placement": "お知らせ (news.astro) の hero セクション",
+      "prompt_en": "Professional photograph of a refined beauty salon seasonal announcement display, a minimalist wooden board beside fresh botanicals and dried Japanese medicinal herbs, a small open notebook with an elegant pen, white and warm taupe surfaces, soft natural morning light from a nearby window, no text visible, evoking new treatments and seasonal updates in a luxury salon setting."
+    },
+    {
+      "id": "hero-la-nature-de-dekiru-koto",
+      "path": "/images/hero/la-nature-de-dekiru-koto-hero.png",
+      "category": "hero",
+      "slot": "la-nature-de-dekiru-koto-hero",
+      "aspect_ratio": "16:9",
+      "display_name_ja": "La Natureでできること",
+      "subject_ja": "「La Natureでできること」ページのメインビジュアル。美容室・サロン における「La Natureでできること」を象徴する具体的なシーン。雰囲気: 高級感",
+      "suggested_placement": "La Natureでできること (la-nature-de-dekiru-koto.astro) の hero セクション",
+      "prompt_en": "Professional photograph of a luxury Japanese beauty salon treatment in progress, a therapist's hands applying botanical-infused facial treatment to a reclining client shown in silhouette, gentle herbal steam rising, white and warm taupe toned environment, soft overhead lighting creating a serene clinical yet natural atmosphere, Japanese people, East Asian features, natural Japanese appearance."
+    },
+    {
+      "id": "hero-menyu-ryokin",
+      "path": "/images/hero/menyu-ryokin-hero.png",
+      "category": "hero",
+      "slot": "menyu-ryokin-hero",
+      "aspect_ratio": "16:9",
+      "display_name_ja": "メニュー・料金",
+      "subject_ja": "「メニュー・料金」ページのメインビジュアル。美容室・サロン における「メニュー・料金」を象徴する具体的なシーン。雰囲気: 高級感",
+      "suggested_placement": "メニュー・料金 (menyu-ryokin.astro) の hero セクション",
+      "prompt_en": "Professional photograph of an elegantly arranged beauty salon treatment menu flat lay, refined glass bottles of Japanese botanical herbal extracts, ceramic bowls with dried herbs and flowers, precision tools on pristine white linen with warm taupe tones, soft side lighting creating depth, luxury apothecary aesthetic conveying premium treatment offerings and scientific care."
+    },
+    {
+      "id": "hero-shijutsu-no-nagare",
+      "path": "/images/hero/shijutsu-no-nagare-hero.png",
+      "category": "hero",
+      "slot": "shijutsu-no-nagare-hero",
+      "aspect_ratio": "16:9",
+      "display_name_ja": "施術の流れ",
+      "subject_ja": "「施術の流れ」ページのメインビジュアル。美容室・サロン における「施術の流れ」を象徴する具体的なシーン。雰囲気: 高級感",
+      "suggested_placement": "施術の流れ (shijutsu-no-nagare.astro) の hero セクション",
+      "prompt_en": "Professional photograph of a beauty salon treatment preparation ritual, a therapist's hands in white gloves precisely arranging steamed Japanese medicinal herbs on a natural wood tray, warm steam rising softly, pristine white and warm taupe environment, dramatic soft lighting emphasizing ritual care and precision, Japanese people, East Asian features, natural Japanese appearance, shallow depth of field."
+    },
+    {
+      "id": "hero-sutaffu-shokai",
+      "path": "/images/hero/sutaffu-shokai-hero.png",
+      "category": "hero",
+      "slot": "sutaffu-shokai-hero",
+      "aspect_ratio": "16:9",
+      "display_name_ja": "スタッフ紹介",
+      "subject_ja": "「スタッフ紹介」ページのメインビジュアル。美容室・サロン における「スタッフ紹介」を象徴する具体的なシーン。雰囲気: 高級感",
+      "suggested_placement": "スタッフ紹介 (sutaffu-shokai.astro) の hero セクション",
+      "prompt_en": "Professional photograph of an elegant Japanese beauty salon professional standing gracefully from behind in a refined white treatment room, wearing premium white salon attire, surrounded by artfully arranged botanical herb displays and warm soft lighting, Japanese people, East Asian features, natural Japanese appearance, conveying expertise warmth and refined professional grace, shallow depth of field."
+    },
+    {
+      "id": "hero-burogu",
+      "path": "/images/hero/burogu-hero.png",
+      "category": "hero",
+      "slot": "burogu-hero",
+      "aspect_ratio": "16:9",
+      "display_name_ja": "ブログ",
+      "subject_ja": "「ブログ」ページのメインビジュアル。美容室・サロン における「ブログ」を象徴する具体的なシーン。雰囲気: 高級感",
+      "suggested_placement": "ブログ (burogu.astro) の hero セクション",
+      "prompt_en": "Professional photograph of a serene Japanese beauty salon lifestyle still life, a delicate ceramic teacup with Japanese herbal tea beside an open journal, dried botanical specimens and fresh herbs on a white linen surface with warm taupe tones, soft natural window light, elegant minimalist composition evoking luxury wellness, self-care rituals and botanical knowledge sharing."
+    },
+    {
+      "id": "hero-akusesu",
+      "path": "/images/hero/akusesu-hero.png",
+      "category": "hero",
+      "slot": "akusesu-hero",
+      "aspect_ratio": "16:9",
+      "display_name_ja": "アクセス",
+      "subject_ja": "「アクセス」ページのメインビジュアル。美容室・サロン における「アクセス」を象徴する具体的なシーン。雰囲気: 高級感",
+      "suggested_placement": "アクセス (akusesu.astro) の hero セクション",
+      "prompt_en": "Professional photograph of a serene upscale Japanese street view leading to an elegant beauty salon entrance, soft morning light filtering through urban greenery, a refined facade with warm taupe stone accents and minimal botanical elements at the doorway, peaceful premium neighborhood atmosphere, no text or signage visible, shallow depth of field."
+    },
+    {
+      "id": "service-01",
+      "path": "/images/sections/home-service-01.png",
+      "category": "section",
+      "slot": "service-01",
+      "aspect_ratio": "4:3",
+      "subject_ja": "サービス1: 和漢蒸し（日本の風土が育んだ和漢植物の蒸気で身体の深部へアプローチ。古来より浄化や再生に用いられてきた植物のちからを体感してください。）",
+      "suggested_placement": "トップページ services グリッドの 1 枚目カード",
+      "prompt_en": "Professional photograph of a traditional Japanese herbal steam treatment setup, a handcrafted wooden steam bowl filled with aromatic mugwort, ginger root, and traditional medicinal botanical herbs emitting soft white steam, dark natural wood surface, dramatic soft lighting highlighting the mystical rising steam and ancient herb textures, no people, deeply purifying and sacred atmosphere."
+    },
+    {
+      "id": "service-02",
+      "path": "/images/sections/home-service-02.png",
+      "category": "section",
+      "slot": "service-02",
+      "aspect_ratio": "4:3",
+      "subject_ja": "サービス2: 温活ケア（深部体温を整え、慢性的な冷えや滞りを解消。自律神経の調律により、根本的な体質改善を促します。）",
+      "suggested_placement": "トップページ services グリッドの 2 枚目カード",
+      "prompt_en": "Professional photograph of a luxury body thermal warming treatment, a client's silhouette wrapped in premium white heated linen in an elegant salon setting, soft amber warm light surrounding the figure suggesting deep internal warmth, gentle steam visible in background, Japanese people, East Asian features, natural Japanese appearance, serene and restorative mood, shallow depth of field."
+    },
+    {
+      "id": "service-03",
+      "path": "/images/sections/home-service-03.png",
+      "category": "section",
+      "slot": "service-03",
+      "aspect_ratio": "4:3",
+      "subject_ja": "サービス3: 美肌ケア（肌のバリア機能と再生力を高める、根本からのスキンケア。内側からの「巡り」が、外側の輝きをつくります。）",
+      "suggested_placement": "トップページ services グリッドの 3 枚目カード",
+      "prompt_en": "Professional photograph of a luxury botanical skincare treatment close-up, a therapist's delicate hands applying luminous Japanese herbal essence serum to clear glowing facial skin, precious droplets visible on the skin surface, warm white and taupe background, soft beauty lighting creating an ethereal glow, Japanese people, East Asian features, natural Japanese appearance, macro lens shallow depth of field."
+    },
+    {
+      "id": "feature-01",
+      "path": "/images/sections/home-feature-01.png",
+      "category": "section",
+      "slot": "feature-01",
+      "aspect_ratio": "4:3",
+      "subject_ja": "特徴1: 和漢×西洋ハーブの融合オリジナルメソッド",
+      "suggested_placement": "トップページ features/特徴 セクションの 1 枚目",
+      "prompt_en": "Professional photograph of a flat lay composition showcasing Japanese-Chinese medicinal herbs and European Western botanicals side by side, dried mugwort, angelica root, and traditional Asian medicinal plants alongside lavender, chamomile, and rosemary, arranged on pristine white surface with warm taupe linen, soft natural top lighting, scientific yet mystical fusion aesthetic, no people."
+    },
+    {
+      "id": "feature-02",
+      "path": "/images/sections/home-feature-02.png",
+      "category": "section",
+      "slot": "feature-02",
+      "aspect_ratio": "4:3",
+      "subject_ja": "特徴2: 医療機関40年の科学的根拠",
+      "suggested_placement": "トップページ features/特徴 セクションの 2 枚目",
+      "prompt_en": "Professional photograph of elegant medical and botanical research instruments arranged in a refined aesthetic, vintage glass laboratory flasks beside traditional Japanese medicinal herb specimens, scientific measurement tools alongside ancient apothecary vessels, pristine white and warm taupe tones, soft directional lighting conveying decades of evidence-based expertise and natural science harmony, no people."
+    },
+    {
+      "id": "team",
+      "path": "/images/team/team-photo.png",
+      "category": "team",
+      "slot": "team",
+      "aspect_ratio": "16:9",
+      "subject_ja": " 〜温活&美肌サロン〜 La Nature の日本人チーム集合写真またはオフィス風景。人物は日本人 (East Asian features) で、後ろ姿またはシルエットで、美容室・サロン の雰囲気を出す",
+      "suggested_placement": "会社概要 (about.astro) の チーム紹介セクション",
+      "prompt_en": "Professional photograph of a Japanese beauty salon team, three to four professionals in elegant white salon uniforms standing together from behind in a serene treatment room interior, warm botanicals and soft ambient lighting surrounding them, Japanese people, East Asian features, natural Japanese appearance, conveying professional unity warmth and refined luxury, gentle backlit atmosphere."
+    }
+  ],
+  "prompts_source": "claude-sonnet-4-6 (batch)"
+}

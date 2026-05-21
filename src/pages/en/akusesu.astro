@@ -1,0 +1,194 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ContactFormLib from '@/components/library/ContactForm/ContactForm.astro';
+import { t, buildLocaleUrl, getLocale } from '../../i18n/t';
+import type { Locale } from '../../i18n/t';
+import theme from '../../../public/theme.json';
+
+const BASE = import.meta.env.BASE_URL;
+const locale: Locale = getLocale(Astro.url.pathname, BASE);
+const salonName = '〜温活&美肌サロン〜 La Nature';
+const m = theme.features?.googleMap;
+const c = theme.features?.contact;
+
+const breadcrumbs = [
+  { name: t('common.nav.home', locale), url: buildLocaleUrl(locale, '', BASE) },
+  { name: t('common.nav.contact', locale), url: buildLocaleUrl(locale, 'akusesu/', BASE) },
+];
+
+// Google Maps embed URL (address mode, no API key needed)
+const mapsQuery = m?.address ? encodeURIComponent(m.address) : encodeURIComponent('神奈川県横浜市旭区さちが丘');
+const mapsEmbedUrl = `https://maps.google.com/maps?q=${mapsQuery}&output=embed&hl=ja`;
+const mapsLinkUrl = `https://maps.google.com/maps?q=${mapsQuery}&hl=ja`;
+---
+
+<Layout
+  title={t('contact.page.title', locale)}
+  description={t('contact.page.description', locale)}
+  siteName={salonName}
+  ogImage="/images/hero/akusesu-hero.png"
+  breadcrumbs={breadcrumbs}
+  locale={locale}
+>
+  <Header siteName={salonName} locale={locale} />
+
+  <main>
+    <!-- Breadcrumb -->
+    <nav aria-label="パンくずリスト" class="container mx-auto px-6 py-4 text-sm">
+      <ol class="flex flex-wrap gap-2 text-muted-foreground text-xs tracking-wide">
+        {breadcrumbs.map((b, i) => (
+          <li class="flex items-center gap-2">
+            {i > 0 && <span class="text-[var(--color-accent)]">›</span>}
+            {i === breadcrumbs.length - 1
+              ? <span class="text-foreground">{b.name}</span>
+              : <a href={b.url} class="hover:text-foreground transition-colors">{b.name}</a>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative h-80 md:h-[420px] overflow-hidden">
+      <img
+        src={`${BASE}images/hero/akusesu-hero.png`}
+        alt="アクセス — La Natureサロンへのアクセス情報"
+        class="w-full h-full object-cover"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-foreground/55 flex items-center justify-center">
+        <div class="text-center px-4">
+          <p class="text-[10px] tracking-[0.3em] text-white/70 uppercase mb-4">Access &amp; Contact</p>
+          <h1 class="text-4xl md:text-5xl font-light text-white tracking-widest"
+              style="font-family: var(--font-heading);">
+            {t('contact.intro.heading', locale)}
+          </h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="py-16 bg-background px-4 text-center">
+      <div class="container mx-auto max-w-2xl">
+        <p class="text-sm text-muted-foreground leading-relaxed tracking-wide">
+          {t('contact.intro.body', locale)}
+        </p>
+      </div>
+    </section>
+
+    <!-- Access info cards -->
+    <section class="py-16 bg-muted px-4" data-animate>
+      <div class="container mx-auto max-w-4xl">
+        <h2 class="text-2xl font-light text-foreground tracking-widest mb-12 text-center"
+            style="font-family: var(--font-heading);">
+          {t('contact.access.heading', locale)}
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          <div class="bg-background p-8 text-center border border-[var(--color-accent)]/20">
+            <p class="text-[10px] tracking-widest text-primary uppercase mb-3">
+              {t('contact.access.address_label', locale)}
+            </p>
+            <p class="text-sm text-muted-foreground leading-relaxed">
+              〒241-0822<br />神奈川県横浜市旭区さちが丘
+            </p>
+          </div>
+          <div class="bg-background p-8 text-center border border-[var(--color-accent)]/20">
+            <p class="text-[10px] tracking-widest text-primary uppercase mb-3">営業時間</p>
+            <p class="text-sm text-muted-foreground leading-relaxed">
+              HotPepper Beautyよりご確認ください
+            </p>
+          </div>
+          <div class="bg-background p-8 text-center border border-[var(--color-accent)]/20">
+            <p class="text-[10px] tracking-widest text-primary uppercase mb-3">ご予約</p>
+            <a
+              href="https://beauty.hotpepper.jp/kr/slnH000523353/"
+              target="_blank" rel="noopener noreferrer"
+              class="text-xs text-primary hover:text-primary/80 tracking-wide underline"
+            >
+              HotPepper Beauty
+            </a>
+          </div>
+        </div>
+
+        <!-- Map embed -->
+        <div class="w-full overflow-hidden border border-[var(--color-accent)]/20">
+          <iframe
+            src={mapsEmbedUrl}
+            width="100%"
+            height="450"
+            class="border-0 w-full block"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            aria-label={`地図: ${m?.address ?? '神奈川県横浜市旭区さちが丘'}`}
+          ></iframe>
+        </div>
+        <div class="mt-4 text-center">
+          <a
+            href={mapsLinkUrl}
+            target="_blank" rel="noopener noreferrer"
+            class="inline-block text-xs tracking-widest text-primary uppercase border-b border-primary pb-0.5 hover:opacity-70 transition-opacity"
+          >
+            {t('contact.access.map_label', locale)}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    {c?.enabled && (
+      <section class="py-20 bg-background px-4" data-animate>
+        <div class="container mx-auto max-w-2xl">
+          <h2 class="text-2xl font-light text-foreground tracking-widest mb-12 text-center"
+              style="font-family: var(--font-heading);">
+            {t('contact.form.heading', locale)}
+          </h2>
+          <ContactFormLib
+            fields={c.fields}
+            previewMode={c.previewMode}
+            className="border border-[var(--color-accent)]/20 p-8"
+          />
+        </div>
+      </section>
+    )}
+
+    <!-- HotPepper CTA -->
+    <section class="py-20 bg-[var(--color-primary)] px-4 text-center">
+      <div class="container mx-auto max-w-2xl">
+        <p class="text-[10px] tracking-[0.3em] text-white/70 uppercase mb-6">Reservation</p>
+        <h2 class="text-2xl font-light text-white tracking-widest mb-4"
+            style="font-family: var(--font-heading);">
+          {t('home.hotpepper.heading', locale)}
+        </h2>
+        <p class="text-xs text-white/80 tracking-widest mb-10">
+          {t('home.hotpepper.sub', locale)}
+        </p>
+        <a
+          href="https://beauty.hotpepper.jp/kr/slnH000523353/"
+          target="_blank" rel="noopener noreferrer"
+          class="inline-block bg-white text-primary px-12 py-4 text-xs tracking-[0.2em] uppercase hover:bg-white/90 transition-all duration-300 font-medium"
+        >
+          {t('common.cta.hotpepper', locale)}
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer locale={locale} />
+</Layout>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('opacity-0', 'translate-y-8');
+        entry.target.classList.add('opacity-100', 'translate-y-0');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('[data-animate]').forEach(el => {
+    el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700');
+    observer.observe(el);
+  });
+</script>

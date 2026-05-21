@@ -1,0 +1,26 @@
+{
+  "$schema": "sitemeister/font-whitelist@2",
+  "_doc": "トンマナ別フォント9種に限定。JP/EN それぞれ heading/body 兼用。font-tone-map.json と組み合わせて使う。",
+  "heading": [
+    { "family": "Noto Sans JP",        "weights": [500, 700], "category": "sans-jp",     "lang": "jp", "tone": "標準・汎用 (シンプル/かっこいい/スタイリッシュ/信頼度重視)" },
+    { "family": "Sawarabi Mincho",     "weights": [400],      "category": "serif-jp",    "lang": "jp", "tone": "高級感" },
+    { "family": "Zen Maru Gothic",     "weights": [500, 700], "category": "rounded-jp",  "lang": "jp", "tone": "かわいい" },
+    { "family": "Zen Kaku Gothic New", "weights": [500, 700], "category": "sans-jp",     "lang": "jp", "tone": "親しみやすい・ナチュラル" },
+    { "family": "Roboto",              "weights": [500, 700], "category": "sans-latin",  "lang": "en", "tone": "標準・汎用 (シンプル/かっこいい/信頼度重視)" },
+    { "family": "Cinzel",              "weights": [500, 700], "category": "serif-latin", "lang": "en", "tone": "高級感" },
+    { "family": "Fredoka",             "weights": [500, 700], "category": "sans-latin",  "lang": "en", "tone": "かわいい" },
+    { "family": "Lexend",              "weights": [500, 700], "category": "sans-latin",  "lang": "en", "tone": "親しみやすい・ナチュラル" },
+    { "family": "Oswald",              "weights": [500, 700], "category": "sans-latin",  "lang": "en", "tone": "スタイリッシュ" }
+  ],
+  "body": [
+    { "family": "Noto Sans JP",        "weights": [400, 500], "category": "sans-jp",     "lang": "jp", "tone": "標準・汎用" },
+    { "family": "Sawarabi Mincho",     "weights": [400],      "category": "serif-jp",    "lang": "jp", "tone": "高級感" },
+    { "family": "Zen Maru Gothic",     "weights": [400, 500], "category": "rounded-jp",  "lang": "jp", "tone": "かわいい" },
+    { "family": "Zen Kaku Gothic New", "weights": [400, 500], "category": "sans-jp",     "lang": "jp", "tone": "親しみやすい・ナチュラル" },
+    { "family": "Roboto",              "weights": [400, 500], "category": "sans-latin",  "lang": "en", "tone": "標準・汎用" },
+    { "family": "Cinzel",              "weights": [400],      "category": "serif-latin", "lang": "en", "tone": "高級感" },
+    { "family": "Fredoka",             "weights": [400, 500], "category": "sans-latin",  "lang": "en", "tone": "かわいい" },
+    { "family": "Lexend",              "weights": [400, 500], "category": "sans-latin",  "lang": "en", "tone": "親しみやすい・ナチュラル" },
+    { "family": "Oswald",              "weights": [400, 500], "category": "sans-latin",  "lang": "en", "tone": "スタイリッシュ" }
+  ]
+}

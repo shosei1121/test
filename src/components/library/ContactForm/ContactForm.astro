@@ -1,0 +1,137 @@
+---
+// library/ContactForm/ContactForm.astro
+// ★ Claude 書き換え禁止
+//
+// 2026-05-07 更新 (feat/widget-integration):
+//   widget API (`POST {apiBase}/contact/{siteId}`) に直接 POST する。
+//   apiBase / siteId は Layout.astro が出力する <meta> から読む。
+//   送信先メアドは widget 側 sites.contact_to_email に紐付くため、フロントには出さない。
+//   CORS/origin 制御は widget 側 sites.allowed_origins で行うため、SITE_TOKEN 系の
+//   署名トークンは廃止 (旧 src/lib/contact-token.ts は inject.sh が出さなくなる)。
+//
+// プレビュー段階 (siteId=sample-001) では sample-001 の contact_to_email にメールが届く。
+// 商談成立後に form-server が siteId を本番値へ sed 置換 + 再デプロイすれば顧客側に届く。
+
+export interface Props {
+  fields?: Array<'name' | 'email' | 'phone' | 'company' | 'message'>;
+  successMessage?: string | null;
+  className?: string;
+  /** プレビュー段階で送信を無効化したい場合 true (sample-001 にメールを飛ばさない) */
+  previewMode?: boolean;
+}
+
+const {
+  fields = ['name', 'email', 'phone', 'company', 'message'],
+  successMessage = null,
+  className = '',
+  previewMode = false,
+} = Astro.props;
+
+const fieldSet = new Set(fields);
+---
+
+<form
+  class={`space-y-4 ${className}`}
+  data-widget-contact
+  data-success-message={successMessage || 'お問い合わせを受け付けました。担当者よりご連絡いたします。'}
+  data-preview-mode={previewMode ? '1' : ''}
+>
+  {fieldSet.has('name') && (
+    <div>
+      <label class="block text-sm font-medium mb-1 text-[var(--color-text-base)]">お名前 <span class="text-[var(--color-primary)]">*</span></label>
+      <input type="text" name="name" required class="w-full border border-[var(--color-text-muted)]/40 bg-[var(--color-bg-alt)] text-[var(--color-text-base)] placeholder:text-[var(--color-text-muted)] rounded px-3 py-2 focus:outline-none focus:border-[var(--color-primary)]" />
+    </div>
+  )}
+  {fieldSet.has('email') && (
+    <div>
+      <label class="block text-sm font-medium mb-1 text-[var(--color-text-base)]">メールアドレス <span class="text-[var(--color-primary)]">*</span></label>
+      <input type="email" name="email" required class="w-full border border-[var(--color-text-muted)]/40 bg-[var(--color-bg-alt)] text-[var(--color-text-base)] placeholder:text-[var(--color-text-muted)] rounded px-3 py-2 focus:outline-none focus:border-[var(--color-primary)]" />
+    </div>
+  )}
+  {fieldSet.has('phone') && (
+    <div>
+      <label class="block text-sm font-medium mb-1 text-[var(--color-text-base)]">電話番号</label>
+      <input type="tel" name="phone" class="w-full border border-[var(--color-text-muted)]/40 bg-[var(--color-bg-alt)] text-[var(--color-text-base)] placeholder:text-[var(--color-text-muted)] rounded px-3 py-2 focus:outline-none focus:border-[var(--color-primary)]" />
+    </div>
+  )}
+  {fieldSet.has('company') && (
+    <div>
+      <label class="block text-sm font-medium mb-1 text-[var(--color-text-base)]">会社名</label>
+      <input type="text" name="company" class="w-full border border-[var(--color-text-muted)]/40 bg-[var(--color-bg-alt)] text-[var(--color-text-base)] placeholder:text-[var(--color-text-muted)] rounded px-3 py-2 focus:outline-none focus:border-[var(--color-primary)]" />
+    </div>
+  )}
+  {fieldSet.has('message') && (
+    <div>
+      <label class="block text-sm font-medium mb-1 text-[var(--color-text-base)]">お問い合わせ内容 <span class="text-[var(--color-primary)]">*</span></label>
+      <textarea name="message" required rows={6} class="w-full border border-[var(--color-text-muted)]/40 bg-[var(--color-bg-alt)] text-[var(--color-text-base)] placeholder:text-[var(--color-text-muted)] rounded px-3 py-2 focus:outline-none focus:border-[var(--color-primary)]"></textarea>
+    </div>
+  )}
+
+  <!-- honeypot (spam 対策): 人間は触らない hidden 項目 -->
+  <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" />
+
+  <button
+    type="submit"
+    class="inline-flex items-center justify-center px-6 py-3 bg-[var(--color-primary)] text-white font-semibold rounded hover:opacity-90 disabled:opacity-50 transition-opacity"
+  >
+    送信する
+  </button>
+
+  <p class="text-xs text-[var(--color-text-muted)] mt-2" data-contact-status></p>
+</form>
+
+<script is:inline>
+  // widget API への直 POST。Origin 検証は widget 側 sites.allowed_origins が行う。
+  (function () {
+    const meta = (n) => {
+      const el = document.querySelector(`meta[name="${n}"]`);
+      return el ? el.getAttribute('content') : '';
+    };
+
+    document.querySelectorAll('form[data-widget-contact]').forEach((form) => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        if (fd.get('website')) return false; // honeypot
+
+        const statusEl = form.querySelector('[data-contact-status]');
+        const setStatus = (msg) => { if (statusEl) statusEl.textContent = msg; };
+
+        if (form.dataset.previewMode === '1') {
+          setStatus('（プレビュー表示中のため送信は行われません）');
+          return;
+        }
+
+        const apiBase = (meta('widget-api-base') || '').replace(/\/$/, '');
+        const siteId = meta('widget-site-id');
+        if (!apiBase || !siteId) {
+          setStatus('送信先が設定されていません。サイト管理者にご連絡ください。');
+          return;
+        }
+
+        setStatus('送信中…');
+        const payload = Object.fromEntries(
+          Array.from(fd.entries()).filter(([k]) => k !== 'website')
+        );
+
+        try {
+          const res = await fetch(`${apiBase}/contact/${encodeURIComponent(siteId)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'omit',
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) {
+            const text = await res.text().catch(() => '');
+            throw new Error(`HTTP ${res.status}: ${text}`);
+          }
+          setStatus(form.dataset.successMessage || '送信しました');
+          form.reset();
+        } catch (err) {
+          console.error('[ContactForm] submit failed:', err);
+          setStatus('送信に失敗しました。時間をおいて再度お試しください。');
+        }
+      });
+    });
+  })();
+</script>

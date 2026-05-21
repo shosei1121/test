@@ -1,0 +1,192 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { t, buildLocaleUrl, getLocale } from '../i18n/t';
+import type { Locale } from '../i18n/t';
+
+const BASE = import.meta.env.BASE_URL;
+const locale: Locale = getLocale(Astro.url.pathname, BASE);
+const salonName = '〜温活&美肌サロン〜 La Nature';
+
+const breadcrumbs = [
+  { name: t('common.nav.home', locale), url: buildLocaleUrl(locale, '', BASE) },
+  { name: t('common.nav.menu', locale), url: buildLocaleUrl(locale, 'menyu-ryokin/', BASE) },
+];
+
+const recommendedItems = ['1','2','3','4','5','6','7','8'];
+const singleItems = ['1','2','3','4','5','6','7'];
+---
+
+<Layout
+  title={t('menu.page.title', locale)}
+  description={t('menu.page.description', locale)}
+  siteName={salonName}
+  ogImage="/images/hero/menyu-ryokin-hero.png"
+  breadcrumbs={breadcrumbs}
+  locale={locale}
+>
+  <Header siteName={salonName} locale={locale} />
+
+  <main>
+    <!-- Breadcrumb -->
+    <nav aria-label="パンくずリスト" class="container mx-auto px-6 py-4 text-sm">
+      <ol class="flex flex-wrap gap-2 text-muted-foreground text-xs tracking-wide">
+        {breadcrumbs.map((b, i) => (
+          <li class="flex items-center gap-2">
+            {i > 0 && <span class="text-[var(--color-accent)]">›</span>}
+            {i === breadcrumbs.length - 1
+              ? <span class="text-foreground">{b.name}</span>
+              : <a href={b.url} class="hover:text-foreground transition-colors">{b.name}</a>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative h-80 md:h-[440px] overflow-hidden">
+      <img
+        src={`${BASE}images/hero/menyu-ryokin-hero.png`}
+        alt="La Natureのメニュー・料金 — 厳選された和漢植物エキスの瓶が並ぶ高級感ある施術素材"
+        class="w-full h-full object-cover"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-foreground/55 flex items-center justify-center">
+        <div class="text-center px-4">
+          <p class="text-[10px] tracking-[0.3em] text-white/70 uppercase mb-4">Menu &amp; Price</p>
+          <h1 class="text-4xl md:text-5xl font-light text-white tracking-widest"
+              style="font-family: var(--font-heading);">
+            {t('menu.hero.title', locale)}
+          </h1>
+          <p class="text-xs text-white/70 tracking-widest mt-4">
+            {t('menu.hero.subtitle', locale)}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Note -->
+    <div class="bg-[var(--color-accent)]/20 py-3 px-4 text-center">
+      <p class="text-xs text-muted-foreground tracking-wide">
+        {t('menu.note.tax', locale)} ／ {t('menu.note.consultation', locale)}
+      </p>
+    </div>
+
+    <!-- Recommended Menu -->
+    <section class="py-20 bg-background px-4" data-animate>
+      <div class="container mx-auto max-w-5xl">
+        <div class="text-center mb-16">
+          <span class="text-[10px] tracking-[0.3em] text-primary uppercase mb-6 block">Recommended</span>
+          <h2 class="text-2xl font-light text-foreground tracking-widest mb-4"
+              style="font-family: var(--font-heading);">
+            {t('menu.recommended.heading', locale)}
+          </h2>
+          <div class="w-12 h-px bg-primary mx-auto mb-6"></div>
+          <p class="text-xs text-muted-foreground tracking-wide max-w-xl mx-auto">
+            {t('menu.recommended.body', locale)}
+          </p>
+        </div>
+        <div class="space-y-4">
+          {recommendedItems.map((n) => (
+            <article class="bg-muted border border-[var(--color-accent)]/20 p-6 md:p-8 hover:border-[var(--color-primary)]/40 transition-all duration-300">
+              <div class="flex flex-wrap items-start justify-between gap-4 mb-3">
+                <div class="flex items-center gap-3 flex-wrap">
+                  <span class="inline-block bg-primary text-white text-[9px] tracking-widest px-3 py-1 uppercase">
+                    {t('menu.recommended.badge', locale)}
+                  </span>
+                  <h3 class="text-sm font-light text-foreground tracking-wide"
+                      style="font-family: var(--font-heading);">
+                    {t(`menu.items.recommended.${n}.name`, locale)}
+                  </h3>
+                </div>
+                <div class="text-right flex-shrink-0">
+                  <span class="text-lg font-light text-primary" style="font-family: var(--font-heading);">
+                    {t(`menu.items.recommended.${n}.price`, locale)}
+                  </span>
+                </div>
+              </div>
+              <p class="text-xs text-muted-foreground leading-relaxed pl-0 md:pl-0">
+                {t(`menu.items.recommended.${n}.body`, locale)}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Single Menu -->
+    <section class="py-20 bg-muted px-4" data-animate>
+      <div class="container mx-auto max-w-5xl">
+        <div class="text-center mb-16">
+          <span class="text-[10px] tracking-[0.3em] text-primary uppercase mb-6 block">Single Menu</span>
+          <h2 class="text-2xl font-light text-foreground tracking-widest mb-4"
+              style="font-family: var(--font-heading);">
+            {t('menu.single.heading', locale)}
+          </h2>
+          <div class="w-12 h-px bg-primary mx-auto mb-6"></div>
+          <p class="text-xs text-muted-foreground tracking-wide max-w-xl mx-auto">
+            {t('menu.single.body', locale)}
+          </p>
+        </div>
+        <div class="space-y-4">
+          {singleItems.map((n) => (
+            <article class="bg-background border border-[var(--color-accent)]/20 p-6 md:p-8 hover:border-[var(--color-primary)]/40 transition-all duration-300">
+              <div class="flex flex-wrap items-start justify-between gap-4 mb-3">
+                <h3 class="text-sm font-light text-foreground tracking-wide"
+                    style="font-family: var(--font-heading);">
+                  {t(`menu.items.single.${n}.name`, locale)}
+                </h3>
+                <div class="text-right flex-shrink-0">
+                  <span class="text-lg font-light text-primary" style="font-family: var(--font-heading);">
+                    {t(`menu.items.single.${n}.price`, locale)}
+                  </span>
+                </div>
+              </div>
+              <p class="text-xs text-muted-foreground leading-relaxed">
+                {t(`menu.items.single.${n}.body`, locale)}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- HotPepper CTA -->
+    <section class="py-20 bg-[var(--color-primary)] px-4 text-center">
+      <div class="container mx-auto max-w-2xl">
+        <p class="text-[10px] tracking-[0.3em] text-white/70 uppercase mb-6">Reservation</p>
+        <h2 class="text-2xl font-light text-white tracking-widest mb-4"
+            style="font-family: var(--font-heading);">
+          {t('menu.hotpepper.heading', locale)}
+        </h2>
+        <p class="text-xs text-white/80 tracking-widest mb-10">
+          {t('menu.hotpepper.sub', locale)}
+        </p>
+        <a
+          href="https://beauty.hotpepper.jp/kr/slnH000523353/"
+          target="_blank" rel="noopener noreferrer"
+          class="inline-block bg-white text-primary px-12 py-4 text-xs tracking-[0.2em] uppercase hover:bg-white/90 transition-all duration-300 font-medium"
+        >
+          {t('menu.hotpepper.cta', locale)}
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer locale={locale} />
+</Layout>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('opacity-0', 'translate-y-8');
+        entry.target.classList.add('opacity-100', 'translate-y-0');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('[data-animate]').forEach(el => {
+    el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700');
+    observer.observe(el);
+  });
+</script>

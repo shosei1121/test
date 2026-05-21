@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LA NATURE | Japanese Wellness Salon</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Hanken+Grotesk:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#f2f1ec",
+                        "inverse-surface": "#30312e",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#77746d",
+                        "surface-tint": "#46664a",
+                        "primary-container": "#5c7c5f",
+                        "surface-container-highest": "#e4e2dd",
+                        "on-background": "#1b1c19",
+                        "secondary-container": "#f8dec4",
+                        "outline-variant": "#c2c8bf",
+                        "secondary-fixed-dim": "#dbc3a9",
+                        "surface-variant": "#e4e2dd",
+                        "primary-fixed-dim": "#accfae",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#261909",
+                        "on-error-container": "#93000a",
+                        "on-surface-variant": "#424841",
+                        "tertiary-fixed": "#e6e2d9",
+                        "outline": "#737971",
+                        "on-primary-fixed": "#03210b",
+                        "surface-container-high": "#eae8e3",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#1b1c19",
+                        "on-tertiary-container": "#fffbff",
+                        "primary-fixed": "#c8ecc9",
+                        "tertiary-fixed-dim": "#cac6be",
+                        "on-tertiary-fixed": "#1c1c16",
+                        "primary": "#446348",
+                        "surface-container-low": "#f5f3ee",
+                        "secondary-fixed": "#f8dec4",
+                        "on-secondary-fixed-variant": "#544431",
+                        "on-tertiary-fixed-variant": "#484740",
+                        "surface-dim": "#dbdad5",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#fbf9f4",
+                        "on-primary-fixed-variant": "#2f4e34",
+                        "inverse-primary": "#accfae",
+                        "surface": "#fbf9f4",
+                        "on-secondary-container": "#74614c",
+                        "tertiary": "#5e5c55",
+                        "secondary": "#6e5b47",
+                        "on-primary-container": "#f7fff3",
+                        "surface-container": "#f0eee9",
+                        "background": "#fbf9f4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-desktop": "80px",
+                        "margin-mobile": "24px",
+                        "gutter": "32px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-md": ["EB Garamond"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "body-lg": ["EB Garamond"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "300"}],
+                        "body-md": ["17px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                        "body-lg": ["20px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.5", "letterSpacing": "0.15em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "300"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        body {
+            background-color: #fbf9f4; /* Linen Base */
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="bg-background dark:bg-background border-b border-outline-variant dark:border-outline sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop py-unit max-w-container-max mx-auto h-20">
+<div class="font-headline-sm text-headline-sm font-light tracking-[0.2em] text-on-background dark:text-on-background">LA NATURE</div>
+<div class="hidden md:flex gap-10 items-center">
+<a class="font-label-sm text-label-sm uppercase tracking-[0.15em] text-primary dark:text-primary-fixed border-b border-primary transition-opacity duration-300" href="#">HERBARIUM</a>
+<a class="font-label-sm text-label-sm uppercase tracking-[0.15em] text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-opacity duration-300" href="#">TREATMENTS</a>
+<a class="font-label-sm text-label-sm uppercase tracking-[0.15em] text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-opacity duration-300" href="#">RITUALS</a>
+<a class="font-label-sm text-label-sm uppercase tracking-[0.15em] text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-opacity duration-300" href="#">ATELIER</a>
+<a class="font-label-sm text-label-sm uppercase tracking-[0.15em] text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-opacity duration-300" href="#">JOURNAL</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 font-label-sm text-label-sm uppercase tracking-[0.15em] hover:opacity-70 transition-all duration-300">
+                BOOK APPOINTMENT
+            </button>
+</div>
+</nav>
+<main>
+<!-- Hero: Editorial Split -->
+<section class="max-w-container-max mx-auto px-margin-desktop py-20">
+<div class="grid grid-cols-12 gap-gutter items-center">
+<div class="col-span-12 md:col-span-6 overflow-hidden">
+<img class="w-full aspect-[4/5] object-cover grayscale-[20%]" data-alt="A meticulously arranged botanical flat-lay on a textured linen surface. Fragments of Kuromoji bark and dried Biwa leaves are presented like scientific specimens in a 19th-century herbarium journal. The lighting is soft, diffused, and natural, highlighting the delicate textures of the organic matter. The color palette is muted with soft browns, sages, and off-whites, embodying a serene and archival aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6Ice5T1Wqx6BEIspZaZTMcHncn4AKQTJrKBpE0URQDKRSOwUSuzKX1HrE2ohj9GuKP7zZSxWTtRlWmtAwzPOfpXEU08RN0xEeb9osmj4WQq96CQ0NsG1UNbDcJtZX9tGLec-XJRapZt0zdciE7i9-ahSOnG_PXFNBTH5b8DQd0nPd6WZiCZEa4I3toIgUDNe9j2PI5lGMjVJfFAh5l95pF-QKaQ89zR0iHK1CrzjYFtk_8lK1vBfppStDSaXyVnDF3wbO3ZCMj6v-"/>
+</div>
+<div class="col-span-12 md:col-span-5 md:col-start-8">
+<h1 class="font-headline-lg text-headline-lg mb-8">Science Made<br/>Serene</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 leading-relaxed italic">
+                        Derived from forty years of precision medical research, La Nature reconciles the analytical rigor of Japanese pharmacy with the ancestral wisdom of Wakan botanicals. We do not merely treat; we curate the biological equilibrium.
+                    </p>
+<div class="border-t border-outline-variant pt-4 inline-block">
+<span class="font-label-sm text-label-sm uppercase tracking-[0.2em] text-outline">EST. 1984 — TOKYO</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Philosophy: Typographic Anchor -->
+<section class="bg-surface-container-low py-32">
+<div class="max-w-[900px] mx-auto px-margin-mobile text-center">
+<blockquote class="font-body-lg text-[28px] leading-[1.8] italic text-on-surface">
+                    "Health is not the absence of symptoms, but the presence of a deep, resonant vitality—an intricate harmony between the specimen and its environment, documented through the lens of time."
+                </blockquote>
+<div class="mt-12 flex justify-center">
+<div class="h-[60px] w-[1px] bg-outline-variant"></div>
+</div>
+</div>
+</section>
+<!-- Recommended-for: Minimal Text Grid -->
+<section class="max-w-container-max mx-auto px-margin-desktop py-24">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="border-l border-primary-container pl-6 py-4">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="herbal_pouch">local_pharmacy</span>
+<h3 class="font-label-sm text-label-sm uppercase tracking-[0.1em] mb-3">CONSTITUTIONAL</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Systemic restoration for chronic fatigue and seasonal imbalance.</p>
+</div>
+<div class="border-l border-primary-container pl-6 py-4">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="stethoscope">medical_services</span>
+<h3 class="font-label-sm text-label-sm uppercase tracking-[0.1em] mb-3">CLINICAL</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Targeted botanical interventions for skin barrier integrity.</p>
+</div>
+<div class="border-l border-primary-container pl-6 py-4">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="droplet">water_drop</span>
+<h3 class="font-label-sm text-label-sm uppercase tracking-[0.1em] mb-3">PURIFICATION</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Detoxification through thermal steam and Wakan infusion.</p>
+</div>
+<div class="border-l border-primary-container pl-6 py-4">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="leaf">eco</span>
+<h3 class="font-label-sm text-label-sm uppercase tracking-[0.1em] mb-3">RITUALISTIC</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Preventative care rooted in the 72 micro-seasons of Japan.</p>
+</div>
+</div>
+</section>
+<!-- Core Values: Three Panels -->
+<section class="bg-surface-container py-24">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="bg-surface-container-low p-10 flex flex-col items-center text-center">
+<img class="w-32 h-32 object-cover grayscale mb-8" data-alt="A small, inset high-resolution photo of an aged Japanese medical text with delicate calligraphy and botanical ink drawings. The image has a slight sepia tone and is framed by a thin taupe border, sitting within a parchment-colored background. The lighting is focused and warm, emphasizing the texture of the ancient paper." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuNnewDjsmpHOznwdljfnMO3uDC9nfedkbqzYM_tP8CsR9ggv2qxysAmtvcVokD_BQZjzCx6oRa1CqlCe7TQZLWjA85pW26eQGBo2c3vGAuP6x-qXCH5aO9PmdwXKFXnyxBOIGkJ9VGP2Qp4VIWgxGGhN0s6ysHkKlKaLWCpUXe3nPNiJ7R_H8MODc6iuq6Fy1AOE-Fk91FYPn5MpoV1mCXnnrqTUNfWOUfX5lnYy4hjY95L1Wv8UOEWvSkU99dG4xjAFsI7j-H_zP"/>
+<h4 class="font-headline-sm text-headline-sm mb-4">Heritage</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Four decades of clinical history in the heart of Tokyo, preserving the art of the pharmacist.</p>
+</div>
+<div class="bg-surface-container-low p-10 flex flex-col items-center text-center">
+<img class="w-32 h-32 object-cover grayscale mb-8" data-alt="A minimalist scientific scene featuring a single glass beaker filled with a pale sage-colored liquid, placed on a white marble laboratory bench. The background is a clean, neutral linen texture. Soft morning light creates subtle reflections on the glass. The aesthetic is clinical yet ethereal, focusing on precision and purity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1VR41gnb_TKu3WJG8CNsfS7cy9g6Dp1nAMbqtWiVvwdp9Q3Kc5Wlt8OwnHqx9tTFioh54Lxz5oSasjlsGmrQqTrTdm9u5ejV4PUm3MUqVzp0nv4OXsqJ9UBBGQ6bUGP7-X0Ue1IWq6u_v0Ey0VHdcCWcxdaciDQhnGb77wjr7VioI_BLt8xQj7lr0MV-gC3tjbpU3KQxgz8AHYFDgyPGl1TtUmSh4xPnzY1VQ6UQYLrE8m5z1qEDoGpwufYLJU5TKMKIen6_mZc-L"/>
+<h4 class="font-headline-sm text-headline-sm mb-4">Evidence</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Every treatment is backed by empirical data and rigorous botanical testing protocols.</p>
+</div>
+<div class="bg-surface-container-low p-10 flex flex-col items-center text-center">
+<img class="w-32 h-32 object-cover grayscale mb-8" data-alt="A close-up of a single water droplet frozen in time on the tip of a bright green moss-covered stone. The image is hyper-focused with a shallow depth of field, set against a background of soft, blurred cedar trees. The lighting is cool and misty, evoking a sense of profound silence and natural peace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmOEusMFyf20wIiWHFh6Mv7_66rq6hEk2Kad1k1ysIj7d3OzubCr4koOrWj19d028MU9HPRn7RBWghAlGvt0lpNbCN9nZNd73PXCPlq8RzM-0KdkUVgeKBIiI0MJQtbr9fbt_PyZCmAdZjAEFSnAmt2n9cIpVk1TwYfMp_1yaFgTpY9K985rQdHRahM2TVT8ZTNgXytX77c6h5Fw94PoXhwUuaBdhyo_OckTeCk36moBQNK591cuCV1pwhDHWp8fEqcuQfHI00WAPp"/>
+<h4 class="font-headline-sm text-headline-sm mb-4">Serenity</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Silence as a therapeutic tool. A sensory sanctuary designed to recalibrate the nervous system.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Services: Magazine Style -->
+<section class="max-w-container-max mx-auto px-margin-desktop py-24">
+<!-- Row 1 -->
+<div class="flex flex-col md:flex-row gap-gutter mb-32 items-center">
+<div class="w-full md:w-1/2">
+<img class="w-full aspect-video object-cover" data-alt="A documentary-style interior shot of a minimalist Japanese treatment room. The walls are textured with plaster, and a single wooden stool holds a steaming bowl of herbal tea. Soft shadows are cast by shoji screens, creating a rhythmic pattern on the floor. The atmosphere is quiet, luxurious, and deeply intentional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALgON2PNgMZR-bz4N5csI-lu9XXWbHknkcQXsBkIDSQssm4AcK_8nlIE0ogItl4cVUf7OwlEeLSWBuh2zStRZxfwCbfGYLEl9De_D7NhAzv5lt2Rb5uIvhsHi22HX4jAwGnozKgaJsTV9_sQEfkhe921IVhJNG3ZsAD1eFxeD5qBKBJDF2Rld7JB0n9dh7H436Is_QVDlZ_SO0tkEXlB6xqSdc54guDjlYoRBLKXWucRtYfymF5NGFv662nVI4rTL8P9_9iw9jSaZm"/>
+</div>
+<div class="w-full md:w-1/3 md:ml-auto">
+<span class="font-label-sm text-label-sm text-primary tracking-widest uppercase block mb-4">01 — RITUALS</span>
+<h3 class="font-headline-md text-headline-md mb-6">The Wakan Body Restoration</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 leading-relaxed">
+                        A comprehensive manual therapy utilizing heated herbal compresses. We select specific roots based on your humoral assessment to stimulate the body's innate meridian pathways.
+                    </p>
+<a class="inline-block border-b border-outline-variant pb-1 font-label-sm text-label-sm uppercase hover:text-primary transition-colors" href="#">EXPLORE METHOD</a>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="flex flex-col md:flex-row-reverse gap-gutter items-center">
+<div class="w-full md:w-1/2">
+<img class="w-full aspect-video object-cover" data-alt="An editorial shot of a specialist's hands carefully mixing a dark, herbal paste in a stone mortar. The scene is shot from above, showing the tactile texture of the herbs and the craftsmanship involved. The lighting is moody and focused on the hands, set against a dark wooden table. The style is sophisticated and evocative of professional expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCXrMm4X3HHH7K1SPWnwvXNK6H_hwSlacTK6YHZg5SLuILoFpx7JAa8XRNteBZg7OSq1pblkvjmfk2fU2_AvORmpMoVw4dQq3wdT21HT24Oidbs_vJBAgJ81uy_9ad21quFvwZ6MXuQJ4d_CBXlus0NPvBJh4D5NhblGS0YgrEVKEIdVrhAJlrP2RMeFVcEo5iQmJM6DUH1-pXhzdVlBhKAc5w0AgUZoB-T_7DkMkTsCs7QH1RNR_u8u4mB6jYwsiXQ_ln4L1b_S0l"/>
+</div>
+<div class="w-full md:w-1/3 md:mr-auto">
+<span class="font-label-sm text-label-sm text-primary tracking-widest uppercase block mb-4">02 — THERAPY</span>
+<h3 class="font-headline-md text-headline-md mb-6">Botanical Dermal Infusion</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 leading-relaxed">
+                        Utilizing pharmaceutical-grade extracts of Ginseng and Lithospermum, this facial treatment targets oxidative stress and cellular repair through a precise layering technique.
+                    </p>
+<a class="inline-block border-b border-outline-variant pb-1 font-label-sm text-label-sm uppercase hover:text-primary transition-colors" href="#">VIEW CLINICAL DATA</a>
+</div>
+</div>
+</section>
+<!-- Wakan Steam: Editorial Spread -->
+<section class="bg-surface-container-high py-32 overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="relative">
+<div class="absolute -left-20 top-0 hidden md:block">
+<p class="rotate-90 origin-top-left font-label-sm text-[10px] text-outline uppercase tracking-[0.3em]">
+                            和漢蒸し — TRADITIONAL STEAM THERAPY — SPECIMEN NO. 742
+                        </p>
+</div>
+<div class="grid grid-cols-12 gap-gutter">
+<div class="col-span-12 md:col-span-7">
+<h2 class="font-headline-lg text-headline-lg mb-12">Wakan Steam:<br/>Thermal Taxonomy</h2>
+<img class="w-full h-[500px] object-cover mb-12" data-alt="A high-concept editorial photograph of fine, ethereal steam rising from an unseen source against a solid dark grey background. The steam forms intricate, swirling patterns that resemble organic, vine-like structures. The lighting is dramatic and side-lit, emphasizing the delicate transparency and movement of the vapor. It feels like a scientific capture of a fleeting natural phenomenon." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-z-mEyuPRqGIILsPyKUALLw6d70k9MzT7t6ILrp46VWn-8bO69AlnoM5CH9HtZTYKmDswH8Zhucxp5YKMRwybdp9FmxwSKvm9dARrsWweTdG1Qw7GfolMuGEAtD9UvZwCVuJRtOmoB4gXdH1aRInXzGQteVnQ8jqQz2RrGzo2A63QZ_d67YekdTy9cxoaXijd3XomAZqENfH_Kh23tcECpGTKZCZb8ZuMfBgTGbTGUQ0dhGMNdTsiu0Sf_CSWo1HNFvBtgrn0-f3b"/>
+</div>
+<div class="col-span-12 md:col-span-4 md:col-start-9 flex flex-col justify-end">
+<div class="space-y-12">
+<div>
+<h5 class="font-label-sm text-label-sm uppercase tracking-widest mb-2 border-b border-outline-variant pb-2">I. TEMPERATURE</h5>
+<p class="font-body-md text-body-md text-on-surface-variant">Maintained at a constant 42.5°C to facilitate maximum pore permeability without inducing inflammatory response.</p>
+</div>
+<div>
+<h5 class="font-label-sm text-label-sm uppercase tracking-widest mb-2 border-b border-outline-variant pb-2">II. COMPOSITION</h5>
+<p class="font-body-md text-body-md text-on-surface-variant">A proprietary blend of Mugwort, Cinnamon, and Citrus Peel, aged for 12 months in cedar casks.</p>
+</div>
+<div>
+<h5 class="font-label-sm text-label-sm uppercase tracking-widest mb-2 border-b border-outline-variant pb-2">III. DURATION</h5>
+<p class="font-body-md text-body-md text-on-surface-variant">A strictly timed 40-minute immersion, aligned with the body's natural circadian rhythm for evening restoration.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Booking: Understated CTA -->
+<section class="max-w-container-max mx-auto px-margin-desktop py-32">
+<div class="bg-surface-container-low border border-outline-variant p-16 md:p-24 flex flex-col items-center text-center">
+<span class="font-label-sm text-label-sm uppercase tracking-[0.2em] mb-6">RESERVATIONS</span>
+<h2 class="font-headline-md text-headline-md mb-8 max-w-2xl">Begin your journey towards a more scientific state of serenity.</h2>
+<p class="font-body-lg text-body-lg mb-12 text-on-surface-variant max-w-xl">Consultations are available by appointment only. We recommend booking four weeks in advance for constitutional treatments.</p>
+<button class="border border-secondary text-secondary px-12 py-4 font-label-sm text-label-sm uppercase tracking-[0.2em] hover:bg-secondary hover:text-white transition-all duration-300">
+                    BOOK APPOINTMENT
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="w-full px-margin-desktop py-20 flex flex-col md:flex-row justify-between items-start gap-gutter max-w-container-max mx-auto">
+<div class="space-y-8 max-w-sm">
+<div class="font-headline-md text-headline-md italic text-on-surface">LA NATURE ATELIER</div>
+<p class="font-body-md text-body-md italic text-secondary">
+                    48° 51' 24" N, 2° 21' 03" E<br/>
+                    3-Chome, Minami-Aoyama, Minato-Ku<br/>
+                    Tokyo, Japan 107-0062
+                </p>
+<form class="pt-8 space-y-4">
+<p class="font-label-sm text-label-sm uppercase tracking-[0.1em]">THE JOURNAL SUBSCRIPTION</p>
+<div class="flex border-b border-outline py-2">
+<input class="bg-transparent border-none focus:ring-0 w-full font-body-md italic" placeholder="email@address.com" type="email"/>
+<button class="material-symbols-outlined text-outline" type="submit">arrow_forward</button>
+</div>
+</form>
+</div>
+<div class="grid grid-cols-2 gap-16 md:gap-32">
+<div class="flex flex-col gap-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-[0.15em]">SITEMAP</span>
+<a class="font-label-sm text-label-sm tracking-[0.1em] text-on-surface-variant hover:text-primary transition-colors" href="#">HERBARIUM</a>
+<a class="font-label-sm text-label-sm tracking-[0.1em] text-on-surface-variant hover:text-primary transition-colors" href="#">TREATMENTS</a>
+<a class="font-label-sm text-label-sm tracking-[0.1em] text-on-surface-variant hover:text-primary transition-colors" href="#">RITUALS</a>
+<a class="font-label-sm text-label-sm tracking-[0.1em] text-on-surface-variant hover:text-primary transition-colors" href="#">ATELIER</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-[0.15em]">LEGAL</span>
+<a class="font-label-sm text-label-sm tracking-[0.1em] text-on-surface-variant hover:text-primary transition-colors" href="#">PRIVACY</a>
+<a class="font-label-sm text-label-sm tracking-[0.1em] text-on-surface-variant hover:text-primary transition-colors" href="#">TERMS</a>
+<a class="font-label-sm text-label-sm tracking-[0.1em] text-on-surface-variant hover:text-primary transition-colors" href="#">ACCESSIBILITY</a>
+<a class="font-label-sm text-label-sm tracking-[0.1em] text-on-surface-variant hover:text-primary transition-colors" href="#">INSTAGRAM</a>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop pb-12">
+<p class="font-label-sm text-label-sm tracking-[0.1em] italic text-secondary border-t border-outline-variant pt-8">
+                © 2024 LA NATURE ATELIER. ALL RIGHTS RESERVED. ARCHIVAL PRECISION IN WELLNESS.
+            </p>
+</div>
+</footer>
+</body></html>

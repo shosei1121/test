@@ -1,0 +1,392 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { t, buildLocaleUrl, getLocale } from '../i18n/t';
+import type { Locale } from '../i18n/t';
+import { Shield, Thermometer, Wind, Leaf, ChevronDown, ArrowRight, Flame, Sparkles, Flower2 } from 'lucide-react';
+
+const BASE = import.meta.env.BASE_URL;
+const locale: Locale = getLocale(Astro.url.pathname, BASE);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BeautyBusiness',
+  name: '〜温活&美肌サロン〜 La Nature',
+  description: '温活と美肌を軸に、和漢植物と西洋ハーブを融合させた独自メソッドで心身の深部再生を促す高級サロン。医療機関40年の知見をもとにお客様の生体リズムを解析し、細胞レベルの「巡り」を整えます。',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'さちが丘',
+    addressLocality: '横浜市旭区',
+    addressRegion: '神奈川県',
+    postalCode: '241-0822',
+    addressCountry: 'JP',
+  },
+  url: 'https://www.yosapark-lanature.jp',
+};
+
+const salonName = '〜温活&美肌サロン〜 La Nature';
+---
+
+<Layout
+  title={t('home.hero.title', locale) + ' | ' + salonName}
+  description={t('services.intro.body', locale)}
+  siteName={salonName}
+  ogImage="/images/hero/home-hero.png"
+  structuredData={structuredData}
+  locale={locale}
+>
+  <Header siteName={salonName} locale={locale} />
+
+  <main>
+    <!-- =========================================================
+         HERO — full-screen background
+         ========================================================= -->
+    <section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img
+          src={`${BASE}images/hero/home-hero.png`}
+          alt="La Natureサロンのメインビジュアル — 和漢ハーブの蒸気が漂う高級サロン内装"
+          class="w-full h-full object-cover"
+          loading="eager"
+        />
+        <div class="absolute inset-0 bg-foreground/45"></div>
+      </div>
+      <div class="relative z-10 text-center px-4 max-w-3xl mx-auto">
+        <p class="text-[10px] md:text-xs tracking-[0.35em] text-white/70 uppercase mb-8">
+          Luminous Japanese Luxury
+        </p>
+        <h1
+          class="text-5xl md:text-7xl text-white font-light tracking-[0.07em] mb-6 leading-tight"
+          style="font-family: var(--font-heading);"
+        >
+          {t('home.hero.title', locale)}
+        </h1>
+        <p class="text-sm md:text-base text-white/75 tracking-wider mb-14 leading-relaxed max-w-xl mx-auto">
+          {t('home.hero.subtitle', locale)}
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="https://beauty.hotpepper.jp/kr/slnH000523353/"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-block bg-primary text-white px-10 py-4 text-xs tracking-[0.2em] uppercase hover:bg-primary/90 transition-all duration-300"
+          >
+            {t('home.hero.cta_primary', locale)}
+          </a>
+          <a
+            href={buildLocaleUrl(locale, 'la-nature-de-dekiru-koto/', BASE)}
+            class="inline-block border border-white/60 text-white px-10 py-4 text-xs tracking-[0.2em] uppercase hover:border-white hover:bg-white/10 transition-all duration-300"
+          >
+            {t('home.hero.cta_secondary', locale)}
+          </a>
+        </div>
+      </div>
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+        <ChevronDown className="w-5 h-5 text-white/50" />
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MESSAGE — philosophy
+         ========================================================= -->
+    <section class="relative py-28 px-4 bg-background overflow-hidden" data-animate>
+      <!-- Subtle watermark -->
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03]">
+        <span class="text-[20rem] font-light text-primary" style="font-family: var(--font-heading);">和</span>
+      </div>
+      <div class="relative z-10 max-w-2xl mx-auto text-center">
+        <span class="text-[10px] tracking-[0.3em] text-primary uppercase mb-8 block">
+          Our Essence
+        </span>
+        <h2 class="text-3xl md:text-4xl font-light text-foreground mb-8 leading-relaxed tracking-wider"
+            style="font-family: var(--font-heading);">
+          {t('home.about.subheading', locale)}
+        </h2>
+        <div class="w-12 h-px bg-primary mx-auto mb-10"></div>
+        <p class="text-sm md:text-base text-muted-foreground leading-[2] tracking-wide">
+          {t('home.about.body', locale)}
+        </p>
+        <blockquote class="mt-10 text-sm italic text-primary/80 tracking-widest border-t border-[var(--color-accent)]/40 pt-8"
+                    style="font-family: var(--font-heading);">
+          "{t('home.about.quote', locale)}"
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         RECOMMENDED FOR — 4 icons
+         ========================================================= -->
+    <section class="py-24 bg-muted px-4" data-animate>
+      <div class="container mx-auto max-w-5xl">
+        <h2 class="text-center text-2xl font-light tracking-widest text-foreground mb-16"
+            style="font-family: var(--font-heading);">
+          {t('home.recommended.heading', locale)}
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            { Icon: Shield,      key: '1' },
+            { Icon: Thermometer, key: '2' },
+            { Icon: Wind,        key: '3' },
+            { Icon: Leaf,        key: '4' },
+          ].map(({ Icon, key }) => (
+            <div class="bg-background p-10 text-center flex flex-col items-center border border-transparent hover:border-[var(--color-accent)]/30 transition-all duration-700">
+              <Icon className="w-9 h-9 text-primary mb-6" />
+              <h3 class="text-[11px] tracking-widest text-foreground mb-4 uppercase">
+                {t(`home.recommended.items.${key}.title`, locale)}
+              </h3>
+              <p class="text-xs leading-relaxed text-muted-foreground">
+                {t(`home.recommended.items.${key}.body`, locale)}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CORE VALUES — 3 pillars
+         ========================================================= -->
+    <section class="py-28 bg-background px-4" data-animate>
+      <div class="container mx-auto max-w-5xl">
+        <h2 class="text-center text-2xl font-light tracking-widest text-foreground mb-4"
+            style="font-family: var(--font-heading);">
+          {t('home.core_values.heading', locale)}
+        </h2>
+        <p class="text-center text-xs tracking-[0.2em] text-primary uppercase mb-16">Core Values</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-0">
+          {[
+            { num: 'I',   key: '1', Icon: Flame },
+            { num: 'II',  key: '2', Icon: Sparkles },
+            { num: 'III', key: '3', Icon: Flower2 },
+          ].map(({ num, key, Icon }, i) => (
+            <div class={`p-12 text-center border-[var(--color-accent)]/20 ${i < 2 ? 'md:border-r' : ''} border-b md:border-b-0`}>
+              <p class="text-3xl font-light text-primary/40 mb-6" style="font-family: var(--font-heading);">{num}</p>
+              <Icon className="w-7 h-7 text-primary mx-auto mb-5" />
+              <h3 class="text-base font-light text-foreground tracking-widest mb-2"
+                  style="font-family: var(--font-heading);">
+                {t(`home.core_values.items.${key}.title`, locale)}
+              </h3>
+              <p class="text-[10px] tracking-[0.2em] text-primary uppercase mb-5">
+                {t(`home.core_values.items.${key}.subtitle`, locale)}
+              </p>
+              <div class="w-8 h-px bg-primary/30 mx-auto mb-5"></div>
+              <p class="text-xs text-muted-foreground leading-relaxed">
+                {t(`home.core_values.items.${key}.body`, locale)}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SERVICE GRID — 3 services with images
+         ========================================================= -->
+    <section class="py-24 bg-muted px-4" data-animate>
+      <div class="container mx-auto max-w-5xl">
+        <h2 class="text-center text-2xl font-light tracking-widest text-foreground mb-4"
+            style="font-family: var(--font-heading);">
+          {t('home.services.heading', locale)}
+        </h2>
+        <p class="text-center text-xs text-muted-foreground tracking-widest mb-16 max-w-xl mx-auto">
+          {t('home.services.intro', locale)}
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            { img: `${BASE}images/sections/home-service-01.png`, alt: 'La Natureの和漢蒸し — 和漢植物の蒸気で身体の深部へアプローチする施術', key: '1' },
+            { img: `${BASE}images/sections/home-service-02.png`, alt: '温活ケア — ホットストーンで深部体温を整える施術シーン', key: '2' },
+            { img: `${BASE}images/sections/home-service-03.png`, alt: '美肌ケア — フェイシャル施術で透明感あふれる美肌へ', key: '3' },
+          ].map(({ img, alt, key }) => (
+            <div class="group bg-background overflow-hidden hover:shadow-md transition-all duration-500">
+              <div class="overflow-hidden">
+                <img
+                  src={img}
+                  alt={alt}
+                  class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-700"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-8">
+                <h3 class="text-base font-light text-foreground tracking-widest mb-3"
+                    style="font-family: var(--font-heading);">
+                  {t(`home.services.items.${key}.name`, locale)}
+                </h3>
+                <div class="w-6 h-px bg-primary mb-4"></div>
+                <p class="text-xs text-muted-foreground leading-relaxed mb-6">
+                  {t(`home.services.items.${key}.summary`, locale)}
+                </p>
+                <a
+                  href={buildLocaleUrl(locale, 'la-nature-de-dekiru-koto/', BASE)}
+                  class="inline-flex items-center gap-2 text-[10px] tracking-widest text-primary uppercase hover:gap-3 transition-all duration-300"
+                >
+                  {t(`home.services.items.${key}.cta`, locale)}
+                  <ArrowRight className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         WAKAN STEAM — feature section
+         ========================================================= -->
+    <section class="relative py-28 overflow-hidden" data-animate>
+      <div class="absolute inset-0 z-0">
+        <img
+          src={`${BASE}images/sections/home-feature-01.png`}
+          alt="和漢×西洋ハーブの融合 — 和漢植物と西洋ハーブの素材"
+          class="w-full h-full object-cover"
+          loading="lazy"
+        />
+        <div class="absolute inset-0 bg-foreground/70"></div>
+      </div>
+      <div class="relative z-10 container mx-auto max-w-4xl px-4 text-center">
+        <span class="text-[10px] tracking-[0.3em] text-[var(--color-accent)] uppercase mb-8 block">
+          Wakan Steam
+        </span>
+        <h2 class="text-3xl md:text-4xl font-light text-white tracking-wider mb-8 leading-relaxed"
+            style="font-family: var(--font-heading);">
+          {t('home.wakan_steam.heading', locale)}
+        </h2>
+        <div class="w-12 h-px bg-[var(--color-accent)] mx-auto mb-10"></div>
+        <p class="text-sm text-white/80 leading-[2] tracking-wide mb-16 max-w-2xl mx-auto">
+          {t('home.wakan_steam.body', locale)}
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {[
+            { num: '01', key: '1' },
+            { num: '02', key: '2' },
+            { num: '03', key: '3' },
+          ].map(({ num, key }) => (
+            <div class="text-center border border-[var(--color-accent)]/30 p-8 backdrop-blur-sm">
+              <p class="text-2xl font-light text-[var(--color-accent)] mb-4"
+                 style="font-family: var(--font-heading);">{num}</p>
+              <h3 class="text-sm tracking-widest text-white mb-3"
+                  style="font-family: var(--font-heading);">
+                {t(`home.wakan_steam.features.${key}.title`, locale)}
+              </h3>
+              <p class="text-xs text-white/70 leading-relaxed">
+                {t(`home.wakan_steam.features.${key}.body`, locale)}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         HOTPEPPER CTA BANNER
+         ========================================================= -->
+    <section class="py-20 bg-[var(--color-primary)] px-4" data-animate>
+      <div class="container mx-auto max-w-3xl text-center">
+        <p class="text-[10px] tracking-[0.3em] text-white/70 uppercase mb-6">Reservation</p>
+        <h2 class="text-2xl md:text-3xl font-light text-white tracking-widest mb-4"
+            style="font-family: var(--font-heading);">
+          {t('home.hotpepper.heading', locale)}
+        </h2>
+        <p class="text-xs text-white/80 tracking-widest mb-10">
+          {t('home.hotpepper.sub', locale)}
+        </p>
+        <a
+          href="https://beauty.hotpepper.jp/kr/slnH000523353/"
+          target="_blank" rel="noopener noreferrer"
+          class="inline-block bg-white text-primary px-12 py-4 text-xs tracking-[0.2em] uppercase hover:bg-white/90 transition-all duration-300 font-medium"
+        >
+          {t('home.hotpepper.cta', locale)}
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FEATURE IMAGE — medical credentials
+         ========================================================= -->
+    <section class="py-24 bg-background px-4" data-animate>
+      <div class="container mx-auto max-w-5xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div>
+            <img
+              src={`${BASE}images/sections/home-feature-02.png`}
+              alt="医療機関40年の科学的根拠 — 和漢植物の研究素材"
+              class="w-full aspect-[4/3] object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="space-y-6">
+            <span class="text-[10px] tracking-[0.3em] text-primary uppercase">La Nature</span>
+            <h2 class="text-2xl font-light text-foreground tracking-widest leading-relaxed"
+                style="font-family: var(--font-heading);">
+              {t('about.key_traits.heading', locale)}
+            </h2>
+            <div class="w-8 h-px bg-primary"></div>
+            <ul class="space-y-4">
+              {['1','2','3','4','5'].map((n) => (
+                <li class="flex items-start gap-3 text-sm text-muted-foreground leading-relaxed">
+                  <span class="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0"></span>
+                  {t(`about.key_traits.items.${n}`, locale)}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={buildLocaleUrl(locale, 'about/', BASE)}
+              class="inline-flex items-center gap-2 text-[10px] tracking-widest text-primary uppercase hover:gap-3 transition-all duration-300"
+            >
+              {t('common.cta.learn_more', locale)}
+              <ArrowRight className="w-3 h-3" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT CTA
+         ========================================================= -->
+    <section class="py-24 bg-muted px-4 text-center" data-animate>
+      <div class="container mx-auto max-w-2xl">
+        <span class="text-[10px] tracking-[0.3em] text-primary uppercase mb-8 block">Contact</span>
+        <h2 class="text-2xl md:text-3xl font-light text-foreground tracking-widest mb-6"
+            style="font-family: var(--font-heading);">
+          {t('home.cta.heading', locale)}
+        </h2>
+        <div class="w-12 h-px bg-primary mx-auto mb-8"></div>
+        <p class="text-sm text-muted-foreground leading-relaxed tracking-wide mb-10">
+          {t('home.cta.body', locale)}
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href={buildLocaleUrl(locale, 'akusesu/', BASE)}
+            class="inline-block bg-primary text-white px-10 py-4 text-xs tracking-[0.2em] uppercase hover:bg-primary/90 transition-all duration-300"
+          >
+            {t('common.cta.contact', locale)}
+          </a>
+          <a
+            href="https://beauty.hotpepper.jp/kr/slnH000523353/"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-block border border-primary text-primary px-10 py-4 text-xs tracking-[0.2em] uppercase hover:bg-primary hover:text-white transition-all duration-300"
+          >
+            {t('common.cta.hotpepper', locale)}
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer locale={locale} />
+</Layout>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('opacity-0', 'translate-y-8');
+        entry.target.classList.add('opacity-100', 'translate-y-0');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('[data-animate]').forEach(el => {
+    el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700');
+    observer.observe(el);
+  });
+</script>

@@ -1,0 +1,35 @@
+{
+  "$schema": "sitemeister/font-tone-map@1",
+  "_doc": "フォーム TONE (formData.atmosphere) → JP+EN フォントペア。アンケート8トンマナ + 未指定。heading/body 共通ペア。EN を先頭に置き、Latin 文字は EN フォント、和文は JP フォントでレンダされる (Google Fonts unicode-range 経由)。",
+  "default": { "jp": "Noto Sans JP", "en": "Roboto", "generic": "sans-serif" },
+  "tones": {
+    "シンプル":     { "jp": "Noto Sans JP",        "en": "Roboto",  "generic": "sans-serif" },
+    "高級感":       { "jp": "Sawarabi Mincho",     "en": "Cinzel",  "generic": "serif" },
+    "かわいい":     { "jp": "Zen Maru Gothic",     "en": "Fredoka", "generic": "sans-serif" },
+    "かっこいい":   { "jp": "Noto Sans JP",        "en": "Roboto",  "generic": "sans-serif" },
+    "親しみやすい": { "jp": "Zen Kaku Gothic New", "en": "Lexend",  "generic": "sans-serif" },
+    "ナチュラル":   { "jp": "Zen Kaku Gothic New", "en": "Lexend",  "generic": "sans-serif" },
+    "スタイリッシュ": { "jp": "Noto Sans JP",      "en": "Oswald",  "generic": "sans-serif" },
+    "信頼度重視":   { "jp": "Noto Sans JP",        "en": "Roboto",  "generic": "sans-serif" }
+  },
+  "_aliases": {
+    "_doc": "別表記の揺れ。formData.atmosphere の値が完全一致しなくても拾えるようにする。",
+    "シンプル系":   "シンプル",
+    "シンプル・上品": "シンプル",
+    "ラグジュアリー": "高級感",
+    "重厚感":       "高級感",
+    "高級":         "高級感",
+    "可愛い":       "かわいい",
+    "ポップ":       "かわいい",
+    "クール":       "かっこいい",
+    "シャープ":     "かっこいい",
+    "親しみ":       "親しみやすい",
+    "やわらかい":   "親しみやすい",
+    "自然":         "ナチュラル",
+    "オーガニック": "ナチュラル",
+    "モダン":       "スタイリッシュ",
+    "都会的":       "スタイリッシュ",
+    "信頼":         "信頼度重視",
+    "信頼感":       "信頼度重視"
+  }
+}

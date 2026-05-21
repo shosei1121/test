@@ -1,0 +1,99 @@
+---
+// library/CookieConsent/CookieConsent.astro
+// ★ Claude 書き換え禁止。詳細: docs/handover/phase1-features/02-component-library.md
+//
+// 2026-04-23 ハンドオフ §6: デフォルト ON。GDPR / 個人情報保護法の標準対応。
+// Layout.astro の <body> 末尾に配置される想定。
+//
+// 挙動:
+//   - localStorage に同意情報がなければバナー表示
+//   - 「同意する」「拒否する」で localStorage に保存
+//   - variant='detailed' だと「設定」ボタンで詳細を開ける (将来拡張、現状は link のみ)
+
+export interface Props {
+  policyUrl?: string;
+  variant?: 'minimal' | 'detailed';
+  className?: string;
+}
+
+const {
+  policyUrl = '/privacy/',
+  variant = 'minimal',
+  className = '',
+} = Astro.props;
+---
+
+<div
+  id="cookie-consent-banner"
+  class:list={[
+    'fixed bottom-0 inset-x-0 bg-background border-t border-border z-50 shadow-lg',
+    'hidden',  // 初期は非表示、クライアント JS で表示制御
+    className,
+  ]}
+  role="dialog"
+  aria-labelledby="cookie-consent-title"
+  aria-describedby="cookie-consent-desc"
+>
+  <div class="container mx-auto px-4 py-4">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+      <div class="flex-1">
+        <p id="cookie-consent-title" class="font-medium text-sm">
+          Cookie の利用について
+        </p>
+        <p id="cookie-consent-desc" class="text-xs text-muted-foreground mt-1">
+          当サイトでは、サイト改善および利用状況の分析のため Cookie を使用しています。
+          <a href={policyUrl} class="underline hover:no-underline">詳細</a>
+        </p>
+      </div>
+      <div class="flex gap-2 flex-shrink-0">
+        <button
+          type="button"
+          data-cookie-action="deny"
+          class="px-4 py-2 text-sm border border-border rounded hover:bg-muted transition-colors"
+        >
+          拒否する
+        </button>
+        <button
+          type="button"
+          data-cookie-action="accept"
+          class="px-4 py-2 text-sm bg-primary text-primary-foreground rounded hover:opacity-90 transition-opacity"
+        >
+          同意する
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function() {
+    const KEY = 'cookie-consent-v2';
+    const banner = document.getElementById('cookie-consent-banner');
+    if (!banner) return;
+
+    // すでに同意/拒否済みかチェック
+    try {
+      if (localStorage.getItem(KEY)) return;  // 既に意思表示済み → 表示しない
+    } catch {}
+
+    // 少し遅らせて表示 (レイアウトシフト緩和)
+    setTimeout(() => banner.classList.remove('hidden'), 500);
+
+    banner.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cookie-action]');
+      if (!btn) return;
+      const action = btn.dataset.cookieAction;
+      try {
+        localStorage.setItem(KEY, JSON.stringify({
+          action,  // 'accept' | 'deny'
+          timestamp: new Date().toISOString(),
+        }));
+      } catch {}
+      banner.classList.add('hidden');
+      // Analytics 同意連動 (Consent Mode v2 対応は Phase 2)
+      if (action === 'accept' && typeof gtag === 'function') {
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{COMPANY_NAME}} — Amplified (Variant {{VARIANT}})</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Bebas+Neue&family=Inter:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "brand-primary": "#FF2D55",
+            "brand-accent":  "#FFD60A",
+            "brand-bg":      "#0A0A0A",
+            "brand-bg-alt":  "#141414",
+            "brand-text":    "#FAFAFA",
+            "brand-muted":   "#A1A1A1",
+          },
+          fontFamily: {
+            sans: ["Inter", "Noto Sans JP", "sans-serif"],
+            jp:   ["Noto Sans JP", "sans-serif"],
+            display: ["Bebas Neue", "Inter", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .skew-hero { transform: skewY(-3deg); transform-origin: top left; }
+    .skew-hero-inner { transform: skewY(3deg); }
+  </style>
+</head>
+<body class="bg-brand-bg text-brand-text font-jp antialiased overflow-x-hidden">
+  <!-- Header — bold, oversized -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-brand-bg/90 backdrop-blur border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3 font-display text-2xl tracking-wider">
+        <span class="material-symbols-outlined text-brand-primary text-3xl">flash_on</span>
+        <span>{{COMPANY_NAME}}</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-10 text-sm font-bold uppercase tracking-wider">
+        <a href="/" class="hover:text-brand-primary">Home</a>
+        <a href="/about/" class="hover:text-brand-primary">About</a>
+        <a href="/services/" class="hover:text-brand-primary">Services</a>
+        <a href="/news/" class="hover:text-brand-primary">News</a>
+        <a href="/contact/" class="hover:text-brand-primary">Contact</a>
+      </nav>
+      <a href="/contact/" class="bg-brand-primary text-white px-6 py-3 font-bold text-sm uppercase tracking-wider hover:bg-brand-accent hover:text-black transition">
+        Get Started
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero — asymmetric diagonal, oversized display typography -->
+  <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-brand-primary via-brand-bg to-brand-accent opacity-30"></div>
+    <div class="absolute -right-20 top-20 w-[500px] h-[500px] bg-brand-primary rounded-full mix-blend-screen opacity-50 blur-3xl"></div>
+    <div class="relative max-w-7xl mx-auto px-6 py-24 grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-8">
+        <p class="text-brand-accent font-bold tracking-[0.3em] text-sm mb-6">— {{INDUSTRY_EN}} REIMAGINED</p>
+        <h1 class="font-display text-7xl md:text-9xl leading-none tracking-tight mb-8">
+          BOLD<br />
+          <span class="text-brand-primary">{{COMPANY_NAME}}</span><br />
+          MOVES.
+        </h1>
+        <p class="text-xl text-brand-muted mb-10 max-w-2xl">
+          私たちは妥協しません。あらゆるプロジェクトに、最大限の情熱と圧倒的なクオリティで挑みます。
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/services/" class="bg-brand-accent text-black px-10 py-5 font-bold text-lg hover:bg-white inline-flex items-center gap-3 group">
+            EXPLORE
+            <span class="material-symbols-outlined group-hover:translate-x-1 transition">arrow_forward</span>
+          </a>
+          <a href="/contact/" class="border-2 border-white text-white px-10 py-5 font-bold text-lg hover:bg-white hover:text-black transition inline-flex items-center gap-3">
+            CONTACT US
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services — split asymmetric layout -->
+  <section class="py-32 bg-brand-bg-alt skew-hero">
+    <div class="skew-hero-inner max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-12 gap-10 mb-16 items-end">
+        <div class="md:col-span-7">
+          <p class="text-brand-primary font-bold tracking-[0.3em] text-sm mb-4">WHAT WE DO</p>
+          <h2 class="font-display text-6xl md:text-7xl leading-none">私たちの<br />サービス。</h2>
+        </div>
+        <p class="md:col-span-5 text-brand-muted text-lg">
+          単なるサービス提供を超え、お客様のビジネスを次のステージへと押し上げる。それが私たちの仕事です。
+        </p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="bg-black p-10 border-l-4 border-brand-primary hover:bg-brand-primary hover:border-brand-accent transition group">
+          <span class="material-symbols-outlined text-5xl text-brand-accent mb-6 group-hover:text-white">rocket_launch</span>
+          <h3 class="font-display text-3xl mb-4">圧倒的スピード</h3>
+          <p class="text-brand-muted leading-relaxed group-hover:text-white">迅速な対応とスピーディーな実装で、お客様のビジネスを加速させます。</p>
+        </article>
+        <article class="bg-black p-10 border-l-4 border-brand-primary hover:bg-brand-primary hover:border-brand-accent transition group">
+          <span class="material-symbols-outlined text-5xl text-brand-accent mb-6 group-hover:text-white">military_tech</span>
+          <h3 class="font-display text-3xl mb-4">最高品質</h3>
+          <p class="text-brand-muted leading-relaxed group-hover:text-white">徹底した品質管理と職人技で、業界最高水準のアウトプットを保証します。</p>
+        </article>
+        <article class="bg-black p-10 border-l-4 border-brand-primary hover:bg-brand-primary hover:border-brand-accent transition group">
+          <span class="material-symbols-outlined text-5xl text-brand-accent mb-6 group-hover:text-white">whatshot</span>
+          <h3 class="font-display text-3xl mb-4">本気のサポート</h3>
+          <p class="text-brand-muted leading-relaxed group-hover:text-white">案件が終わってからが本当の始まり。継続的に伴走し続けます。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works — masonry-style overlap -->
+  <section class="py-32 bg-brand-bg">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="mb-16">
+        <p class="text-brand-primary font-bold tracking-[0.3em] text-sm mb-4">SELECTED WORK</p>
+        <h2 class="font-display text-6xl md:text-8xl leading-none">代表的な<br />実績。</h2>
+      </div>
+      <div class="grid grid-cols-12 grid-rows-2 gap-4 h-[800px]">
+        <article class="col-span-7 row-span-2 bg-slate-800 rounded-sm overflow-hidden relative group cursor-pointer">
+          <img src="https://placehold.co/1200x800/1F2937/FFFFFF?text=BIG+WORK" alt="代表実績" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent flex items-end p-10">
+            <div>
+              <p class="text-brand-accent font-bold tracking-[0.3em] text-sm mb-2">FEATURED PROJECT</p>
+              <h3 class="font-display text-5xl">代表的な事例</h3>
+            </div>
+          </div>
+        </article>
+        <article class="col-span-5 row-span-1 bg-slate-800 rounded-sm overflow-hidden relative group cursor-pointer">
+          <img src="https://placehold.co/800x400/1F2937/FFFFFF?text=Work+02" alt="実績2" class="w-full h-full object-cover group-hover:scale-105 transition" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent flex items-end p-6">
+            <h3 class="font-display text-2xl">事例 02</h3>
+          </div>
+        </article>
+        <article class="col-span-5 row-span-1 bg-slate-800 rounded-sm overflow-hidden relative group cursor-pointer">
+          <img src="https://placehold.co/800x400/1F2937/FFFFFF?text=Work+03" alt="実績3" class="w-full h-full object-cover group-hover:scale-105 transition" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent flex items-end p-6">
+            <h3 class="font-display text-2xl">事例 03</h3>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company — statement quote -->
+  <section class="py-32 bg-brand-bg-alt">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <p class="text-brand-primary font-bold tracking-[0.3em] text-sm mb-8">OUR PHILOSOPHY</p>
+      <blockquote class="font-display text-4xl md:text-6xl leading-tight mb-10">
+        「妥協なき情熱が、<br />
+        本物の価値を生み出す。」
+      </blockquote>
+      <p class="text-brand-muted text-lg max-w-2xl mx-auto mb-10">
+        {{COMPANY_NAME}} は {{INDUSTRY_JA}} 分野で、お客様に「最高」を届けることだけを考えてきました。
+      </p>
+      <a href="/about/" class="inline-flex items-center gap-3 bg-brand-accent text-black px-10 py-5 font-bold text-lg hover:bg-white">
+        ABOUT US
+        <span class="material-symbols-outlined">arrow_forward</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact CTA — oversized and grabbing -->
+  <section class="py-32 bg-brand-primary text-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-[url('https://placehold.co/1920x600/FF2D55/FFFFFF?text=')] bg-cover opacity-10"></div>
+    <div class="relative max-w-5xl mx-auto px-6 text-center">
+      <h2 class="font-display text-7xl md:text-9xl leading-none mb-8">
+        LET&apos;S<br />
+        TALK.
+      </h2>
+      <p class="text-xl mb-10 max-w-2xl mx-auto">
+        次のチャレンジに、本気で取り組む準備はできていますか？
+      </p>
+      <a href="/contact/" class="inline-flex items-center gap-3 bg-black text-white px-12 py-6 font-bold text-xl hover:bg-brand-accent hover:text-black transition">
+        <span class="material-symbols-outlined">mail</span>
+        お問い合わせ
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-brand-bg text-brand-muted py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-10 mb-12">
+        <div>
+          <h3 class="font-display text-4xl text-white mb-3">{{COMPANY_NAME}}</h3>
+          <p class="text-sm">{{INDUSTRY_JA}}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-6 text-sm">
+          <ul class="space-y-2">
+            <li><a href="/" class="hover:text-brand-primary">Home</a></li>
+            <li><a href="/about/" class="hover:text-brand-primary">About</a></li>
+            <li><a href="/services/" class="hover:text-brand-primary">Services</a></li>
+          </ul>
+          <ul class="space-y-2">
+            <li><a href="/news/" class="hover:text-brand-primary">News</a></li>
+            <li><a href="/contact/" class="hover:text-brand-primary">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10 pt-6 text-sm">
+        © 2026 {{COMPANY_NAME}}. All rights reserved.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

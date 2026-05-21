@@ -1,0 +1,139 @@
+---
+// library/Announcements/Announcements.astro
+// ★ Claude 書き換え禁止。詳細: docs/handover/phase1-features/02-component-library.md
+//
+// 2026-05-07 更新 (feat/widget-integration):
+//   widget API (`GET {apiBase}/news/{siteId}`) からブラウザ実行時に取得して描画する。
+//   apiBase / siteId は Layout.astro が出力する <meta name="widget-api-base|widget-site-id"> から読む。
+//   ビルド時に渡された items は初期表示 (SSG fallback) として使い、fetch 成功時に置き換える。
+//   営業デモ段階は siteId=sample-001 のサンプル投稿が出る。商談成立後は form-server が
+//   dist/**/*.html を sed 置換して本番 siteId に差し替える運用 (詳細は features/announcements/README.md)。
+
+export interface AnnouncementItem {
+  title: string;
+  body?: string;
+  publishedAt: string;  // ISO 8601
+  tags?: string[];
+}
+
+export interface Props {
+  /** 表示件数 (default 5) */
+  limit?: number;
+  /** 明示的にアイテムを渡す場合 (build-time でデータが確定している場合のみ) */
+  items?: AnnouncementItem[];
+  /** 外側 div のクラス */
+  className?: string;
+  /** 空のときに表示するメッセージ */
+  emptyMessage?: string;
+}
+
+const {
+  limit = 5,
+  items = [],
+  className = '',
+  emptyMessage = 'お知らせはまだありません。',
+} = Astro.props;
+
+const shown = items.slice(0, limit);
+const hasItems = shown.length > 0;
+
+function formatDate(iso: string): string {
+  try {
+    const d = new Date(iso);
+    return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+  } catch {
+    return iso;
+  }
+}
+---
+
+<div class={`announcements ${className}`} data-widget-announcements data-limit={limit}>
+  <ul class="divide-y divide-[var(--color-text-muted)]/20" data-announcements-list style={hasItems ? '' : 'display:none'}>
+    {shown.map((item) => (
+      <li class="py-4">
+        <div class="flex flex-col sm:flex-row sm:gap-6">
+          <time class="text-sm text-[var(--color-text-muted)] shrink-0 sm:w-24">
+            {formatDate(item.publishedAt)}
+          </time>
+          <div class="flex-1">
+            <h3 class="font-medium text-[var(--color-text-base)]">{item.title}</h3>
+            {item.body && <p class="mt-1 text-sm text-[var(--color-text-muted)]">{item.body}</p>}
+            {item.tags && item.tags.length > 0 && (
+              <div class="mt-2 flex flex-wrap gap-2">
+                {item.tags.map((t) => (
+                  <span class="inline-block px-2 py-0.5 text-xs bg-[var(--color-bg-alt)] text-[var(--color-text-base)] rounded">{t}</span>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p class="text-center text-[var(--color-text-muted)] py-8" data-announcements-empty style={hasItems ? 'display:none' : ''}>{emptyMessage}</p>
+</div>
+
+<script is:inline>
+  // widget API からお知らせを fetch して上書き描画する。
+  // 失敗時は SSG fallback (上の ul) のままにする。
+  (function () {
+    const roots = document.querySelectorAll('[data-widget-announcements]');
+    if (!roots.length) return;
+
+    const meta = (n) => {
+      const el = document.querySelector(`meta[name="${n}"]`);
+      return el ? el.getAttribute('content') : '';
+    };
+    const apiBase = (meta('widget-api-base') || '').replace(/\/$/, '');
+    const siteId = meta('widget-site-id');
+    if (!apiBase || !siteId) return;
+
+    const fmt = (iso) => {
+      try {
+        const d = new Date(iso);
+        return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+      } catch {
+        return iso || '';
+      }
+    };
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => (
+      { '&': '&amp;', '<': '<', '>': '>', '"': '&quot;' }[c]
+    ));
+
+    fetch(`${apiBase}/news/${encodeURIComponent(siteId)}`, { credentials: 'omit' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((data) => {
+        if (!Array.isArray(data)) return;
+        roots.forEach((root) => {
+          const limit = parseInt(root.getAttribute('data-limit') || '5', 10);
+          const list = root.querySelector('[data-announcements-list]');
+          const empty = root.querySelector('[data-announcements-empty]');
+          if (!list || !empty) return;
+          const items = data
+            .filter((x) => x && (x.status == null || x.status === 'published'))
+            .slice(0, limit);
+          if (!items.length) {
+            list.style.display = 'none';
+            empty.style.display = '';
+            return;
+          }
+          list.innerHTML = items.map((it) => `
+            <li class="py-4">
+              <div class="flex flex-col sm:flex-row sm:gap-6">
+                <time class="text-sm text-[var(--color-text-muted)] shrink-0 sm:w-24">${esc(fmt(it.published_at || it.created_at || ''))}</time>
+                <div class="flex-1">
+                  <h3 class="font-medium text-[var(--color-text-base)]">${esc(it.title || '')}</h3>
+                  ${it.body ? `<p class="mt-1 text-sm text-[var(--color-text-muted)]">${esc(it.body)}</p>` : ''}
+                </div>
+              </div>
+            </li>
+          `).join('');
+          list.style.display = '';
+          empty.style.display = 'none';
+        });
+      })
+      .catch((err) => {
+        console.warn('[Announcements] widget fetch failed:', err);
+      });
+  })();
+</script>

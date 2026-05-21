@@ -1,0 +1,185 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import FAQAccordion from '../../components/react/FAQAccordion.jsx';
+import { t, buildLocaleUrl, getLocale } from '../../i18n/t';
+import type { Locale } from '../../i18n/t';
+
+const BASE = import.meta.env.BASE_URL;
+const locale: Locale = getLocale(Astro.url.pathname, BASE);
+const salonName = '〜温活&美肌サロン〜 La Nature';
+
+const breadcrumbs = [
+  { name: t('common.nav.home', locale), url: buildLocaleUrl(locale, '', BASE) },
+  { name: t('common.nav.flow', locale), url: buildLocaleUrl(locale, 'shijutsu-no-nagare/', BASE) },
+];
+
+const faqItems = [
+  { question: t('flow.faq.items.1.question', locale), answer: t('flow.faq.items.1.answer', locale) },
+  { question: t('flow.faq.items.2.question', locale), answer: t('flow.faq.items.2.answer', locale) },
+  { question: t('flow.faq.items.3.question', locale), answer: t('flow.faq.items.3.answer', locale) },
+  { question: t('flow.faq.items.4.question', locale), answer: t('flow.faq.items.4.answer', locale) },
+];
+
+const steps = [
+  { num: '01', key: '1' },
+  { num: '02', key: '2' },
+  { num: '03', key: '3' },
+  { num: '04', key: '4' },
+  { num: '05', key: '5' },
+];
+---
+
+<Layout
+  title={t('flow.page.title', locale)}
+  description={t('flow.page.description', locale)}
+  siteName={salonName}
+  ogImage="/images/hero/shijutsu-no-nagare-hero.png"
+  breadcrumbs={breadcrumbs}
+  locale={locale}
+>
+  <Header siteName={salonName} locale={locale} />
+
+  <main>
+    <!-- Breadcrumb -->
+    <nav aria-label="パンくずリスト" class="container mx-auto px-6 py-4 text-sm">
+      <ol class="flex flex-wrap gap-2 text-muted-foreground text-xs tracking-wide">
+        {breadcrumbs.map((b, i) => (
+          <li class="flex items-center gap-2">
+            {i > 0 && <span class="text-[var(--color-accent)]">›</span>}
+            {i === breadcrumbs.length - 1
+              ? <span class="text-foreground">{b.name}</span>
+              : <a href={b.url} class="hover:text-foreground transition-colors">{b.name}</a>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative h-80 md:h-[420px] overflow-hidden">
+      <img
+        src={`${BASE}images/hero/shijutsu-no-nagare-hero.png`}
+        alt="施術の流れ — 和漢植物を丁寧にトレイに並べる施術師の手元"
+        class="w-full h-full object-cover"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-foreground/55 flex items-center justify-center">
+        <div class="text-center px-4">
+          <p class="text-[10px] tracking-[0.3em] text-white/70 uppercase mb-4">Flow</p>
+          <h1 class="text-4xl md:text-5xl font-light text-white tracking-widest"
+              style="font-family: var(--font-heading);">
+            {t('flow.hero.title', locale)}
+          </h1>
+          <p class="text-xs text-white/70 tracking-widest mt-4">
+            {t('flow.hero.subtitle', locale)}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="py-24 bg-background px-4" data-animate>
+      <div class="container mx-auto max-w-3xl">
+        <div class="text-center mb-16">
+          <span class="text-[10px] tracking-[0.3em] text-primary uppercase mb-6 block">Step by Step</span>
+          <h2 class="text-2xl font-light text-foreground tracking-widest mb-4"
+              style="font-family: var(--font-heading);">
+            {t('flow.steps.heading', locale)}
+          </h2>
+          <div class="w-12 h-px bg-primary mx-auto mb-6"></div>
+          <p class="text-xs text-muted-foreground tracking-wide max-w-xl mx-auto">
+            {t('flow.steps.intro', locale)}
+          </p>
+        </div>
+
+        <div class="space-y-0">
+          {steps.map(({ num, key }, i) => (
+            <div class={`flex gap-6 md:gap-10 pb-12 ${i < steps.length - 1 ? 'border-l-2 border-[var(--color-accent)]/30 ml-6 pl-6 md:ml-8 md:pl-8' : ''}`}>
+              <div class={`flex-shrink-0 w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white text-xs tracking-widest ${i < steps.length - 1 ? '-ml-12 md:-ml-14' : ''}`}
+                   style="font-family: var(--font-heading);">
+                {num}
+              </div>
+              <div class="pt-2 pb-4 flex-1">
+                <h3 class="text-base font-light text-foreground tracking-widest mb-3"
+                    style="font-family: var(--font-heading);">
+                  {t(`flow.steps.items.${key}.title`, locale)}
+                </h3>
+                <p class="text-sm text-muted-foreground leading-relaxed">
+                  {t(`flow.steps.items.${key}.body`, locale)}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Image break -->
+    <section class="relative h-64 overflow-hidden">
+      <img
+        src={`${BASE}images/sections/home-service-01.png`}
+        alt="和漢蒸しの準備 — 天然の和漢植物素材"
+        class="w-full h-full object-cover"
+        loading="lazy"
+      />
+      <div class="absolute inset-0 bg-foreground/40"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-24 bg-muted px-4" data-animate>
+      <div class="container mx-auto max-w-3xl">
+        <div class="text-center mb-16">
+          <span class="text-[10px] tracking-[0.3em] text-primary uppercase mb-6 block">FAQ</span>
+          <h2 class="text-2xl font-light text-foreground tracking-widest"
+              style="font-family: var(--font-heading);">
+            {t('flow.faq.heading', locale)}
+          </h2>
+        </div>
+        <FAQAccordion items={faqItems} client:visible />
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 bg-[var(--color-primary)] px-4 text-center">
+      <div class="container mx-auto max-w-2xl">
+        <h2 class="text-2xl font-light text-white tracking-widest mb-6"
+            style="font-family: var(--font-heading);">
+          {t('home.cta.heading', locale)}
+        </h2>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="https://beauty.hotpepper.jp/kr/slnH000523353/"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-block bg-white text-primary px-10 py-4 text-xs tracking-[0.2em] uppercase hover:bg-white/90 transition-all duration-300"
+          >
+            {t('common.cta.hotpepper', locale)}
+          </a>
+          <a
+            href={buildLocaleUrl(locale, 'akusesu/', BASE)}
+            class="inline-block border border-white text-white px-10 py-4 text-xs tracking-[0.2em] uppercase hover:bg-white/10 transition-all duration-300"
+          >
+            {t('common.cta.contact', locale)}
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer locale={locale} />
+</Layout>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('opacity-0', 'translate-y-8');
+        entry.target.classList.add('opacity-100', 'translate-y-0');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('[data-animate]').forEach(el => {
+    el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700');
+    observer.observe(el);
+  });
+</script>

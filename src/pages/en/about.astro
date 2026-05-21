@@ -1,0 +1,205 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { t, buildLocaleUrl, getLocale } from '../../i18n/t';
+import type { Locale } from '../../i18n/t';
+
+const BASE = import.meta.env.BASE_URL;
+const locale: Locale = getLocale(Astro.url.pathname, BASE);
+const salonName = '〜温活&美肌サロン〜 La Nature';
+
+const breadcrumbs = [
+  { name: t('common.nav.home', locale), url: buildLocaleUrl(locale, '', BASE) },
+  { name: t('common.nav.about', locale), url: buildLocaleUrl(locale, 'about/', BASE) },
+];
+---
+
+<Layout
+  title={t('about.page.title', locale)}
+  description={t('about.page.description', locale)}
+  siteName={salonName}
+  ogImage="/images/hero/about-hero.png"
+  breadcrumbs={breadcrumbs}
+  locale={locale}
+>
+  <Header siteName={salonName} locale={locale} />
+
+  <main>
+    <!-- Breadcrumb -->
+    <nav aria-label="パンくずリスト" class="container mx-auto px-6 py-4 text-sm">
+      <ol class="flex flex-wrap gap-2 text-muted-foreground text-xs tracking-wide">
+        {breadcrumbs.map((b, i) => (
+          <li class="flex items-center gap-2">
+            {i > 0 && <span class="text-[var(--color-accent)]">›</span>}
+            {i === breadcrumbs.length - 1
+              ? <span class="text-foreground">{b.name}</span>
+              : <a href={b.url} class="hover:text-foreground transition-colors">{b.name}</a>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative h-80 md:h-[420px] overflow-hidden">
+      <img
+        src={`${BASE}images/hero/about-hero.png`}
+        alt="La Natureサロンのエレガントな施術室 — 和漢植物の瓶が並ぶ落ち着いた空間"
+        class="w-full h-full object-cover"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-foreground/50 flex items-center justify-center">
+        <div class="text-center">
+          <p class="text-[10px] tracking-[0.3em] text-white/70 uppercase mb-4">About La Nature</p>
+          <h1 class="text-4xl md:text-5xl font-light text-white tracking-widest"
+              style="font-family: var(--font-heading);">
+            {t('common.nav.about', locale)}
+          </h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section class="py-24 bg-background px-4" data-animate>
+      <div class="container mx-auto max-w-3xl text-center">
+        <span class="text-[10px] tracking-[0.3em] text-primary uppercase mb-8 block">Our Philosophy</span>
+        <h2 class="text-2xl md:text-3xl font-light text-foreground tracking-wider mb-8"
+            style="font-family: var(--font-heading);">
+          {t('about.message.subheading', locale)}
+        </h2>
+        <div class="w-12 h-px bg-primary mx-auto mb-10"></div>
+        <p class="text-sm text-muted-foreground leading-[2] tracking-wide mb-8">
+          {t('about.message.body', locale)}
+        </p>
+        <blockquote class="mt-8 text-sm italic text-primary/80 tracking-widest border-t border-[var(--color-accent)]/40 pt-8"
+                    style="font-family: var(--font-heading);">
+          "{t('about.message.quote', locale)}"
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Team photo -->
+    <section class="bg-muted py-24 px-4" data-animate>
+      <div class="container mx-auto max-w-5xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div>
+            <img
+              src={`${BASE}images/team/team-photo.png`}
+              alt="〜温活&美肌サロン〜 La Natureのチーム — 白いサロンユニフォームを着たスタッフ"
+              class="w-full aspect-video object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="space-y-6">
+            <span class="text-[10px] tracking-[0.3em] text-primary uppercase">La Nature</span>
+            <h2 class="text-2xl font-light text-foreground tracking-widest"
+                style="font-family: var(--font-heading);">
+              {t('about.philosophy.heading', locale)}
+            </h2>
+            <div class="w-8 h-px bg-primary"></div>
+            <p class="text-sm text-muted-foreground leading-relaxed">
+              {t('about.philosophy.body', locale)}
+            </p>
+            <p class="text-xs italic text-primary/80 border-l-2 border-primary pl-4">
+              {t('about.philosophy.positioning', locale)}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key traits -->
+    <section class="py-24 bg-background px-4" data-animate>
+      <div class="container mx-auto max-w-4xl">
+        <h2 class="text-center text-2xl font-light text-foreground tracking-widest mb-16"
+            style="font-family: var(--font-heading);">
+          {t('about.key_traits.heading', locale)}
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-0">
+          {['1','2','3','4','5'].map((n, i) => (
+            <div class={`p-8 text-center border-[var(--color-accent)]/20 ${i < 4 ? 'md:border-r' : ''}`}>
+              <p class="text-3xl font-light text-primary/30 mb-4"
+                 style="font-family: var(--font-heading);">0{n}</p>
+              <p class="text-xs text-muted-foreground leading-relaxed tracking-wide">
+                {t(`about.key_traits.items.${n}`, locale)}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section class="py-24 bg-muted px-4" data-animate>
+      <div class="container mx-auto max-w-3xl text-center">
+        <span class="text-[10px] tracking-[0.3em] text-primary uppercase mb-8 block">History</span>
+        <h2 class="text-2xl font-light text-foreground tracking-widest mb-8"
+            style="font-family: var(--font-heading);">
+          {t('about.history.heading', locale)}
+        </h2>
+        <div class="w-12 h-px bg-primary mx-auto mb-10"></div>
+        <p class="text-sm text-muted-foreground leading-[2] tracking-wide">
+          {t('about.history.body', locale)}
+        </p>
+      </div>
+    </section>
+
+    <!-- Salon info + gallery -->
+    <section class="py-24 bg-background px-4" data-animate>
+      <div class="container mx-auto max-w-4xl">
+        <h2 class="text-center text-2xl font-light text-foreground tracking-widest mb-16"
+            style="font-family: var(--font-heading);">
+          {t('about.company.heading', locale)}
+        </h2>
+        <div class="border border-[var(--color-accent)]/30 overflow-hidden">
+          <dl>
+            {[
+              { label: t('about.company.name.label', locale), value: '〜温活&美肌サロン〜 La Nature' },
+              { label: t('about.company.address.label', locale), value: '〒241-0822 神奈川県横浜市旭区さちが丘' },
+              { label: t('about.company.business.label', locale), value: '温活と美肌を軸に、和漢植物と西洋ハーブを融合させた独自メソッドで心身の深部再生を促す高級サロン。医療機関40年の知見をもとにお客様の生体リズムを解析し、細胞レベルの「巡り」を整えます。' },
+            ].map(({ label, value }, i) => (
+              <div class={`grid grid-cols-3 gap-4 p-6 ${i % 2 === 0 ? 'bg-background' : 'bg-muted'}`}>
+                <dt class="text-xs tracking-widest text-primary uppercase col-span-1">{label}</dt>
+                <dd class="text-sm text-muted-foreground col-span-2 leading-relaxed">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 bg-[var(--color-primary)] px-4 text-center">
+      <div class="container mx-auto max-w-2xl">
+        <h2 class="text-2xl font-light text-white tracking-widest mb-6"
+            style="font-family: var(--font-heading);">
+          {t('home.cta.heading', locale)}
+        </h2>
+        <a
+          href="https://beauty.hotpepper.jp/kr/slnH000523353/"
+          target="_blank" rel="noopener noreferrer"
+          class="inline-block bg-white text-primary px-10 py-4 text-xs tracking-[0.2em] uppercase hover:bg-white/90 transition-all duration-300"
+        >
+          {t('common.cta.hotpepper', locale)}
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer locale={locale} />
+</Layout>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('opacity-0', 'translate-y-8');
+        entry.target.classList.add('opacity-100', 'translate-y-0');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('[data-animate]').forEach(el => {
+    el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700');
+    observer.observe(el);
+  });
+</script>

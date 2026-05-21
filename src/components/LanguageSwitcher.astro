@@ -1,0 +1,57 @@
+---
+/**
+ * 言語切替 UI — Header.astro の右端に配置される。
+ *
+ * 動作:
+ *   - 多言語オプション (theme.features.multilingual.enabled) が false の場合、何もレンダリングしない
+ *     (2026-04-24 仕様変更、多言語はオプションプラン化)
+ *   - true の場合のみ、現在の pathname から locale プレフィクスを剥がし、他 locale の URL を組み立てて表示
+ *   - 現在の locale のリンクは aria-current="true" とし、視覚的にも太字で強調
+ *
+ * Props:
+ *   locale       このページの locale ('ja' | 'en')
+ *
+ * デザインは variant 側で自由にカスタマイズしてよい。
+ * `<nav aria-label="...">` セマンティクスだけは維持すること。
+ */
+import { locales, buildLocaleUrl, stripLocale, localeLabels, t } from '../i18n/t';
+import type { Locale } from '../i18n/t';
+import theme from '../../public/theme.json';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const BASE = import.meta.env.BASE_URL;
+const normalizedPath = stripLocale(Astro.url.pathname, BASE);
+
+// 多言語オプション OFF の場合は何もレンダリングしない
+const multilingualEnabled = (theme as any)?.features?.multilingual?.enabled === true;
+---
+{multilingualEnabled && (
+  <nav
+    class="flex items-center gap-1 text-xs font-medium"
+    aria-label={t('common.language_switcher.aria_label', locale)}
+  >
+    {locales.map((l, i) => (
+      <>
+        {i > 0 && <span class="text-muted-foreground/40" aria-hidden="true">|</span>}
+        <a
+          href={buildLocaleUrl(l, normalizedPath, BASE)}
+          aria-current={l === locale ? 'true' : 'false'}
+          class:list={[
+            'px-2 py-1 rounded transition-colors',
+            l === locale
+              ? 'text-foreground font-bold'
+              : 'text-muted-foreground hover:text-foreground',
+          ]}
+          hreflang={l}
+        >
+          {localeLabels[l]}
+        </a>
+      </>
+    ))}
+  </nav>
+)}

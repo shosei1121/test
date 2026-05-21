@@ -1,0 +1,51 @@
+---
+// library/Analytics/Analytics.astro
+// ★ Claude 書き換え禁止。Layout.astro の <head> 内でのみ使う。
+// 詳細: docs/handover/phase1-features/02-component-library.md
+//
+// 2026-04-23 ハンドオフ仕様: ga4Id は "G-PLACEHOLDER" 固定の可能性あり
+// (オペレーターが公開前に本番 ID に手動差し替え)。
+// コンポーネント側は PLACEHOLDER でも安全に動く (タグは挿入する、計測先だけ PLACEHOLDER)。
+
+export interface Props {
+  ga4Id?: string | null;
+  gtmId?: string | null;
+  anonymizeIp?: boolean;
+}
+
+const { ga4Id = null, gtmId = null, anonymizeIp = true } = Astro.props;
+
+// 受理する形式: G-XXX, G-PLACEHOLDER (共に有効)
+const ga4Valid = !!ga4Id && /^G-[A-Z0-9-]+$/.test(ga4Id);
+const gtmValid = !!gtmId && /^GTM-[A-Z0-9]+$/.test(gtmId);
+const isPlaceholder = ga4Id === 'G-PLACEHOLDER';
+---
+
+{/* PLACEHOLDER のときは console 警告のみ、本番 ID のときはトラッキング作動 */}
+{ga4Valid && (
+  <>
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
+    <script is:inline define:vars={{ ga4Id, anonymize: anonymizeIp, isPlaceholder }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', ga4Id, { anonymize_ip: anonymize });
+      if (isPlaceholder) {
+        console.warn('[Analytics] GA4 ID is G-PLACEHOLDER — please replace before go-live');
+      }
+    </script>
+  </>
+)}
+
+{gtmValid && (
+  <>
+    <script is:inline define:vars={{ gtmId }}>
+      (function(w,d,s,l,i){
+        w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+        var f=d.getElementsByTagName(s)[0], j=d.createElement(s), dl=l!='dataLayer'?'&l='+l:'';
+        j.async=true; j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+        f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer', gtmId);
+    </script>
+  </>
+)}

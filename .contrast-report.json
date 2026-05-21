@@ -1,0 +1,84 @@
+{
+  "checked": [
+    {
+      "fg": "textBase",
+      "bg": "bgBase",
+      "ratio": 14.46,
+      "target": 4.5,
+      "passed": true
+    },
+    {
+      "fg": "textBase",
+      "bg": "bgAlt",
+      "ratio": 14.18,
+      "target": 4.5,
+      "passed": true
+    },
+    {
+      "fg": "textMuted",
+      "bg": "bgBase",
+      "ratio": 4.59,
+      "target": 4.5,
+      "passed": true
+    },
+    {
+      "fg": "textMuted",
+      "bg": "bgAlt",
+      "ratio": 4.5,
+      "target": 4.5,
+      "passed": true
+    },
+    {
+      "fg": "primary",
+      "bg": "bgBase",
+      "ratio": 2.5,
+      "target": 3,
+      "passed": false
+    },
+    {
+      "fg": "secondary",
+      "bg": "bgBase",
+      "ratio": 12.28,
+      "target": 3,
+      "passed": true
+    },
+    {
+      "fg": "accent",
+      "bg": "bgBase",
+      "ratio": 1.74,
+      "target": 3,
+      "passed": false
+    }
+  ],
+  "violations_before": [
+    {
+      "fg": "primary",
+      "bg": "bgBase",
+      "ratio": 2.5,
+      "target": 3
+    },
+    {
+      "fg": "accent",
+      "bg": "bgBase",
+      "ratio": 1.74,
+      "target": 3
+    }
+  ],
+  "corrections": [
+    {
+      "token": "primary",
+      "before": "#b49c7e",
+      "after": "#a58864",
+      "satisfied": true,
+      "target": 3
+    },
+    {
+      "token": "accent",
+      "before": "#d4bc98",
+      "after": "#b2884a",
+      "satisfied": true,
+      "target": 3
+    }
+  ],
+  "unfixable": []
+}

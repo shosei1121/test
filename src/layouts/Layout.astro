@@ -1,0 +1,219 @@
+---
+/**
+ * 共通レイアウト — 全ページが必ず経由する。
+ * SEO / OGP / Twitter Card / 構造化データ / i18n (hreflang + og:locale) を一箇所に集約。
+ *
+ * Props:
+ *   title         必須。ページタイトル (サイト名は siteName で自動結合)
+ *   description   必須。meta description / og:description / twitter:description
+ *   pathname      このページのパス (例: '/about/')。canonical / og:url に使う。
+ *                 省略時は Astro.url.pathname を使う。
+ *   ogImage       OGP/Twitter 用の画像パス。省略時は /images/hero/home-hero.png。
+ *                 **相対パスでも絶対URLに変換されるので相対で OK**
+ *   ogType        'website' (既定) | 'article' | 'profile' など
+ *   siteName      サイト名 (ブランド名)。省略時は会社名。
+ *   noindex       true なら <meta name="robots" content="noindex"> を出力
+ *   breadcrumbs   BreadcrumbList 用の配列 [{ name, url }]。下層ページで渡す
+ *   structuredData 追加の JSON-LD オブジェクト。LocalBusiness / Article などを渡せる
+ *   locale        このページの locale ('ja' | 'en')。省略時 'ja'。
+ *                 <html lang> / og:locale / hreflang alternate の自動出力に使う
+ */
+import { locales, stripLocale, buildLocaleUrl, defaultLocale, ogLocaleMap } from '../i18n/t';
+import type { Locale } from '../i18n/t';
+import theme from '../../public/theme.json';
+import { findEntriesFromValue, buildGoogleFontsUrl } from '../lib/fonts';
+import Analytics from '@/components/library/Analytics/Analytics.astro';
+import CookieConsent from '@/components/library/CookieConsent/CookieConsent.astro';
+const a = theme.features?.analytics;
+const cc = theme.features?.cookieConsent;
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+interface Props {
+  title: string;
+  description?: string;
+  pathname?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  siteName?: string;
+  noindex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  locale?: Locale;
+}
+
+const {
+  title,
+  description = '',
+  pathname,
+  ogImage = '/images/hero/home-hero.png',
+  ogType = 'website',
+  siteName,
+  noindex = false,
+  breadcrumbs,
+  structuredData,
+  locale = defaultLocale,
+} = Astro.props;
+
+const BASE = import.meta.env.BASE_URL; // 例: '/my-repo/a/'
+const SITE_URL = (import.meta.env.SITE || '').replace(/\/$/, ''); // 例: 'https://xxx.cloudfront.net'
+
+// ビルド時に public/theme.json を読み、現在選択中のフォントだけ
+// Google Fonts から <link> 1本で引く。管理画面からのフォント切替は
+// edit-bridge.js が動的 <link> 注入でプレビュー → 確定後の再ビルドで
+// この <link> が更新される仕組み。
+//
+// 2026-05〜: theme.fonts.*.value は "'EN', 'JP', generic" の様に複数ファミリを
+// 含み得る (トンマナ別 EN/JP ペア)。findEntriesFromValue で whitelist 該当の
+// 全ファミリを取り出して Google Fonts に渡す。
+const headingEntries = findEntriesFromValue(theme?.fonts?.heading?.value ?? '', 'heading');
+const bodyEntries = findEntriesFromValue(theme?.fonts?.body?.value ?? '', 'body');
+const googleFontsUrl = buildGoogleFontsUrl([...headingEntries, ...bodyEntries]);
+
+// pathname を絶対 URL に変換するヘルパ
+// - 引数が既に絶対URLなら素通し
+// - 先頭 '/' なら SITE_URL + path
+// - それ以外なら SITE_URL + BASE + path
+function toAbsoluteUrl(p: string): string {
+  if (!p) return SITE_URL + BASE;
+  if (/^https?:\/\//i.test(p)) return p;
+  if (p.startsWith('/')) return SITE_URL + p;
+  return SITE_URL + BASE + p;
+}
+
+const currentPath = pathname ?? Astro.url.pathname;
+const canonicalUrl = toAbsoluteUrl(currentPath);
+const ogImageAbs = toAbsoluteUrl(ogImage);
+const brandName = siteName ?? title;
+const fullTitle = siteName && siteName !== title ? `${title} | ${siteName}` : title;
+
+// hreflang alternate 用に、現在 path の locale プレフィクスを剥がして各 locale 版 URL を組み立てる
+const normalizedLocalePath = stripLocale(currentPath, BASE);
+const hreflangAlternates = locales.map(l => ({
+  locale: l,
+  url: toAbsoluteUrl(buildLocaleUrl(l, normalizedLocalePath, BASE)),
+}));
+const xDefaultUrl = toAbsoluteUrl(buildLocaleUrl(defaultLocale, normalizedLocalePath, BASE));
+const ogLocaleValue = ogLocaleMap[locale];
+
+// パンくずは JSON-LD 化。itemListElement は 1-indexed
+const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.name,
+    item: toAbsoluteUrl(b.url),
+  })),
+} : null;
+
+// 追加の構造化データを配列化
+const extraJsonLd: Record<string, unknown>[] = Array.isArray(structuredData)
+  ? structuredData
+  : structuredData ? [structuredData] : [];
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href={`${BASE}sitemap-index.xml`} />
+
+    {/* ============================================================
+        ★★★ DO NOT REMOVE — WIDGET INTEGRATION META (絶対削除禁止) ★★★
+        この 2 行は ContactForm.astro / Announcements.astro が widget API
+        (POST {apiBase}/contact/{siteId}) に直接 POST するために必須。
+        欠落すると問い合わせフォームが「送信先が設定されていません」で動作しなくなる。
+        商談成立時に form-server (lib/widget-rewrite.js) が dist 配下の HTML を
+        sed 置換して "sample-001" → 本番 siteId に切り替えるため、
+        値はテンプレ文字列で必ずベイクする (theme.json 経由はバンドルに焼かれて置換不能)。
+        Astro/JS 側からは document.querySelector('meta[name=widget-site-id]') で読む。
+        Claude / 自動修正は Layout.astro の他箇所を編集してもこの 2 行を消すな。
+        --------------------------------------------------------------
+        この 2 行が欠落すると ensure-widget-meta.mjs が build 前に再注入する
+        (lib/variant-build.sh が Claude コーディング後に呼び出す保険) が、
+        テンプレ側に最初から書いておくのが正規ルート。
+       ============================================================ */}
+    <meta name="widget-site-id" content="sample-001" />
+    <meta name="widget-api-base" content={import.meta.env.PUBLIC_WIDGET_API_BASE || 'https://7s04ys3bm1.execute-api.ap-northeast-1.amazonaws.com'} />
+
+    {hreflangAlternates.map(a => (
+      <link rel="alternate" hreflang={a.locale} href={a.url} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
+
+    {/* === Theme / Fonts (sitemeister 編集機構の SSOT) === */}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {googleFontsUrl && <link rel="stylesheet" href={googleFontsUrl} />}
+    <link rel="stylesheet" href={`${BASE}theme.css`} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageAbs} />
+    <meta property="og:locale" content={ogLocaleValue} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageAbs} />
+
+    <title>{fullTitle}</title>
+
+    {breadcrumbJsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+    )}
+    {extraJsonLd.map(data => (
+      <script type="application/ld+json" set:html={JSON.stringify(data)} />
+    ))}
+
+    {a?.enabled && (
+      <Analytics ga4Id={a.ga4Id} gtmId={a.gtmId} anonymizeIp={a.anonymizeIp} />
+    )}
+  </head>
+  <body>
+    <slot />
+    {/* === 管理画面ブリッジ: ?edit=1 の時のみ有効化される === */}
+    <script is:inline define:vars={{ themeJsonUrl: `${BASE}theme.json`, contentJsonUrl: `${BASE}content.json` }}>
+      window.SITEMEISTER_CONFIG = Object.assign(window.SITEMEISTER_CONFIG || {}, {
+        themeJsonUrl,
+        contentJsonUrl,
+      });
+    </script>
+    <script src={`${BASE}edit-bridge.js`} defer></script>
+
+    {/* Widget loader (sitemeister widget MVP) —
+        引継ぎ書 (handover-form-server.md) で要求されている <script src=".../loader.js?siteId=..."> 形式の埋め込み。
+        現在の Astro コンポーネント (Announcements / ContactForm) は widget API を直 fetch するので機能上は冗長だが、
+        loader.js 配信開始時にこの script タグが全 HP に焼かれていれば即座に有効化できる。
+        - PUBLIC_WIDGET_LOADER_BASE 未設定時は script タグ自体を出力しない。
+          旧仕様で 'https://CDN_BASE' プレースホルダーを焼いていたが、ブラウザの DNS 解決が
+          タイムアウトまで掛かり (2〜数十秒) body 描画が体感で重くなる事故があったため撤去。
+        - siteId=sample-001 は商談成立時に form-server の widget-rewrite.js が新 ID に書き換える前提。
+          書き換え対象として `loader.js?siteId=sample-001` のリテラルを保つこと
+          (widget-rewrite.js は site-id meta タグ or loader.js のどちらかが置換できれば成功扱い)。
+    */}
+    {import.meta.env.PUBLIC_WIDGET_LOADER_BASE && (
+      <script src={`${import.meta.env.PUBLIC_WIDGET_LOADER_BASE}/loader.js?siteId=sample-001`} defer></script>
+    )}
+
+    {cc?.enabled && (
+      <CookieConsent policyUrl={cc.policyUrl} variant={cc.variant} />
+    )}
+  </body>
+</html>
+
+<style is:global>
+  @import '../styles/globals.css';
+</style>

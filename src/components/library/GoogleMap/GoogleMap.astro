@@ -1,0 +1,124 @@
+---
+// library/GoogleMap/GoogleMap.astro
+// ★ Claude 書き換え禁止。詳細: docs/handover/phase1-features/02-component-library.md
+//
+// ハイブリッド実装 (2026-04-23 仕様):
+//   mode="gbp"     — 顧客が貼り付けた iframe HTML または共有 URL を XSS サニタイズして埋込
+//   mode="address" — Google Maps Embed API (API キーなしでも maps.google.com/maps?q= で動く)
+
+export interface Props {
+  mode?: 'gbp' | 'address';
+  embedCode?: string;        // mode=gbp のとき iframe HTML or 共有 URL
+  address?: string | null;
+  lat?: number | string | null;
+  lng?: number | string | null;
+  zoom?: number;
+  label?: string | null;
+  height?: string;
+  className?: string;
+}
+
+const {
+  mode = 'address',
+  embedCode = '',
+  address = null,
+  lat = null,
+  lng = null,
+  zoom = 16,
+  label = null,
+  height = '400px',
+  className = '',
+} = Astro.props;
+
+// ====================================================================
+// iframe サニタイズ (mode=gbp)
+//   - allowlist: google.com/maps / maps.google.com / maps.app.goo.gl のみ
+//   - on* 属性・<script> を含む入力は拒否 (null を返す → 描画なし)
+//   - 結果は { src, ariaLabel } を返し、Astro 側で clean <iframe> を新規生成する
+// ====================================================================
+function sanitizeEmbed(raw: string): { src: string; aria: string } | null {
+  if (!raw || typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  // XSS 早期拒否 (スクリプト / on属性 / javascript: URI)
+  if (/<script\b/i.test(trimmed)) return null;
+  if (/\son\w+\s*=/i.test(trimmed)) return null;
+  if (/javascript\s*:/i.test(trimmed)) return null;
+
+  const allowedPrefixes = [
+    /^https:\/\/www\.google\.com\/maps\//i,
+    /^https:\/\/maps\.google\.com\//i,
+    /^https:\/\/maps\.app\.goo\.gl\//i,
+  ];
+  const isAllowedUrl = (u: string) => allowedPrefixes.some((rx) => rx.test(u));
+
+  // Case 1: iframe HTML が渡された
+  const ifm = trimmed.match(/<iframe[^>]*\bsrc=["']([^"']+)["'][^>]*>/i);
+  if (ifm) {
+    const src = ifm[1];
+    if (!isAllowedUrl(src)) return null;
+    return { src, aria: '地図' };
+  }
+
+  // Case 2: 共有 URL そのまま
+  if (isAllowedUrl(trimmed)) {
+    return { src: trimmed, aria: '地図' };
+  }
+
+  return null;
+}
+
+// ====================================================================
+// mode=address の iframe URL 組み立て
+// ====================================================================
+const apiKey = import.meta.env.PUBLIC_GMAP_API_KEY || '';
+function addressIframeSrc(): string | null {
+  const addrStr = (address || '').toString().trim();
+  const latStr = lat !== null && lat !== '' ? String(lat).trim() : '';
+  const lngStr = lng !== null && lng !== '' ? String(lng).trim() : '';
+
+  if (addrStr) {
+    return apiKey
+      ? `https://www.google.com/maps/embed/v1/place?key=${apiKey}&q=${encodeURIComponent(addrStr)}&zoom=${zoom}`
+      : `https://maps.google.com/maps?q=${encodeURIComponent(addrStr)}&t=&z=${zoom}&ie=UTF8&iwloc=&output=embed`;
+  }
+  if (latStr && lngStr) {
+    return `https://maps.google.com/maps?q=${latStr},${lngStr}&t=&z=${zoom}&ie=UTF8&iwloc=&output=embed`;
+  }
+  return null;
+}
+
+// ====================================================================
+// 実際に埋込む iframe 情報を決定
+// ====================================================================
+let iframeSrc: string | null = null;
+let ariaLabel: string = label || '地図';
+
+if (mode === 'gbp') {
+  const sanitized = sanitizeEmbed(embedCode);
+  if (sanitized) {
+    iframeSrc = sanitized.src;
+    ariaLabel = label || sanitized.aria;
+  }
+} else if (mode === 'address') {
+  iframeSrc = addressIframeSrc();
+  ariaLabel = label || (address ? `地図: ${address}` : '地図');
+}
+---
+
+{iframeSrc ? (
+  <div class={`w-full ${className}`}>
+    <iframe
+      class="w-full border-0"
+      style={`height: ${height}; border-radius: var(--radius-card, 0.75rem);`}
+      src={iframeSrc}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+      aria-label={ariaLabel}
+    ></iframe>
+  </div>
+) : (
+  <!-- mode=gbp で不正 embedCode、または mode=address で住所/座標ともに空 → 何も描画しない -->
+  <!-- (デバッグビューは出さない — 本番 HTML を汚さないため) -->
+  null
+)}

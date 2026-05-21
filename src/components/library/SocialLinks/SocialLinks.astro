@@ -1,0 +1,74 @@
+---
+// library/SocialLinks/SocialLinks.astro
+// ★ Claude 書き換え禁止。詳細: docs/handover/phase1-features/02-component-library.md
+//
+// 新仕様 (2026-04-23): flat props 構造 (platform 別キー)
+//   instagram / x / facebook / line / youtube / tiktok
+//   値が空 (""|undefined|null) のプラットフォームは表示しない。
+// アイコン: /icons/sns/ の PNG 画像を使用 (SVG 直書き禁止)
+
+export interface Props {
+  instagram?: string;
+  x?: string;
+  facebook?: string;
+  line?: string;
+  youtube?: string;
+  tiktok?: string;
+  size?: number;
+  className?: string;
+  ariaLabel?: string;
+}
+
+const {
+  instagram = '',
+  x = '',
+  facebook = '',
+  line = '',
+  youtube = '',
+  tiktok = '',
+  size = 32,
+  className = '',
+  ariaLabel = 'Social media links',
+} = Astro.props;
+
+type Platform = 'instagram' | 'x' | 'facebook' | 'line' | 'youtube' | 'tiktok';
+const PLATFORM_META: Record<Platform, { label: string; icon: string }> = {
+  instagram: { label: 'Instagram',   icon: '/icons/sns/icon_instagram.png' },
+  x:         { label: 'X (Twitter)', icon: '/icons/sns/icon_x.png' },
+  facebook:  { label: 'Facebook',    icon: '/icons/sns/icon_facebook.png' },
+  line:      { label: 'LINE',        icon: '/icons/sns/icon_line.png' },
+  youtube:   { label: 'YouTube',     icon: '/icons/sns/icon_youtube.png' },
+  tiktok:    { label: 'TikTok',      icon: '/icons/sns/icon_x.png' },
+};
+
+const input: Record<Platform, string> = { instagram, x, facebook, line, youtube, tiktok };
+const enabled = (Object.entries(input) as [Platform, string][])
+  .filter(([, url]) => url && url.trim().length > 0);
+---
+
+{enabled.length > 0 && (
+  <ul class={`flex gap-4 items-center ${className}`} aria-label={ariaLabel}>
+    {enabled.map(([platform, url]) => {
+      const meta = PLATFORM_META[platform];
+      return (
+        <li>
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={meta.label}
+            class="inline-block hover:opacity-70 transition-opacity"
+          >
+            <img
+              src={meta.icon}
+              alt={meta.label}
+              width={size}
+              height={size}
+              style={`width: ${size}px; height: ${size}px; object-fit: contain;`}
+            />
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+)}

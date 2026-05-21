@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { t, buildLocaleUrl, getLocale } from '../i18n/t';
+import type { Locale } from '../i18n/t';
+
+const BASE = import.meta.env.BASE_URL;
+const locale: Locale = getLocale(Astro.url.pathname, BASE);
+const salonName = '〜温活&美肌サロン〜 La Nature';
+
+const breadcrumbs = [
+  { name: t('common.nav.home', locale), url: buildLocaleUrl(locale, '', BASE) },
+  { name: t('privacy.hero.title', locale), url: buildLocaleUrl(locale, 'privacy/', BASE) },
+];
+
+const sections = [
+  'collection', 'purpose', 'third_party', 'security', 'cookie', 'analytics', 'contact', 'revision'
+] as const;
+---
+
+<Layout
+  title={t('privacy.page.title', locale)}
+  description={t('privacy.page.description', locale)}
+  siteName={salonName}
+  breadcrumbs={breadcrumbs}
+  locale={locale}
+  noindex={true}
+>
+  <Header siteName={salonName} locale={locale} />
+
+  <main>
+    <!-- Breadcrumb -->
+    <nav aria-label="パンくずリスト" class="container mx-auto px-6 py-4 text-sm">
+      <ol class="flex flex-wrap gap-2 text-muted-foreground text-xs tracking-wide">
+        {breadcrumbs.map((b, i) => (
+          <li class="flex items-center gap-2">
+            {i > 0 && <span class="text-[var(--color-accent)]">›</span>}
+            {i === breadcrumbs.length - 1
+              ? <span class="text-foreground">{b.name}</span>
+              : <a href={b.url} class="hover:text-foreground transition-colors">{b.name}</a>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <!-- Hero -->
+    <section class="py-20 bg-muted px-4 text-center">
+      <div class="container mx-auto max-w-2xl">
+        <p class="text-[10px] tracking-[0.3em] text-primary uppercase mb-6">
+          {t('privacy.hero.subtitle', locale)}
+        </p>
+        <h1 class="text-4xl font-light text-foreground tracking-widest"
+            style="font-family: var(--font-heading);">
+          {t('privacy.hero.title', locale)}
+        </h1>
+        <div class="w-12 h-px bg-primary mx-auto mt-8"></div>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <section class="py-16 bg-background px-4">
+      <div class="container mx-auto max-w-3xl">
+        <p class="text-sm text-muted-foreground leading-relaxed mb-12 border-l-2 border-primary pl-4">
+          {t('privacy.intro', locale)}
+        </p>
+
+        <div class="space-y-10">
+          {sections.map((section, i) => (
+            <div class="border-b border-[var(--color-accent)]/20 pb-10">
+              <h2 class="text-base font-light text-foreground tracking-widest mb-4"
+                  style="font-family: var(--font-heading);">
+                <span class="text-primary text-sm mr-3">第{i + 1}条</span>
+                {t(`privacy.sections.${section}.heading`, locale)}
+              </h2>
+              <p class="text-sm text-muted-foreground leading-relaxed">
+                {t(`privacy.sections.${section}.body`, locale)}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-12 text-right">
+          <p class="text-xs text-muted-foreground tracking-wide">
+            {t('common.footer.salon_name', locale)}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Back link -->
+    <section class="py-12 bg-muted px-4 text-center">
+      <a
+        href={buildLocaleUrl(locale, '', BASE)}
+        class="inline-block border border-primary text-primary px-8 py-3 text-xs tracking-widest uppercase hover:bg-primary hover:text-white transition-all duration-300"
+      >
+        {t('common.nav.home', locale)}へ戻る
+      </a>
+    </section>
+  </main>
+
+  <Footer locale={locale} />
+</Layout>

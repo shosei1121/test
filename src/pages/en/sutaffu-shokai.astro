@@ -1,0 +1,198 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { t, buildLocaleUrl, getLocale } from '../../i18n/t';
+import type { Locale } from '../../i18n/t';
+
+const BASE = import.meta.env.BASE_URL;
+const locale: Locale = getLocale(Astro.url.pathname, BASE);
+const salonName = '〜温活&美肌サロン〜 La Nature';
+
+const breadcrumbs = [
+  { name: t('common.nav.home', locale), url: buildLocaleUrl(locale, '', BASE) },
+  { name: t('common.nav.staff', locale), url: buildLocaleUrl(locale, 'sutaffu-shokai/', BASE) },
+];
+---
+
+<Layout
+  title={t('staff.page.title', locale)}
+  description={t('staff.page.description', locale)}
+  siteName={salonName}
+  ogImage="/images/hero/sutaffu-shokai-hero.png"
+  breadcrumbs={breadcrumbs}
+  locale={locale}
+>
+  <Header siteName={salonName} locale={locale} />
+
+  <main>
+    <!-- Breadcrumb -->
+    <nav aria-label="パンくずリスト" class="container mx-auto px-6 py-4 text-sm">
+      <ol class="flex flex-wrap gap-2 text-muted-foreground text-xs tracking-wide">
+        {breadcrumbs.map((b, i) => (
+          <li class="flex items-center gap-2">
+            {i > 0 && <span class="text-[var(--color-accent)]">›</span>}
+            {i === breadcrumbs.length - 1
+              ? <span class="text-foreground">{b.name}</span>
+              : <a href={b.url} class="hover:text-foreground transition-colors">{b.name}</a>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative h-80 md:h-[440px] overflow-hidden">
+      <img
+        src={`${BASE}images/hero/sutaffu-shokai-hero.png`}
+        alt="La Natureスタッフ紹介 — 白いサロンウェアのプロフェッショナル"
+        class="w-full h-full object-cover"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-foreground/55 flex items-center justify-center">
+        <div class="text-center px-4">
+          <p class="text-[10px] tracking-[0.3em] text-white/70 uppercase mb-4">Staff</p>
+          <h1 class="text-4xl md:text-5xl font-light text-white tracking-widest"
+              style="font-family: var(--font-heading);">
+            {t('staff.hero.title', locale)}
+          </h1>
+          <p class="text-xs text-white/70 tracking-widest mt-4">
+            {t('staff.hero.subtitle', locale)}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="py-16 bg-background px-4 text-center" data-animate>
+      <div class="container mx-auto max-w-2xl">
+        <p class="text-sm text-muted-foreground leading-[2] tracking-wide">
+          {t('staff.intro.body', locale)}
+        </p>
+      </div>
+    </section>
+
+    <!-- Staff member card -->
+    <section class="py-20 bg-muted px-4" data-animate>
+      <div class="container mx-auto max-w-5xl">
+        <div class="bg-background border border-[var(--color-accent)]/20 overflow-hidden">
+          <div class="grid grid-cols-1 md:grid-cols-5">
+            <!-- Photo -->
+            <div class="md:col-span-2">
+              <img
+                src={`${BASE}images/team/team-photo.png`}
+                alt="La Nature Kei — サロンオーナー（ハーブコーディネーター）"
+                class="w-full h-64 md:h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <!-- Profile -->
+            <div class="md:col-span-3 p-10 space-y-6">
+              <div>
+                <span class="text-[10px] tracking-[0.3em] text-primary uppercase block mb-2">
+                  {t('staff.members.1.role', locale)}
+                </span>
+                <h2 class="text-2xl font-light text-foreground tracking-widest"
+                    style="font-family: var(--font-heading);">
+                  {t('staff.members.1.name', locale)}
+                </h2>
+                <div class="w-8 h-px bg-primary mt-4"></div>
+              </div>
+              <p class="text-sm text-muted-foreground leading-relaxed">
+                {t('staff.members.1.bio1', locale)}
+              </p>
+              <p class="text-sm text-muted-foreground leading-relaxed">
+                {t('staff.members.1.bio2', locale)}
+              </p>
+              <div class="grid grid-cols-2 gap-4 pt-4 border-t border-[var(--color-accent)]/20">
+                <div>
+                  <p class="text-[10px] tracking-widest text-primary uppercase mb-1">
+                    {t('staff.members.1.specialty_label', locale)}
+                  </p>
+                  <p class="text-sm text-muted-foreground">
+                    {t('staff.members.1.specialty', locale)}
+                  </p>
+                </div>
+                <div>
+                  <p class="text-[10px] tracking-widest text-primary uppercase mb-1">
+                    {t('staff.members.1.hobby_label', locale)}
+                  </p>
+                  <p class="text-sm text-muted-foreground">
+                    {t('staff.members.1.hobby', locale)}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commitment -->
+    <section class="py-24 bg-background px-4" data-animate>
+      <div class="container mx-auto max-w-3xl text-center">
+        <span class="text-[10px] tracking-[0.3em] text-primary uppercase mb-8 block">Commitment</span>
+        <h2 class="text-2xl font-light text-foreground tracking-widest mb-8"
+            style="font-family: var(--font-heading);">
+          {t('staff.commitment.heading', locale)}
+        </h2>
+        <div class="w-12 h-px bg-primary mx-auto mb-10"></div>
+        <p class="text-sm text-muted-foreground leading-[2] tracking-wide">
+          {t('staff.commitment.body', locale)}
+        </p>
+      </div>
+    </section>
+
+    <!-- Feature image -->
+    <section class="relative h-64 overflow-hidden">
+      <img
+        src={`${BASE}images/sections/home-feature-01.png`}
+        alt="和漢×西洋ハーブの融合素材 — 丁寧に選ばれた植物たち"
+        class="w-full h-full object-cover"
+        loading="lazy"
+      />
+      <div class="absolute inset-0 bg-foreground/30"></div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 bg-[var(--color-primary)] px-4 text-center">
+      <div class="container mx-auto max-w-2xl">
+        <h2 class="text-2xl font-light text-white tracking-widest mb-6"
+            style="font-family: var(--font-heading);">
+          {t('home.cta.heading', locale)}
+        </h2>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="https://beauty.hotpepper.jp/kr/slnH000523353/"
+            target="_blank" rel="noopener noreferrer"
+            class="inline-block bg-white text-primary px-10 py-4 text-xs tracking-[0.2em] uppercase hover:bg-white/90 transition-all duration-300"
+          >
+            {t('common.cta.hotpepper', locale)}
+          </a>
+          <a
+            href={buildLocaleUrl(locale, 'akusesu/', BASE)}
+            class="inline-block border border-white text-white px-10 py-4 text-xs tracking-[0.2em] uppercase hover:bg-white/10 transition-all duration-300"
+          >
+            {t('common.cta.contact', locale)}
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer locale={locale} />
+</Layout>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('opacity-0', 'translate-y-8');
+        entry.target.classList.add('opacity-100', 'translate-y-0');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('[data-animate]').forEach(el => {
+    el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700');
+    observer.observe(el);
+  });
+</script>
